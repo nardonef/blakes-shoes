@@ -36,6 +36,13 @@ import championsData from "@/data/champions.json";
 import standingsData from "@/data/standings.json";
 import type { Champion, Standing } from "@/types/stats";
 
+describe("standings data", () => {
+  it("gives every team-season a rank from 1 to 12", () => {
+    const bad = (standingsData as Standing[]).filter((s) => !(s.final_rank >= 1 && s.final_rank <= 12));
+    expect(bad.map((s) => `${s.season_year} ${s.team_name}: ${s.final_rank}`)).toEqual([]);
+  });
+});
+
 describe("resolveManagerName", () => {
   it("maps an account name to the person's full name", () => {
     expect(resolveManagerName("efuego93")).toBe("Eric Rios");

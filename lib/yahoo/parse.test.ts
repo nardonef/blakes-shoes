@@ -95,6 +95,12 @@ describe("live-season fragments (2026)", () => {
     expect(st.map((s) => s.rank)).toEqual(Array.from({ length: 12 }, (_, i) => i + 1));
   });
 
+  it("reads the rank of a team marked as clinched (e.g. '*1')", () => {
+    const clinched = fixture("st-2026.html").replace(/(Tst-rank[\s\S]*?<span>)(\d+)(<\/span>)/g, "$1*$2$3");
+    expect(clinched).toContain("<span>*1</span>");
+    expect(parseStandings(clinched).map((s) => s.rank)).toEqual(Array.from({ length: 12 }, (_, i) => i + 1));
+  });
+
   it("reads every draft pick in round order", () => {
     const dr = parseDraftResults(fixture("dr-2026.html"));
     expect(dr).toHaveLength(180);
