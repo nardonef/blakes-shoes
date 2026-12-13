@@ -72,16 +72,16 @@ function SectionHeading({
     <div className="mb-5">
       <div className="flex items-center gap-4 flex-wrap">
         <h2
-          className="text-[30px] md:text-[42px] text-[#151515]"
+          className="text-[30px] md:text-[42px] text-foreground"
           style={{ fontFamily: "var(--font-bebas-neue)" }}
         >
           {children}
         </h2>
-        <span className="flex-1 min-w-[20px] h-0.5 bg-[#151515]" />
+        <span className="flex-1 min-w-[20px] h-0.5 bg-foreground" />
       </div>
       {subtitle && (
         <p
-          className="text-[10.5px] tracking-[.08em] text-[var(--muted-light)] uppercase mt-2"
+          className="text-[11px] tracking-[.08em] text-[var(--muted-light)] uppercase mt-2"
           style={{ fontFamily: "var(--font-geist-mono)" }}
         >
           {subtitle}
@@ -107,18 +107,18 @@ function SubHeading({
 }) {
   return (
     <div className="mb-4">
-      <div className="flex items-center gap-3.5">
+      <div className="flex items-center gap-4">
         <h3
-          className="text-[24px] md:text-[32px] text-[#151515]"
+          className="text-[24px] md:text-[32px] text-foreground"
           style={{ fontFamily: "var(--font-bebas-neue)" }}
         >
           {children}
         </h3>
-        <span className="flex-1 h-0.5 bg-[#151515]" />
+        <span className="flex-1 h-0.5 bg-foreground" />
       </div>
       {subtitle && (
         <p
-          className="text-[10px] tracking-[.1em] text-[var(--muted-light)] uppercase mt-1.5"
+          className="text-[11px] tracking-[.08em] text-[var(--muted-light)] uppercase mt-1.5"
           style={{ fontFamily: "var(--font-geist-mono)" }}
         >
           {subtitle}
@@ -153,7 +153,7 @@ function RankedList({
         {rows.map((row, i) => (
           <div
             key={i}
-            className="flex items-center gap-3 py-[11px] px-3.5 border-b border-[var(--hairline)]"
+            className="flex items-center gap-3 py-[12px] px-4 border-b border-[var(--hairline)]"
           >
             <div
               className="text-[20px] w-[22px] leading-none shrink-0"
@@ -162,9 +162,9 @@ function RankedList({
               {row.rank}
             </div>
             <div className="flex-1 min-w-0">
-              <div className="text-[13.5px] font-semibold text-[#151515] truncate">{row.primary}</div>
+              <div className="text-[13.5px] font-semibold text-foreground truncate">{row.primary}</div>
               <div
-                className="text-[9.5px] text-[var(--muted-light)] truncate"
+                className="text-[11px] text-[var(--muted-light)] truncate"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
                 {row.meta}
@@ -210,7 +210,7 @@ function Highlights({ cards, onOpen }: { cards: Highlight[]; onOpen: (tab: TabId
             style={{ "--i": i } as React.CSSProperties}
             className="lift bg-white text-left p-4 md:p-5 flex flex-col gap-1.5 border-b-2 border-transparent hover:border-[var(--accent)]"
           >
-            <span className="text-[10px] font-semibold tracking-[.12em] text-[var(--muted-light)]" style={mono}>
+            <span className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)]" style={mono}>
               {c.label}
             </span>
             <span
@@ -222,9 +222,9 @@ function Highlights({ cards, onOpen }: { cards: Highlight[]; onOpen: (tab: TabId
             >
               <CountUp text={c.value} />
             </span>
-            <span className="text-[15px] font-semibold text-[#151515]">{c.who}</span>
+            <span className="text-[15px] font-semibold text-foreground">{c.who}</span>
             <span className="text-[12.5px] text-[var(--body-text)] leading-[1.45]">{c.detail}</span>
-            <span className="mt-auto pt-2 text-[10px] font-semibold tracking-[.12em] text-[var(--accent)]" style={mono}>
+            <span className="mt-auto pt-2 text-[11px] font-semibold tracking-[.14em] text-[var(--accent)]" style={mono}>
               {tabTitle(c.tab)} →
             </span>
           </button>
@@ -243,7 +243,7 @@ function WaiverSections({ data }: { data: WaiverReport }) {
   const pickups = data.pickups
     .filter((p) => (season === "all" || p.season === Number(season)) && (manager === "all" || p.manager === manager))
     .slice(0, 10);
-  const select = "bg-[#151515] text-white border-none px-3.5 py-2.5 text-[11px] font-semibold tracking-[.12em] focus:outline-none";
+  const select = "bg-foreground text-white border-none px-4 py-3 text-[11px] font-semibold tracking-[.14em] focus:outline-none";
   const cols =
     "grid-cols-[22px_minmax(0,1fr)_52px_64px] md:grid-cols-[36px_200px_76px_96px_56px_84px_minmax(0,1fr)]";
 
@@ -310,40 +310,40 @@ function WaiverSections({ data }: { data: WaiverReport }) {
           FAAB SPENDING
         </SectionHeading>
         <div
-          className={`grid ${cols} bg-[#151515] text-[#f5f5f0] text-[8px] md:text-[9.5px] font-semibold tracking-[.06em] md:tracking-[.1em]`}
+          className={`grid ${cols} bg-foreground text-background text-[11px] font-semibold tracking-[.08em]`}
           style={mono}
         >
-          <div className="py-[11px] pl-1.5 md:pl-3">#</div>
-          <div className="py-[11px] px-1 md:px-2">MANAGER</div>
-          <div className="py-[11px] px-0.5 md:px-1 text-right">PTS / $</div>
-          <div className="py-[11px] pr-1.5 pl-0.5 md:px-1 text-right">$ / SEASON</div>
-          <div className="hidden md:block py-[11px] px-1 text-right">BIDS</div>
-          <div className="hidden md:block py-[11px] px-1 text-right">AVG BID</div>
-          <div className="hidden md:block py-[11px] pl-5 pr-3">BIGGEST BID</div>
+          <div className="py-[12px] pl-1.5 md:pl-3">#</div>
+          <div className="py-[12px] px-1 md:px-2">MANAGER</div>
+          <div className="py-[12px] px-0.5 md:px-1 text-right">PTS / $</div>
+          <div className="py-[12px] pr-1.5 pl-0.5 md:px-1 text-right">$ / SEASON</div>
+          <div className="hidden md:block py-[12px] px-1 text-right">BIDS</div>
+          <div className="hidden md:block py-[12px] px-1 text-right">AVG BID</div>
+          <div className="hidden md:block py-[12px] pl-5 pr-3">BIGGEST BID</div>
         </div>
         <div className="bg-white">
           {data.spending.map((h, i) => (
             <div key={h.manager} className={`grid ${cols} border-b border-[var(--hairline)] items-center text-[11px] md:text-[13.5px]`}>
               <div
-                className="py-[11px] pl-1.5 md:pl-3 text-[15px] md:text-[20px] leading-none"
+                className="py-[12px] pl-1.5 md:pl-3 text-[15px] md:text-[20px] leading-none"
                 style={{ fontFamily: "var(--font-bebas-neue)", color: i < 3 ? "var(--accent)" : "var(--dim)" }}
               >
                 {i + 1}
               </div>
-              <div className="py-[11px] px-1 md:px-2 min-w-0">
-                <div className="font-semibold text-[#151515] truncate">{h.manager}</div>
-                <div className="md:hidden text-[9.5px] text-[var(--muted-light)] truncate" style={mono}>
+              <div className="py-[12px] px-1 md:px-2 min-w-0">
+                <div className="font-semibold text-foreground truncate">{h.manager}</div>
+                <div className="md:hidden text-[11px] text-[var(--muted-light)] truncate" style={mono}>
                   {h.bids} BIDS · BIGGEST ${h.biggest.faab} {h.biggest.player.toUpperCase()}
                 </div>
               </div>
-              <div className="py-[11px] px-0.5 md:px-1 text-right font-semibold text-[var(--accent)] tabular-nums">
+              <div className="py-[12px] px-0.5 md:px-1 text-right font-semibold text-[var(--accent)] tabular-nums">
                 {h.perDollar.toFixed(1)}
               </div>
-              <div className="py-[11px] pr-1.5 pl-0.5 md:px-1 text-right tabular-nums text-[var(--body-text)]">${Math.round(h.perSeason)}</div>
-              <div className="hidden md:block py-[11px] px-1 text-right tabular-nums text-[var(--body-text)]">{h.bids}</div>
-              <div className="hidden md:block py-[11px] px-1 text-right tabular-nums text-[var(--body-text)]">${h.avgBid.toFixed(1)}</div>
-              <div className="hidden md:block py-[11px] pl-5 pr-3 truncate text-[var(--body-text)]">
-                <span className="font-semibold text-[#151515] tabular-nums">${h.biggest.faab}</span> {h.biggest.player}{" "}
+              <div className="py-[12px] pr-1.5 pl-0.5 md:px-1 text-right tabular-nums text-[var(--body-text)]">${Math.round(h.perSeason)}</div>
+              <div className="hidden md:block py-[12px] px-1 text-right tabular-nums text-[var(--body-text)]">{h.bids}</div>
+              <div className="hidden md:block py-[12px] px-1 text-right tabular-nums text-[var(--body-text)]">${h.avgBid.toFixed(1)}</div>
+              <div className="hidden md:block py-[12px] pl-5 pr-3 truncate text-[var(--body-text)]">
+                <span className="font-semibold text-foreground tabular-nums">${h.biggest.faab}</span> {h.biggest.player}{" "}
                 <span className="text-[var(--muted-light)] tabular-nums">{h.biggest.season}</span>
               </div>
             </div>
@@ -405,14 +405,14 @@ function FrontOfficeSections({ data }: { data: FrontOffice }) {
           TRADE REPORT CARD
         </SectionHeading>
         <div
-          className={`grid ${tradeCols} bg-[#151515] text-[#f5f5f0] text-[8px] md:text-[9.5px] font-semibold tracking-[.06em] md:tracking-[.1em]`}
+          className={`grid ${tradeCols} bg-foreground text-background text-[11px] font-semibold tracking-[.08em]`}
           style={{ fontFamily: "var(--font-geist-mono)" }}
         >
-          <div className="py-[11px] pl-1.5 md:pl-3">#</div>
-          <div className="py-[11px] px-1 md:px-2">MANAGER</div>
-          <div className="py-[11px] px-0.5 md:px-1 text-right">TRADES</div>
-          <div className="py-[11px] px-0.5 md:px-1 text-right">W–L</div>
-          <div className="py-[11px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right">NET PTS</div>
+          <div className="py-[12px] pl-1.5 md:pl-3">#</div>
+          <div className="py-[12px] px-1 md:px-2">MANAGER</div>
+          <div className="py-[12px] px-0.5 md:px-1 text-right">TRADES</div>
+          <div className="py-[12px] px-0.5 md:px-1 text-right">W–L</div>
+          <div className="py-[12px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right">NET PTS</div>
         </div>
         <div className="bg-white">
           {data.trades.map((t, i) => (
@@ -421,18 +421,18 @@ function FrontOfficeSections({ data }: { data: FrontOffice }) {
               className={`grid ${tradeCols} border-b border-[var(--hairline)] items-center text-[11px] md:text-[13.5px]`}
             >
               <div
-                className="py-[11px] pl-1.5 md:pl-3 text-[15px] md:text-[20px] leading-none"
+                className="py-[12px] pl-1.5 md:pl-3 text-[15px] md:text-[20px] leading-none"
                 style={{ fontFamily: "var(--font-bebas-neue)", color: i < 3 ? "var(--accent)" : "var(--dim)" }}
               >
                 {i + 1}
               </div>
-              <div className="py-[11px] px-1 md:px-2 font-semibold text-[#151515] truncate">{t.manager}</div>
-              <div className="py-[11px] px-0.5 md:px-1 text-right text-[var(--body-text)]">{t.trades}</div>
-              <div className="py-[11px] px-0.5 md:px-1 text-right font-semibold text-[#151515]">
+              <div className="py-[12px] px-1 md:px-2 font-semibold text-foreground truncate">{t.manager}</div>
+              <div className="py-[12px] px-0.5 md:px-1 text-right text-[var(--body-text)]">{t.trades}</div>
+              <div className="py-[12px] px-0.5 md:px-1 text-right font-semibold text-foreground">
                 {t.wins}–{t.losses}
               </div>
               <div
-                className="py-[11px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right font-semibold tabular-nums"
+                className="py-[12px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right font-semibold tabular-nums"
                 style={{ color: t.net >= 0 ? "var(--accent)" : "var(--negative)" }}
               >
                 {signed(t.net)}
@@ -459,7 +459,7 @@ function LopsidedTrades({ trades }: { trades: FrontOffice["lopsided"] }) {
           <Link
             key={t.id}
             href={tradeHref(t.id)}
-            className="grid grid-cols-[22px_minmax(0,1fr)_auto] md:grid-cols-[36px_minmax(0,1fr)_auto] gap-3 items-center px-3.5 md:px-3 py-3 border-b border-[var(--hairline)] hover:bg-[#fafaf6]"
+            className="grid grid-cols-[22px_minmax(0,1fr)_auto] md:grid-cols-[36px_minmax(0,1fr)_auto] gap-3 items-center px-4 md:px-3 py-3 border-b border-[var(--hairline)] hover:bg-[#fafaf6]"
           >
             <span
               className="text-[20px] leading-none"
@@ -468,7 +468,7 @@ function LopsidedTrades({ trades }: { trades: FrontOffice["lopsided"] }) {
               {i + 1}
             </span>
             <span className="min-w-0 flex flex-col gap-1">
-              <span className="text-[13.5px] md:text-[15px] font-semibold text-[#151515]">
+              <span className="text-[13.5px] md:text-[15px] font-semibold text-foreground">
                 {t.winner.manager} <span className="font-normal text-[var(--muted-light)]">over</span> {t.loser.manager}
               </span>
               <span className="text-[12px] text-[var(--body-text)] leading-[1.45]">
@@ -478,7 +478,7 @@ function LopsidedTrades({ trades }: { trades: FrontOffice["lopsided"] }) {
                 <span className="text-[var(--negative)] font-semibold">Gave up</span> {names(t.loser.players)}{" "}
                 <span className="tabular-nums text-[var(--muted-light)]">({Math.round(t.loser.total)} pts)</span>
               </span>
-              <span className="text-[9.5px] tracking-[.08em] text-[var(--muted-light)]" style={{ fontFamily: "var(--font-geist-mono)" }}>
+              <span className="text-[11px] tracking-[.08em] text-[var(--muted-light)]" style={{ fontFamily: "var(--font-geist-mono)" }}>
                 {t.season} · WEEK {t.week}
               </span>
             </span>
@@ -511,15 +511,15 @@ function ProjectionsSection({ projections }: { projections: FrontOffice["project
           BEATING THE PROJECTIONS
         </SectionHeading>
         <div className="bg-white p-5 md:p-7">
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-3">
             {projections.map((p) => {
               const pct = (Math.abs(p.perWeek) / projMaxAbs) * 50;
               const positive = p.perWeek >= 0;
               const color = positive ? "var(--accent)" : "var(--negative)";
               return (
-                <div key={p.manager} className="flex items-center gap-2.5" title={`${signed(p.total)} pts over ${p.weeks} weeks`}>
+                <div key={p.manager} className="flex items-center gap-3" title={`${signed(p.total)} pts over ${p.weeks} weeks`}>
                   <div
-                    className="w-[60px] md:w-[86px] text-[10px] text-[var(--body-text)] text-right truncate shrink-0"
+                    className="w-[60px] md:w-[86px] text-[11px] text-[var(--body-text)] text-right truncate shrink-0"
                     style={{ fontFamily: "var(--font-geist-mono)" }}
                   >
                     {p.manager}
@@ -538,7 +538,7 @@ function ProjectionsSection({ projections }: { projections: FrontOffice["project
                     />
                   </div>
                   <div
-                    className="w-[58px] text-[10px] font-semibold shrink-0"
+                    className="w-[58px] text-[11px] font-semibold shrink-0"
                     style={{ fontFamily: "var(--font-geist-mono)", color }}
                   >
                     {signed(p.perWeek)}/WK
@@ -548,7 +548,7 @@ function ProjectionsSection({ projections }: { projections: FrontOffice["project
             })}
           </div>
           <div
-            className="flex gap-5 mt-[18px] pt-3.5 border-t border-[var(--hairline)] text-[9.5px] tracking-[.1em] text-[var(--muted-light)] flex-wrap"
+            className="flex gap-5 mt-[20px] pt-4 border-t border-[var(--hairline)] text-[11px] tracking-[.08em] text-[var(--muted-light)] flex-wrap"
             style={{ fontFamily: "var(--font-geist-mono)" }}
           >
             <span className="flex items-center gap-1.5">
@@ -597,7 +597,7 @@ function LuckSections({
           SCHEDULE LUCK
         </SectionHeading>
         <div className="bg-white p-5 md:p-7">
-          <div className="flex flex-col gap-2.5">
+          <div className="flex flex-col gap-3">
             {data.careers.map((c) => {
               const w = (Math.abs(c.luck) / maxAbs) * 50;
               const positive = c.luck >= 0;
@@ -605,11 +605,11 @@ function LuckSections({
               return (
                 <div
                   key={c.manager}
-                  className="flex items-center gap-2.5"
+                  className="flex items-center gap-3"
                   title={`Real ${pct(c.realPct)} vs all-play ${pct(c.allPlayPct)} over ${c.games} games`}
                 >
                   <div
-                    className="w-[60px] md:w-[86px] text-[10px] text-[var(--body-text)] text-right truncate shrink-0"
+                    className="w-[60px] md:w-[86px] text-[11px] text-[var(--body-text)] text-right truncate shrink-0"
                     style={{ fontFamily: "var(--font-geist-mono)" }}
                   >
                     {c.manager}
@@ -628,7 +628,7 @@ function LuckSections({
                     />
                   </div>
                   <div
-                    className="w-[44px] text-[10px] font-semibold shrink-0"
+                    className="w-[44px] text-[11px] font-semibold shrink-0"
                     style={{ fontFamily: "var(--font-geist-mono)", color }}
                   >
                     {signed(c.luck)}%
@@ -638,7 +638,7 @@ function LuckSections({
             })}
           </div>
           <div
-            className="flex gap-5 mt-[18px] pt-3.5 border-t border-[var(--hairline)] text-[9.5px] tracking-[.1em] text-[var(--muted-light)] flex-wrap"
+            className="flex gap-5 mt-[20px] pt-4 border-t border-[var(--hairline)] text-[11px] tracking-[.08em] text-[var(--muted-light)] flex-wrap"
             style={{ fontFamily: "var(--font-geist-mono)" }}
           >
             <span className="flex items-center gap-1.5">
@@ -695,14 +695,14 @@ function LuckSections({
           LINEUP EFFICIENCY
         </SectionHeading>
         <div
-          className={`grid ${cols} bg-[#151515] text-[#f5f5f0] text-[8px] md:text-[9.5px] font-semibold tracking-[.06em] md:tracking-[.1em]`}
+          className={`grid ${cols} bg-foreground text-background text-[11px] font-semibold tracking-[.08em]`}
           style={{ fontFamily: "var(--font-geist-mono)" }}
         >
-          <div className="py-[11px] pl-1.5 md:pl-3">#</div>
-          <div className="py-[11px] px-1 md:px-2">MANAGER</div>
-          <div className="py-[11px] px-0.5 md:px-1 text-right">EFFICIENCY</div>
-          <div className="py-[11px] px-0.5 md:px-1 text-right">BENCH PTS/WK</div>
-          <div className="py-[11px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right">COULDA WON</div>
+          <div className="py-[12px] pl-1.5 md:pl-3">#</div>
+          <div className="py-[12px] px-1 md:px-2">MANAGER</div>
+          <div className="py-[12px] px-0.5 md:px-1 text-right">EFFICIENCY</div>
+          <div className="py-[12px] px-0.5 md:px-1 text-right">BENCH PTS/WK</div>
+          <div className="py-[12px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right">COULDA WON</div>
         </div>
         <div className="bg-white">
           {data.lineups.map((l, i) => (
@@ -711,26 +711,26 @@ function LuckSections({
               className={`grid ${cols} border-b border-[var(--hairline)] items-center text-[11px] md:text-[13.5px]`}
             >
               <div
-                className="py-[11px] pl-1.5 md:pl-3 text-[15px] md:text-[20px] leading-none"
+                className="py-[12px] pl-1.5 md:pl-3 text-[15px] md:text-[20px] leading-none"
                 style={{ fontFamily: "var(--font-bebas-neue)", color: i < 3 ? "var(--accent)" : "var(--dim)" }}
               >
                 {i + 1}
               </div>
-              <div className="py-[11px] px-1 md:px-2 font-semibold text-[#151515] truncate">{l.manager}</div>
-              <div className="py-[11px] px-0.5 md:px-1 text-right font-semibold text-[var(--accent)] tabular-nums">
+              <div className="py-[12px] px-1 md:px-2 font-semibold text-foreground truncate">{l.manager}</div>
+              <div className="py-[12px] px-0.5 md:px-1 text-right font-semibold text-[var(--accent)] tabular-nums">
                 {pct(l.efficiency)}
               </div>
-              <div className="py-[11px] px-0.5 md:px-1 text-right text-[var(--body-text)] tabular-nums">
+              <div className="py-[12px] px-0.5 md:px-1 text-right text-[var(--body-text)] tabular-nums">
                 {l.benchPerWeek.toFixed(1)}
               </div>
-              <div className="py-[11px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right tabular-nums">
+              <div className="py-[12px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right tabular-nums">
                 <span className="font-semibold text-[var(--negative)]">{l.couldaWon}</span>
                 <span className="text-[var(--muted-light)]"> of {l.losses} L</span>
               </div>
             </div>
           ))}
         </div>
-        <p className="text-[12px] text-[var(--muted-light)] mt-2.5 max-w-[68ch]">
+        <p className="text-[12px] text-[var(--muted-light)] mt-3 max-w-[68ch]">
           A few bench players have no known position and can&apos;t be moved, so the best lineup is slightly understated.
         </p>
       </section>
@@ -769,22 +769,22 @@ function PerfectLineups({ seasons }: { seasons: PerfectSeason[] }) {
         PERFECT LINEUPS
       </SectionHeading>
       <div
-        className={`grid ${titleCols} bg-[#151515] text-[#f5f5f0] text-[8px] md:text-[9.5px] font-semibold tracking-[.06em] md:tracking-[.1em]`}
+        className={`grid ${titleCols} bg-foreground text-background text-[11px] font-semibold tracking-[.08em]`}
         style={mono}
       >
-        <div className="py-[11px] pl-1.5 md:pl-3">SEASON</div>
-        <div className="py-[11px] px-1 md:px-2">REAL CHAMPION</div>
-        <div className="py-[11px] px-1 md:px-2">PERFECT-LINEUP CHAMPION</div>
+        <div className="py-[12px] pl-1.5 md:pl-3">SEASON</div>
+        <div className="py-[12px] px-1 md:px-2">REAL CHAMPION</div>
+        <div className="py-[12px] px-1 md:px-2">PERFECT-LINEUP CHAMPION</div>
       </div>
       <div className="bg-white">
         {seasons.map((s) => {
           const flipped = s.real.champion !== s.perfect.champion;
           return (
             <div key={s.season} className={`grid ${titleCols} border-b border-[var(--hairline)] items-center text-[11px] md:text-[13.5px]`}>
-              <div className="py-[11px] pl-1.5 md:pl-3 tabular-nums text-[var(--body-text)]">{s.season}</div>
-              <div className="py-[11px] px-1 md:px-2 text-[#151515] truncate">{s.real.champion}</div>
+              <div className="py-[12px] pl-1.5 md:pl-3 tabular-nums text-[var(--body-text)]">{s.season}</div>
+              <div className="py-[12px] px-1 md:px-2 text-foreground truncate">{s.real.champion}</div>
               <div
-                className={`py-[11px] px-1 md:px-2 truncate ${flipped ? "font-semibold text-[var(--accent)]" : "text-[var(--muted-light)]"}`}
+                className={`py-[12px] px-1 md:px-2 truncate ${flipped ? "font-semibold text-[var(--accent)]" : "text-[var(--muted-light)]"}`}
               >
                 {flipped ? s.perfect.champion : "Same"}
               </div>
@@ -794,13 +794,13 @@ function PerfectLineups({ seasons }: { seasons: PerfectSeason[] }) {
       </div>
 
       <div className="flex items-center gap-3 flex-wrap mt-8 mb-3">
-        <span className="text-[10.5px] tracking-[.08em] text-[var(--muted-light)]" style={mono}>
+        <span className="text-[11px] tracking-[.08em] text-[var(--muted-light)]" style={mono}>
           RE-RANKED SEASON
         </span>
         <select
           value={chosen.season}
           onChange={(e) => setYear(Number(e.target.value))}
-          className="bg-[#151515] text-white border-none px-3.5 py-2.5 text-[11px] font-semibold tracking-[.12em] focus:outline-none"
+          className="bg-foreground text-white border-none px-4 py-3 text-[11px] font-semibold tracking-[.14em] focus:outline-none"
           style={mono}
         >
           {seasons.map((s) => (
@@ -811,13 +811,13 @@ function PerfectLineups({ seasons }: { seasons: PerfectSeason[] }) {
         </select>
       </div>
       <div
-        className={`grid ${rankCols} bg-[#151515] text-[#f5f5f0] text-[8px] md:text-[9.5px] font-semibold tracking-[.06em] md:tracking-[.1em]`}
+        className={`grid ${rankCols} bg-foreground text-background text-[11px] font-semibold tracking-[.08em]`}
         style={mono}
       >
-        <div className="py-[11px] pl-1.5 md:pl-3">SEED</div>
-        <div className="py-[11px] px-1 md:px-2">MANAGER</div>
-        <div className="py-[11px] px-0.5 md:px-1 text-right">PERFECT</div>
-        <div className="py-[11px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right">REAL</div>
+        <div className="py-[12px] pl-1.5 md:pl-3">SEED</div>
+        <div className="py-[12px] px-1 md:px-2">MANAGER</div>
+        <div className="py-[12px] px-0.5 md:px-1 text-right">PERFECT</div>
+        <div className="py-[12px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right">REAL</div>
       </div>
       <div className="bg-white">
         {chosen.perfect.teams.map((t) => {
@@ -826,24 +826,24 @@ function PerfectLineups({ seasons }: { seasons: PerfectSeason[] }) {
           return (
             <div key={t.manager} className={`grid ${rankCols} border-b border-[var(--hairline)] items-center text-[11px] md:text-[13.5px]`}>
               <div
-                className="py-[11px] pl-1.5 md:pl-3 text-[15px] md:text-[20px] leading-none"
+                className="py-[12px] pl-1.5 md:pl-3 text-[15px] md:text-[20px] leading-none"
                 style={{ fontFamily: "var(--font-bebas-neue)", color: t.seed <= 3 ? "var(--accent)" : "var(--dim)" }}
               >
                 {t.seed}
               </div>
-              <div className="py-[11px] px-1 md:px-2 min-w-0">
-                <div className="font-semibold text-[#151515] truncate">{t.manager}</div>
-                <div className="text-[9.5px] md:text-[10px] tracking-[.06em] text-[var(--muted-light)] truncate" style={mono}>
+              <div className="py-[12px] px-1 md:px-2 min-w-0">
+                <div className="font-semibold text-foreground truncate">{t.manager}</div>
+                <div className="text-[11px] tracking-[.08em] text-[var(--muted-light)] truncate" style={mono}>
                   {t.manager === chosen.perfect.champion ? "PERFECT-LINEUP CHAMP" : ""}
                   {t.manager === chosen.perfect.champion && t.manager === chosen.real.champion ? " · " : ""}
                   {t.manager === chosen.real.champion ? "REAL CHAMP" : ""}
                 </div>
               </div>
-              <div className="py-[11px] px-0.5 md:px-1 text-right tabular-nums font-semibold text-[#151515]">
+              <div className="py-[12px] px-0.5 md:px-1 text-right tabular-nums font-semibold text-foreground">
                 {record(t)}
                 <span className="hidden md:inline font-normal text-[var(--muted-light)]"> · {Math.round(t.pointsFor).toLocaleString("en-US")}</span>
               </div>
-              <div className="py-[11px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right tabular-nums text-[var(--body-text)]">
+              <div className="py-[12px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right tabular-nums text-[var(--body-text)]">
                 {record(real)} <span className="text-[var(--muted-light)]">#{real.seed}</span>
                 {move !== 0 && (
                   <span className="hidden md:inline font-semibold" style={{ color: move > 0 ? "var(--accent)" : "var(--negative)" }}>
@@ -857,7 +857,7 @@ function PerfectLineups({ seasons }: { seasons: PerfectSeason[] }) {
           );
         })}
       </div>
-      <p className="text-[12px] text-[var(--muted-light)] mt-2.5 max-w-[68ch]">
+      <p className="text-[12px] text-[var(--muted-light)] mt-3 max-w-[68ch]">
         Seeds are by record, then points. Perfect records count every team&apos;s best lineup, so everyone scores more;
         ▲/▼ is how many seeds a team moved. Replaying the real scores this way reproduces every actual champion.
       </p>
@@ -879,7 +879,7 @@ function CustomTooltip({
   if (!active || !payload) return null;
   return (
     <div className="bg-white p-3 border border-[var(--hairline)]">
-      <p className="font-semibold text-[#151515] mb-1">{label}</p>
+      <p className="font-semibold text-foreground mb-1">{label}</p>
       {payload.map((entry, index) => (
         <p key={index} className="text-sm" style={{ color: entry.color }}>
           {entry.name}: {typeof entry.value === "number" ? entry.value.toFixed(1) : entry.value}
@@ -1010,24 +1010,24 @@ function StatsContent({
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
       {/* Header band + summary tiles */}
-      <header className="bg-[#151515] text-[#f5f5f0] px-4 md:px-10 pt-8 md:pt-[52px]">
+      <header className="bg-foreground text-background px-4 md:px-10 pt-8 md:pt-[52px]">
         <div className="max-w-[1160px] mx-auto">
           <div
-            className="text-[11px] font-semibold tracking-[.26em] text-[var(--accent-light)] mb-2.5"
+            className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-light)] mb-3"
             style={{ fontFamily: "var(--font-geist-mono)" }}
           >
             THE RECORD BOOK
           </div>
           <h1
-            className="text-[48px] md:text-[88px] leading-[.86] mb-6 md:mb-[34px]"
+            className="text-[48px] md:text-[88px] leading-[.86] mb-6 md:mb-[36px]"
             style={{ fontFamily: "var(--font-bebas-neue)" }}
           >
             LEAGUE STATS
           </h1>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-0.5 bg-[#3a3a38] translate-y-px">
-            <div className="bg-[var(--panel)] p-4 md:p-[22px]">
+            <div className="bg-[var(--panel)] p-4 md:p-[24px]">
               <div
-                className="text-[9.5px] font-semibold tracking-[.18em] text-[var(--muted-dark)] mb-1.5"
+                className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-dark)] mb-1.5"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
                 SEASONS
@@ -1036,9 +1036,9 @@ function StatsContent({
                 <CountUp text={String(seasons.length)} />
               </div>
             </div>
-            <div className="bg-[var(--panel)] p-4 md:p-[22px]">
+            <div className="bg-[var(--panel)] p-4 md:p-[24px]">
               <div
-                className="text-[9.5px] font-semibold tracking-[.18em] text-[var(--muted-dark)] mb-1.5"
+                className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-dark)] mb-1.5"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
                 TOTAL GAMES
@@ -1047,9 +1047,9 @@ function StatsContent({
                 <CountUp text={String(Math.round(totalGames))} />
               </div>
             </div>
-            <div className="bg-[var(--panel)] p-4 md:p-[22px]">
+            <div className="bg-[var(--panel)] p-4 md:p-[24px]">
               <div
-                className="text-[9.5px] font-semibold tracking-[.18em] text-[var(--muted-dark)] mb-1.5"
+                className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-dark)] mb-1.5"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
                 ALL-TIME HIGH
@@ -1058,15 +1058,15 @@ function StatsContent({
                 <CountUp text={allTimeHighScore.toFixed(1)} />
               </div>
               <div
-                className="text-[9.5px] text-[var(--muted-light)] mt-1"
+                className="text-[11px] text-[var(--muted-light)] mt-1"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
                 SINGLE GAME
               </div>
             </div>
-            <div className="bg-[var(--panel)] p-4 md:p-[22px]">
+            <div className="bg-[var(--panel)] p-4 md:p-[24px]">
               <div
-                className="text-[9.5px] font-semibold tracking-[.18em] text-[var(--muted-dark)] mb-1.5"
+                className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-dark)] mb-1.5"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
                 AVG PPG
@@ -1075,7 +1075,7 @@ function StatsContent({
                 <CountUp text={avgPointsPerGame.toFixed(1)} />
               </div>
               <div
-                className="text-[9.5px] text-[var(--muted-light)] mt-1"
+                className="text-[11px] text-[var(--muted-light)] mt-1"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
                 LEAGUE WIDE
@@ -1086,7 +1086,7 @@ function StatsContent({
       </header>
 
       {/* Section picker */}
-      <div id="stats-tabs" className="bg-[var(--background)] border-b border-[var(--rule)] scroll-mt-[70px]">
+      <div id="stats-tabs" className="bg-[var(--background)] border-b border-[var(--rule)] scroll-mt-[72px]">
         <div className="max-w-[1160px] mx-auto px-4 md:px-10 pt-5 md:pt-7">
           <div className="grid grid-cols-[repeat(auto-fit,minmax(210px,1fr))] lg:grid-cols-6 gap-0.5 bg-[var(--rule)]">
             {TABS.map((tab) => {
@@ -1096,12 +1096,12 @@ function StatsContent({
                   key={tab.id}
                   type="button"
                   onClick={() => setTab(tab.id)}
-                  className={`text-left p-3.5 md:p-[18px] min-h-12 flex flex-col gap-[3px] ${
+                  className={`text-left p-4 md:p-[20px] min-h-12 flex flex-col gap-[4px] ${
                     active ? "bg-[var(--accent)]" : "bg-white"
                   }`}
                 >
                   <span
-                    className={`text-[20px] md:text-[25px] leading-[1.02] ${active ? "text-white" : "text-[#151515]"}`}
+                    className={`text-[20px] md:text-[25px] leading-[1.02] ${active ? "text-white" : "text-foreground"}`}
                     style={{ fontFamily: "var(--font-bebas-neue)" }}
                   >
                     {tab.title}
@@ -1116,7 +1116,7 @@ function StatsContent({
             })}
           </div>
           <p className="text-xs leading-[1.5] text-[var(--muted-light)] py-3 md:py-4">
-            <strong className="text-[#151515]">What counts:</strong> every regular-season game and every title-bracket
+            <strong className="text-foreground">What counts:</strong> every regular-season game and every title-bracket
             game, including the final and the third-place game. Loser&apos;s Bracket games are left out, since teams
             often stop setting lineups once they&apos;re out of the title race.
           </p>
@@ -1152,16 +1152,16 @@ function StatsContent({
                 MANAGER LEADERBOARD
               </SectionHeading>
               <div
-                className="grid grid-cols-[22px_minmax(0,1fr)_28px_28px_42px_42px_26px] md:grid-cols-[36px_minmax(0,1fr)_46px_46px_62px_62px_40px] bg-[#151515] text-[#f5f5f0] text-[8px] md:text-[9.5px] font-semibold tracking-[.06em] md:tracking-[.1em]"
+                className="grid grid-cols-[22px_minmax(0,1fr)_28px_28px_42px_42px_26px] md:grid-cols-[36px_minmax(0,1fr)_46px_46px_62px_62px_40px] bg-foreground text-background text-[11px] font-semibold tracking-[.08em]"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
-                <div className="py-[11px] pl-1.5 md:pl-3">#</div>
-                <div className="py-[11px] px-1 md:px-2">MANAGER</div>
-                <div className="py-[11px] px-0.5 md:px-1 text-right">W</div>
-                <div className="py-[11px] px-0.5 md:px-1 text-right">L</div>
-                <div className="py-[11px] px-0.5 md:px-1 text-right">WIN%</div>
-                <div className="py-[11px] px-0.5 md:px-1 text-right">PPG</div>
-                <div className="py-[11px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right">TTL</div>
+                <div className="py-[12px] pl-1.5 md:pl-3">#</div>
+                <div className="py-[12px] px-1 md:px-2">MANAGER</div>
+                <div className="py-[12px] px-0.5 md:px-1 text-right">W</div>
+                <div className="py-[12px] px-0.5 md:px-1 text-right">L</div>
+                <div className="py-[12px] px-0.5 md:px-1 text-right">WIN%</div>
+                <div className="py-[12px] px-0.5 md:px-1 text-right">PPG</div>
+                <div className="py-[12px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right">TTL</div>
               </div>
               <div className="bg-white">
                 {leaderboard.map((manager, index) => (
@@ -1170,7 +1170,7 @@ function StatsContent({
                     className="grid grid-cols-[22px_minmax(0,1fr)_28px_28px_42px_42px_26px] md:grid-cols-[36px_minmax(0,1fr)_46px_46px_62px_62px_40px] border-b border-[var(--hairline)] items-center text-[11px] md:text-[13.5px]"
                   >
                     <div
-                      className="py-[11px] pl-1.5 md:pl-3 text-[15px] md:text-[20px] leading-none"
+                      className="py-[12px] pl-1.5 md:pl-3 text-[15px] md:text-[20px] leading-none"
                       style={{
                         fontFamily: "var(--font-bebas-neue)",
                         color: index < 3 ? "var(--accent)" : "var(--dim)",
@@ -1178,15 +1178,15 @@ function StatsContent({
                     >
                       {index + 1}
                     </div>
-                    <div className="py-[11px] px-1 md:px-2 font-semibold text-[#151515] truncate">{manager.manager}</div>
-                    <div className="py-[11px] px-0.5 md:px-1 text-right font-semibold text-[#151515]">{manager.totalWins}</div>
-                    <div className="py-[11px] px-0.5 md:px-1 text-right text-[var(--muted-light)]">{manager.totalLosses}</div>
-                    <div className="py-[11px] px-0.5 md:px-1 text-right font-semibold text-[var(--accent)]">
+                    <div className="py-[12px] px-1 md:px-2 font-semibold text-foreground truncate">{manager.manager}</div>
+                    <div className="py-[12px] px-0.5 md:px-1 text-right font-semibold text-foreground">{manager.totalWins}</div>
+                    <div className="py-[12px] px-0.5 md:px-1 text-right text-[var(--muted-light)]">{manager.totalLosses}</div>
+                    <div className="py-[12px] px-0.5 md:px-1 text-right font-semibold text-[var(--accent)]">
                       {(manager.winPercentage * 100).toFixed(1)}%
                     </div>
-                    <div className="py-[11px] px-0.5 md:px-1 text-right text-[var(--body-text)]">{manager.avgPointsPerGame.toFixed(1)}</div>
+                    <div className="py-[12px] px-0.5 md:px-1 text-right text-[var(--body-text)]">{manager.avgPointsPerGame.toFixed(1)}</div>
                     <div
-                      className="py-[11px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right text-[13px] md:text-[19px] leading-none"
+                      className="py-[12px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right text-[13px] md:text-[19px] leading-none"
                       style={{
                         fontFamily: "var(--font-bebas-neue)",
                         color: manager.championships > 0 ? "var(--accent)" : "var(--dim)",
@@ -1205,11 +1205,11 @@ function StatsContent({
                 SCORING CONSISTENCY
               </SubHeading>
               <div className="bg-white p-5 md:p-7">
-                <div className="flex flex-col gap-2.5">
+                <div className="flex flex-col gap-3">
                   {consistency.map((c, i) => (
-                    <div key={c.manager} className="flex items-center gap-2.5">
+                    <div key={c.manager} className="flex items-center gap-3">
                       <div
-                        className="w-[60px] md:w-[86px] text-[10px] text-[var(--body-text)] text-right truncate shrink-0"
+                        className="w-[60px] md:w-[86px] text-[11px] text-[var(--body-text)] text-right truncate shrink-0"
                         style={{ fontFamily: "var(--font-geist-mono)" }}
                       >
                         {c.manager}
@@ -1224,14 +1224,14 @@ function StatsContent({
                           }}
                         />
                       </div>
-                      <div className="w-10 text-[10px] text-[var(--body-text)]" style={{ fontFamily: "var(--font-geist-mono)" }}>
+                      <div className="w-10 text-[11px] text-[var(--body-text)]" style={{ fontFamily: "var(--font-geist-mono)" }}>
                         {c.stdDev.toFixed(1)}
                       </div>
                     </div>
                   ))}
                 </div>
                 <div
-                  className="flex gap-5 mt-[18px] pt-3.5 border-t border-[var(--hairline)] text-[9.5px] tracking-[.1em] text-[var(--muted-light)] flex-wrap"
+                  className="flex gap-5 mt-[20px] pt-4 border-t border-[var(--hairline)] text-[11px] tracking-[.08em] text-[var(--muted-light)] flex-wrap"
                   style={{ fontFamily: "var(--font-geist-mono)" }}
                 >
                   <span className="flex items-center gap-1.5">
@@ -1239,7 +1239,7 @@ function StatsContent({
                     MOST CONSISTENT (TOP 3)
                   </span>
                   <span className="flex items-center gap-1.5">
-                    <span className="w-2.5 h-2.5 bg-[#151515]" />
+                    <span className="w-2.5 h-2.5 bg-foreground" />
                     BOOM OR BUST
                   </span>
                 </div>
@@ -1260,24 +1260,24 @@ function StatsContent({
                 PLAYOFF PERFORMANCE
               </SectionHeading>
               <div
-                className="grid grid-cols-[20px_minmax(0,1fr)_36px_36px_36px_36px] md:grid-cols-[36px_minmax(0,1fr)_56px_56px_56px_56px] bg-[#151515] text-[#f5f5f0] text-[8px] md:text-[9.5px] font-semibold tracking-[.06em] md:tracking-[.1em]"
+                className="grid grid-cols-[20px_minmax(0,1fr)_36px_36px_36px_48px] md:grid-cols-[36px_minmax(0,1fr)_56px_56px_56px_56px] bg-foreground text-background text-[11px] font-semibold tracking-[.08em]"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
-                <div className="py-[11px] pl-1.5 md:pl-3">#</div>
-                <div className="py-[11px] px-1 md:px-2">MANAGER</div>
-                <div className="py-[11px] px-0.5 md:px-1 text-right">PO W-L</div>
-                <div className="py-[11px] px-0.5 md:px-1 text-right">PO PPG</div>
-                <div className="py-[11px] px-0.5 md:px-1 text-right">REG PPG</div>
-                <div className="py-[11px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right">CLUTCH</div>
+                <div className="py-[12px] pl-1.5 md:pl-3">#</div>
+                <div className="py-[12px] px-1 md:px-2">MANAGER</div>
+                <div className="py-[12px] px-0.5 md:px-1 text-right">PO W-L</div>
+                <div className="py-[12px] px-0.5 md:px-1 text-right">PO PPG</div>
+                <div className="py-[12px] px-0.5 md:px-1 text-right">REG PPG</div>
+                <div className="py-[12px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right">CLUTCH</div>
               </div>
               <div className="bg-white">
                 {playoffStats.map((stats, index) => (
                   <div
                     key={stats.manager}
-                    className="grid grid-cols-[20px_minmax(0,1fr)_36px_36px_36px_36px] md:grid-cols-[36px_minmax(0,1fr)_56px_56px_56px_56px] border-b border-[var(--hairline)] items-center text-[10.5px] md:text-[13px]"
+                    className="grid grid-cols-[20px_minmax(0,1fr)_36px_36px_36px_48px] md:grid-cols-[36px_minmax(0,1fr)_56px_56px_56px_56px] border-b border-[var(--hairline)] items-center text-[11px] md:text-[13px]"
                   >
                     <div
-                      className="py-[11px] pl-1.5 md:pl-3 text-[14px] md:text-[20px] leading-none"
+                      className="py-[12px] pl-1.5 md:pl-3 text-[14px] md:text-[20px] leading-none"
                       style={{
                         fontFamily: "var(--font-bebas-neue)",
                         color: index < 3 ? "var(--accent)" : "var(--dim)",
@@ -1285,14 +1285,14 @@ function StatsContent({
                     >
                       {index + 1}
                     </div>
-                    <div className="py-[11px] px-1 md:px-2 font-semibold text-[#151515] truncate">{stats.manager}</div>
-                    <div className="py-[11px] px-0.5 md:px-1 text-right font-semibold text-[#151515]">
+                    <div className="py-[12px] px-1 md:px-2 font-semibold text-foreground truncate">{stats.manager}</div>
+                    <div className="py-[12px] px-0.5 md:px-1 text-right font-semibold text-foreground">
                       {stats.playoffWins}-{stats.playoffLosses}
                     </div>
-                    <div className="py-[11px] px-0.5 md:px-1 text-right text-[#151515]">{stats.playoffPPG.toFixed(1)}</div>
-                    <div className="py-[11px] px-0.5 md:px-1 text-right text-[var(--muted-light)]">{stats.regularPPG.toFixed(1)}</div>
+                    <div className="py-[12px] px-0.5 md:px-1 text-right text-foreground">{stats.playoffPPG.toFixed(1)}</div>
+                    <div className="py-[12px] px-0.5 md:px-1 text-right text-[var(--muted-light)]">{stats.regularPPG.toFixed(1)}</div>
                     <div
-                      className="py-[11px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right text-[13px] md:text-[20px] leading-none"
+                      className="py-[12px] pr-1.5 pl-0.5 md:pr-3 md:pl-1 text-right text-[13px] md:text-[20px] leading-none"
                       style={{
                         fontFamily: "var(--font-bebas-neue)",
                         color:
@@ -1404,7 +1404,7 @@ function StatsContent({
                   return (
                     <div
                       key={index}
-                      className="bg-white border border-[var(--hairline)] flex items-center gap-2.5 py-[11px] px-3.5"
+                      className="bg-white border border-[var(--hairline)] flex items-center gap-3 py-[12px] px-4"
                     >
                       <span
                         className="flex-1 text-sm font-semibold text-right truncate"
@@ -1413,7 +1413,7 @@ function StatsContent({
                         {record.manager1}
                       </span>
                       <span
-                        className="text-[20px] leading-none text-[#151515] shrink-0"
+                        className="text-[20px] leading-none text-foreground shrink-0"
                         style={{ fontFamily: "var(--font-bebas-neue)" }}
                       >
                         {record.manager1_wins}–{record.manager2_wins}
@@ -1437,14 +1437,14 @@ function StatsContent({
             {/* Season Standings */}
             <section>
               <div className="flex items-center gap-4 mb-5 flex-wrap">
-                <h2 className="text-[30px] md:text-[42px] text-[#151515]" style={{ fontFamily: "var(--font-bebas-neue)" }}>
+                <h2 className="text-[30px] md:text-[42px] text-foreground" style={{ fontFamily: "var(--font-bebas-neue)" }}>
                   SEASON STANDINGS
                 </h2>
-                <span className="flex-1 min-w-[20px] h-0.5 bg-[#151515]" />
+                <span className="flex-1 min-w-[20px] h-0.5 bg-foreground" />
                 <select
                   value={selectedSeason}
                   onChange={(e) => setSelectedSeason(Number(e.target.value))}
-                  className="bg-[#151515] text-white border-none px-3.5 py-2.5 text-[11px] font-semibold tracking-[.12em] focus:outline-none"
+                  className="bg-foreground text-white border-none px-4 py-3 text-[11px] font-semibold tracking-[.14em] focus:outline-none"
                   style={{ fontFamily: "var(--font-geist-mono)" }}
                 >
                   {seasons.map((season) => (
@@ -1456,14 +1456,14 @@ function StatsContent({
               </div>
 
               <div
-                className="grid grid-cols-[36px_minmax(0,1fr)_56px_50px_68px] bg-[#151515] text-[#f5f5f0] text-[9.5px] font-semibold tracking-[.1em]"
+                className="grid grid-cols-[36px_minmax(0,1fr)_56px_50px_68px] bg-foreground text-background text-[11px] font-semibold tracking-[.08em]"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
-                <div className="py-[11px] pl-3">#</div>
-                <div className="py-[11px] px-2">TEAM</div>
-                <div className="py-[11px] px-1 text-right">W-L</div>
-                <div className="py-[11px] px-1 text-right">WIN%</div>
-                <div className="py-[11px] pr-3 pl-1 text-right">PTS</div>
+                <div className="py-[12px] pl-3">#</div>
+                <div className="py-[12px] px-2">TEAM</div>
+                <div className="py-[12px] px-1 text-right">W-L</div>
+                <div className="py-[12px] px-1 text-right">WIN%</div>
+                <div className="py-[12px] pr-3 pl-1 text-right">PTS</div>
               </div>
               <div className="bg-white">
                 {seasonStandings.map((team) => (
@@ -1472,7 +1472,7 @@ function StatsContent({
                     className="grid grid-cols-[36px_minmax(0,1fr)_56px_50px_68px] border-b border-[var(--hairline)] items-center"
                   >
                     <div
-                      className="py-[11px] pl-3 text-[20px] leading-none"
+                      className="py-[12px] pl-3 text-[20px] leading-none"
                       style={{
                         fontFamily: "var(--font-bebas-neue)",
                         color: team.final_rank <= 3 ? "var(--accent)" : "var(--dim)",
@@ -1480,25 +1480,25 @@ function StatsContent({
                     >
                       {team.final_rank}
                     </div>
-                    <div className="py-[11px] px-2 min-w-0">
-                      <div className="text-[13.5px] font-semibold text-[#151515] truncate">{team.team_name}</div>
+                    <div className="py-[12px] px-2 min-w-0">
+                      <div className="text-[13.5px] font-semibold text-foreground truncate">{team.team_name}</div>
                       <div
-                        className="text-[9.5px] tracking-[.06em] text-[var(--muted-light)] truncate"
+                        className="text-[11px] tracking-[.08em] text-[var(--muted-light)] truncate"
                         style={{ fontFamily: "var(--font-geist-mono)" }}
                       >
                         {team.manager_name.toUpperCase()}
                       </div>
                     </div>
                     <div
-                      className="py-[11px] px-1 text-right text-[20px] leading-none text-[#151515]"
+                      className="py-[12px] px-1 text-right text-[20px] leading-none text-foreground"
                       style={{ fontFamily: "var(--font-bebas-neue)" }}
                     >
                       {team.wins}-{team.losses}
                     </div>
-                    <div className="py-[11px] px-1 text-right text-[13px] font-semibold text-[var(--accent)]">
+                    <div className="py-[12px] px-1 text-right text-[13px] font-semibold text-[var(--accent)]">
                       {(team.win_percentage * 100).toFixed(0)}%
                     </div>
-                    <div className="py-[11px] pr-3 pl-1 text-right text-[13px] text-[var(--body-text)]">
+                    <div className="py-[12px] pr-3 pl-1 text-right text-[13px] text-[var(--body-text)]">
                       {team.points_for.toFixed(1)}
                     </div>
                   </div>
@@ -1512,7 +1512,7 @@ function StatsContent({
                 CHAMPIONSHIP POINTS
               </SectionHeading>
               <div className="bg-white p-5 md:p-7">
-                <div className="flex flex-col gap-2.5">
+                <div className="flex flex-col gap-3">
                   {champBars.map((c) => (
                     <div key={c.season} className="flex items-center gap-3">
                       <div
@@ -1529,7 +1529,7 @@ function StatsContent({
                         />
                       </div>
                       <div
-                        className="w-[52px] text-right text-[10.5px] text-[var(--body-text)]"
+                        className="w-[52px] text-right text-[11px] text-[var(--body-text)]"
                         style={{ fontFamily: "var(--font-geist-mono)" }}
                       >
                         {c.points.toFixed(1)}
@@ -1580,7 +1580,7 @@ function StatsContent({
                     </ResponsiveContainer>
                   </div>
                   <div
-                    className="flex justify-center gap-[18px] mt-3 pt-3 border-t border-[var(--hairline)] text-[9.5px] tracking-[.1em] text-[var(--muted-light)] flex-wrap"
+                    className="flex justify-center gap-[20px] mt-3 pt-3 border-t border-[var(--hairline)] text-[11px] tracking-[.08em] text-[var(--muted-light)] flex-wrap"
                     style={{ fontFamily: "var(--font-geist-mono)" }}
                   >
                     <span className="flex items-center gap-1.5">
@@ -1614,7 +1614,7 @@ function StatsContent({
                             const data = payload[0].payload;
                             return (
                               <div className="bg-white p-3 border border-[var(--hairline)]">
-                                <p className="font-semibold text-[#151515]">{data.range} points</p>
+                                <p className="font-semibold text-foreground">{data.range} points</p>
                                 <p className="text-sm text-[var(--muted-light)]">{data.count} games</p>
                                 <p className="text-sm" style={{ color: chartColors.primary }}>
                                   {data.percentage.toFixed(1)}% of all games
@@ -1654,7 +1654,7 @@ function StatsContent({
 
         {/* Footer */}
         <div
-          className="text-center text-[10px] tracking-[.14em] text-[var(--muted-dark)]"
+          className="text-center text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
           style={{ fontFamily: "var(--font-geist-mono)" }}
         >
           DATA FROM {seasons[seasons.length - 1]}–{seasons[0]} SEASONS

@@ -209,7 +209,7 @@ export default function Run({ team, opp, onFinish }: { team: GameRoster; opp: Ga
           ["DRIVE", String(level)],
         ]}
       />
-      <div className="relative bg-[#151515]">
+      <div className="relative bg-foreground">
         <canvas
           ref={canvas}
           onPointerDown={pointer}
@@ -223,7 +223,7 @@ export default function Run({ team, opp, onFinish }: { team: GameRoster; opp: Ga
         />
         {msg && (
           <div className="absolute inset-x-0 top-3 text-center pointer-events-none">
-            <span className="inline-block px-3 py-1 bg-[#151515]/85 text-white text-[30px] leading-none" style={{ fontFamily: "var(--font-bebas-neue)" }}>
+            <span className="inline-block px-3 py-1 bg-foreground/85 text-white text-[30px] leading-none" style={{ fontFamily: "var(--font-bebas-neue)" }}>
               {msg}
             </span>
           </div>
@@ -232,7 +232,7 @@ export default function Run({ team, opp, onFinish }: { team: GameRoster; opp: Ga
       {phase === "over" ? (
         <GameOver line={`${score} POINTS`} onAgain={restart} />
       ) : phase === "live" ? (
-        <div className="min-h-14 flex items-center justify-center bg-[#232322] text-[#c9c9c2] text-[11px] font-semibold tracking-[.14em] px-3 text-center" style={{ fontFamily: "var(--font-geist-mono)" }}>
+        <div className="min-h-14 flex items-center justify-center bg-[#232322] text-[var(--dim)] text-[11px] font-semibold tracking-[.14em] px-3 text-center" style={{ fontFamily: "var(--font-geist-mono)" }}>
           HOLD + DRAG ON THE FIELD TO RUN · ARROW KEYS ON DESKTOP
         </div>
       ) : (

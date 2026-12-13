@@ -19,7 +19,7 @@ const BEBAS = { fontFamily: "var(--font-bebas-neue)" };
 
 function Kicker({ children, className = "" }: { children: React.ReactNode; className?: string }) {
   return (
-    <div className={`text-[10.5px] font-semibold tracking-[.18em] ${className}`} style={MONO}>
+    <div className={`text-[11px] font-semibold tracking-[.14em] ${className}`} style={MONO}>
       {children}
     </div>
   );
@@ -27,7 +27,7 @@ function Kicker({ children, className = "" }: { children: React.ReactNode; class
 
 function TierImage({ list, sizes, priority }: { list: TierList; sizes: string; priority?: boolean }) {
   return (
-    <a href={list.src} target="_blank" rel="noopener" className="block bg-[#151515]">
+    <a href={list.src} target="_blank" rel="noopener" className="block bg-foreground">
       <Image
         src={list.src}
         alt={altText(list)}
@@ -47,7 +47,7 @@ function Lineup({ list }: { list: TierList }) {
     <dl className="mt-3 flex flex-col gap-2">
       {list.tiers.map((t) => (
         <div key={t.name}>
-          <dt className="text-[10px] font-semibold tracking-[.16em] text-[var(--accent)]" style={MONO}>
+          <dt className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent)]" style={MONO}>
             {t.name.toUpperCase()}
           </dt>
           <dd className="text-sm font-medium leading-[1.4]">{t.teams.join(" · ")}</dd>
@@ -78,15 +78,15 @@ export default function TierListsPage() {
   const movement = tierMovement();
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
-      <header className="bg-[#151515] text-[#f5f5f0] px-4 md:px-10 py-8 md:py-[52px]">
+      <header className="bg-foreground text-background px-4 md:px-10 py-8 md:py-[52px]">
         <div className="max-w-[1160px] mx-auto">
-          <Kicker className="text-[11px] tracking-[.26em] text-[var(--accent-light)] mb-2.5">
+          <Kicker className="text-[11px] tracking-[.14em] text-[var(--accent-light)] mb-3">
             BY THE TIER LIST CZAR
           </Kicker>
           <h1 className="text-[48px] md:text-[88px] leading-[.86]" style={BEBAS}>
             TIER LISTS
           </h1>
-          <p className="mt-3 text-sm md:text-base text-[#c9c9c2] max-w-[560px]">
+          <p className="mt-3 text-sm md:text-base text-[var(--dim)] max-w-[560px]">
             Lisan Al-Gaib&apos;s rankings, straight from the GroupMe. Tap any list for full size.
           </p>
         </div>

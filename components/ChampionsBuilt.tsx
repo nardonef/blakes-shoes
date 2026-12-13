@@ -12,10 +12,10 @@ export default function ChampionsBuilt({ builds }: { builds: ChampionBuild[] }) 
   return (
     <section>
       <div className="flex items-center gap-4 flex-wrap mb-2">
-        <h2 className="text-[30px] md:text-[42px] text-[#151515]" style={{ fontFamily: "var(--font-bebas-neue)" }}>
+        <h2 className="text-[30px] md:text-[42px] text-foreground" style={{ fontFamily: "var(--font-bebas-neue)" }}>
           HOW CHAMPIONS WERE BUILT
         </h2>
-        <span className="flex-1 min-w-[20px] h-0.5 bg-[#151515]" />
+        <span className="flex-1 min-w-[20px] h-0.5 bg-foreground" />
       </div>
       <p className="text-sm text-[var(--body-text)] leading-[1.55] max-w-[68ch] mb-4">
         Where every title team&apos;s starting points came from over its championship season, playoffs included. The
@@ -33,13 +33,13 @@ export default function ChampionsBuilt({ builds }: { builds: ChampionBuild[] }) 
         {builds.map((b) => (
           <div
             key={b.season}
-            className="grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] gap-x-5 gap-y-2 px-4 md:px-6 py-3.5 border-b border-[var(--hairline)]"
+            className="grid grid-cols-1 md:grid-cols-[200px_minmax(0,1fr)] gap-x-5 gap-y-2 px-4 md:px-6 py-4 border-b border-[var(--hairline)]"
           >
             <div className="min-w-0">
-              <div className="text-[13.5px] font-semibold text-[#151515] truncate">
+              <div className="text-[13.5px] font-semibold text-foreground truncate">
                 <span className="tabular-nums">{b.season}</span> · {b.manager}
               </div>
-              <div className="text-[10px] tracking-[.08em] text-[var(--muted-light)] truncate" style={MONO}>
+              <div className="text-[11px] tracking-[.08em] text-[var(--muted-light)] truncate" style={MONO}>
                 {b.team.toUpperCase()}
               </div>
             </div>
@@ -51,7 +51,7 @@ export default function ChampionsBuilt({ builds }: { builds: ChampionBuild[] }) 
                     <div
                       key={s.kind}
                       title={`${s.label}: ${b.points[s.kind].toLocaleString("en-US")} pts (${share}%)`}
-                      className={`h-full flex items-center justify-start px-1.5 text-[10px] font-semibold text-white overflow-hidden ${
+                      className={`h-full flex items-center justify-start px-1.5 text-[11px] font-semibold text-white overflow-hidden ${
                         i === 0 ? "rounded-l" : ""
                       } ${i === arr.length - 1 ? "rounded-r" : ""}`}
                       style={{ width: `${(b.points[s.kind] / b.total) * 100}%`, background: COLORS[s.kind], ...MONO }}
@@ -66,7 +66,7 @@ export default function ChampionsBuilt({ builds }: { builds: ChampionBuild[] }) 
                 {b.topAdd && (
                   <>
                     {" "}
-                    · Best pickup: <span className="text-[#151515] font-semibold">{b.topAdd.player}</span> (
+                    · Best pickup: <span className="text-foreground font-semibold">{b.topAdd.player}</span> (
                     {SOURCES.find((s) => s.kind === b.topAdd!.kind)!.label.toLowerCase()},{" "}
                     {Math.round(b.topAdd.points)} pts)
                   </>

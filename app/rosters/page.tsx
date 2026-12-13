@@ -31,7 +31,7 @@ const ord = (n: number) => {
   return n + (s[(v - 20) % 10] || s[v] || s[0]);
 };
 const plural = (n: number, word: string) => `${n} ${word}${n === 1 ? "" : "s"}`;
-const acqColor = (k: AcqKind) => (k === "trade" ? "#8a5a14" : k === "draft" ? "#6b6b63" : "var(--accent)");
+const acqColor = (k: AcqKind) => (k === "trade" ? "#8a5a14" : k === "draft" ? "var(--muted-light)" : "var(--accent)");
 const acqText = (r: RosterRow) => r.acq.label + (r.acq.week ? ` · wk ${r.acq.week}` : "");
 const teamHref = (season: number, mgr: string, week?: number) =>
   `/rosters?season=${season}&mgr=${managerSlug(mgr)}${week ? `&week=${week}` : ""}`;
@@ -45,9 +45,9 @@ export default async function RostersPage({ searchParams }: { searchParams: Prom
 
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
-      <header className="bg-[#151515] text-[#f5f5f0] px-4 md:px-10 pt-8 md:pt-[52px]">
+      <header className="bg-foreground text-background px-4 md:px-10 pt-8 md:pt-[52px]">
         <div className="max-w-[1160px] mx-auto">
-          <div className="text-[11px] tracking-[.14em] text-[var(--accent-light)] mb-2.5" style={MONO}>
+          <div className="text-[11px] tracking-[.14em] text-[var(--accent-light)] mb-3" style={MONO}>
             ROSTER ARCHIVE
           </div>
           <h1 className="text-[clamp(44px,7vw,76px)] leading-[.92] mb-3 tracking-[.01em]" style={BEBAS}>
@@ -65,11 +65,11 @@ export default async function RostersPage({ searchParams }: { searchParams: Prom
               <Link
                 key={t.id}
                 href={t.href}
-                className={`flex flex-col gap-[3px] px-5 pt-3.5 pb-[13px] min-w-[150px] flex-[1_1_150px] max-w-[260px] ${
-                  tab === t.id ? "bg-[#f5f5f0] text-[#151515]" : "bg-[#262624] text-[#d6d6cc] hover:text-white"
+                className={`flex flex-col gap-[4px] px-5 pt-4 pb-[12px] min-w-[150px] flex-[1_1_150px] max-w-[260px] ${
+                  tab === t.id ? "bg-background text-foreground" : "bg-[#262624] text-[var(--rule)] hover:text-white"
                 }`}
               >
-                <span className="text-[11px] font-semibold tracking-[.12em]" style={MONO}>
+                <span className="text-[11px] font-semibold tracking-[.14em]" style={MONO}>
                   {t.label}
                 </span>
                 <span className="text-[13px] opacity-80">{t.desc}</span>
@@ -126,10 +126,10 @@ function TeamsTab({ sp }: { sp: Params }) {
         />
       </div>
 
-      <section className="bg-white border border-[#e2e2da]">
-        <div className="px-4 md:px-6 pt-5 pb-[18px] flex flex-wrap justify-between items-end gap-x-6 gap-y-3 border-b border-[#e2e2da]">
+      <section className="bg-white border border-[var(--hairline)]">
+        <div className="px-4 md:px-6 pt-5 pb-[20px] flex flex-wrap justify-between items-end gap-x-6 gap-y-3 border-b border-[var(--hairline)]">
           <div className="min-w-0">
-            <div className="text-[11px] tracking-[.12em] text-[#6b6b63] mb-1" style={MONO}>
+            <div className="text-[11px] tracking-[.14em] text-[var(--muted-light)] mb-1" style={MONO}>
               {mgr.toUpperCase()} · {season}
             </div>
             <div className="text-[clamp(32px,4.4vw,44px)] leading-[.95] tracking-[.01em] [overflow-wrap:anywhere]" style={BEBAS}>
@@ -139,10 +139,10 @@ function TeamsTab({ sp }: { sp: Params }) {
           <div className="flex gap-6 flex-wrap">
             {facts.map((f) => (
               <div key={f.k} className="flex flex-col gap-0.5">
-                <span className="text-[10px] tracking-[.12em] text-[#6b6b63]" style={MONO}>
+                <span className="text-[11px] tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
                   {f.k}
                 </span>
-                <span className="text-[18px] font-bold tabular-nums">{f.v}</span>
+                <span className="text-[18px] font-medium tabular-nums">{f.v}</span>
               </div>
             ))}
           </div>
@@ -179,12 +179,12 @@ function WeekScrubber({
   inProgress: boolean;
 }) {
   const g = v.game;
-  const resultColor = g?.result === "W" ? "var(--accent)" : g?.result === "L" ? "#a3412f" : "#6b6b63";
-  const arrow = "w-11 h-9 border border-[#d6d6cc] bg-white text-base text-[#151515] flex items-center justify-center";
+  const resultColor = g?.result === "W" ? "var(--accent)" : g?.result === "L" ? "#a3412f" : "var(--muted-light)";
+  const arrow = "w-11 h-9 border border-[var(--rule)] bg-white text-base text-foreground flex items-center justify-center";
   return (
-    <div className="px-4 md:px-6 py-4 flex flex-col gap-3 bg-[#fafaf6] border-b border-[#e2e2da]">
+    <div className="px-4 md:px-6 py-4 flex flex-col gap-3 bg-[#fafaf6] border-b border-[var(--hairline)]">
       <div className="flex justify-between items-center gap-3 flex-wrap">
-        <span className="text-[11px] font-semibold tracking-[.12em] text-[#6b6b63]" style={MONO}>
+        <span className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
           ROSTER AS OF
         </span>
         <div className="flex gap-1.5">
@@ -207,8 +207,8 @@ function WeekScrubber({
               scroll={false}
               title={playoff ? `Week ${wk} · playoffs` : `Week ${wk}`}
               aria-current={on ? "page" : undefined}
-              className={`min-w-[38px] h-9 px-2 flex items-center justify-center border text-[12px] font-semibold tracking-[.06em] tabular-nums ${
-                on ? "bg-[#151515] text-white border-[#151515]" : `${playoff ? "bg-[#eef3ef]" : "bg-white"} text-[#151515] border-[#d6d6cc]`
+              className={`min-w-[38px] h-9 px-2 flex items-center justify-center border text-[12px] font-semibold tracking-[.08em] tabular-nums ${
+                on ? "bg-foreground text-white border-foreground" : `${playoff ? "bg-[#eef3ef]" : "bg-white"} text-foreground border-[var(--rule)]`
               }`}
               style={MONO}
             >
@@ -221,7 +221,7 @@ function WeekScrubber({
           scroll={false}
           title={inProgress ? "Latest roster" : "End-of-season roster"}
           aria-current={v.isFinal ? "page" : undefined}
-          className={`min-w-16 h-9 px-2 flex items-center justify-center border border-[var(--accent)] text-[12px] font-semibold tracking-[.06em] ${
+          className={`min-w-16 h-9 px-2 flex items-center justify-center border border-[var(--accent)] text-[12px] font-semibold tracking-[.08em] ${
             v.isFinal ? "bg-[var(--accent)] text-white" : "bg-white text-[var(--accent)]"
           }`}
           style={MONO}
@@ -229,8 +229,8 @@ function WeekScrubber({
           {inProgress ? "LATEST" : "FINAL"}
         </Link>
       </div>
-      <div className="text-[14px] text-[#151515] flex gap-2 items-baseline flex-wrap">
-        <strong className="font-bold">
+      <div className="text-[14px] text-foreground flex gap-2 items-baseline flex-wrap">
+        <strong className="font-medium">
           {v.isFinal
             ? `${inProgress ? "Latest" : "Final"} roster · after week ${v.week}`
             : `Week ${v.week}${v.week >= v.playoffStart ? " · Playoffs" : ""}`}
@@ -252,7 +252,7 @@ function RosterGroup({ title, rows, v }: { title: string; rows: RosterRow[]; v: 
   return (
     <div>
       <div
-        className={`grid ${cols} gap-3 px-4 md:px-6 pt-3.5 pb-2 text-[10px] font-semibold tracking-[.12em] text-[#6b6b63] border-b border-[#e2e2da]`}
+        className={`grid ${cols} gap-3 px-4 md:px-6 pt-4 pb-2 text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] border-b border-[var(--hairline)]`}
         style={MONO}
       >
         <span className="col-span-2">{title}</span>
@@ -265,10 +265,10 @@ function RosterGroup({ title, rows, v }: { title: string; rows: RosterRow[]; v: 
         return (
           <div
             key={r.player}
-            className={`grid ${cols} gap-3 items-center px-4 md:px-6 py-2.5 border-b border-[#efefe8] ${r.isNew ? "bg-[#f1f6f2]" : "bg-white"}`}
+            className={`grid ${cols} gap-3 items-center px-4 md:px-6 py-3 border-b border-[var(--hairline)] ${r.isNew ? "bg-[#f1f6f2]" : "bg-white"}`}
           >
             <span
-              className={`text-[11px] font-semibold tracking-[.04em] ${r.started ? "text-[#151515]" : "text-[#8a8a80]"}`}
+              className={`text-[11px] font-semibold tracking-[.08em] ${r.started ? "text-foreground" : "text-[var(--muted-light)]"}`}
               style={MONO}
             >
               {r.slot}
@@ -277,17 +277,17 @@ function RosterGroup({ title, rows, v }: { title: string; rows: RosterRow[]; v: 
               <div className="flex items-center gap-1.5 min-w-0">
                 <Link
                   href={playerHref(r.player)}
-                  className="text-[15px] font-semibold overflow-hidden text-ellipsis whitespace-nowrap text-[#151515] hover:text-[var(--accent)]"
+                  className="text-[15px] font-semibold overflow-hidden text-ellipsis whitespace-nowrap text-foreground hover:text-[var(--accent)]"
                 >
                   {r.player}
                 </Link>
                 {r.isNew && (
-                  <span className="text-[10px] font-semibold tracking-[.08em] text-[var(--accent)]" style={MONO}>
+                  <span className="text-[11px] font-semibold tracking-[.08em] text-[var(--accent)]" style={MONO}>
                     NEW
                   </span>
                 )}
               </div>
-              <span className="text-[12px] text-[#6b6b63]">
+              <span className="text-[12px] text-[var(--muted-light)]">
                 {meta || "—"}
                 <span className="min-[760px]:hidden"> · {acqText(r)}</span>
               </span>
@@ -297,11 +297,11 @@ function RosterGroup({ title, rows, v }: { title: string; rows: RosterRow[]; v: 
             </span>
             <div className="text-right flex flex-col gap-px">
               <span
-                className={`text-[15px] font-bold tabular-nums ${!v.isFinal && !r.started ? "text-[#8a8a80]" : "text-[#151515]"}`}
+                className={`text-[15px] font-medium tabular-nums ${!v.isFinal && !r.started ? "text-[var(--muted-light)]" : "text-foreground"}`}
               >
                 {v.isFinal ? f1(r.season.pts) : f1(r.points)}
               </span>
-              <span className="text-[11px] text-[#8a8a80] tabular-nums">
+              <span className="text-[11px] text-[var(--muted-light)] tabular-nums">
                 {v.isFinal
                   ? `${r.season.starts} of ${plural(r.season.weeks, "wk")} started`
                   : r.projected != null
@@ -312,7 +312,7 @@ function RosterGroup({ title, rows, v }: { title: string; rows: RosterRow[]; v: 
             {!v.isFinal && (
               <div className="hidden min-[760px]:flex text-right flex-col gap-px">
                 <span className="text-[14px] font-semibold tabular-nums">{f1(r.season.pts)}</span>
-                <span className="text-[11px] text-[#8a8a80]">{plural(r.season.starts, "start")}</span>
+                <span className="text-[11px] text-[var(--muted-light)]">{plural(r.season.starts, "start")}</span>
               </div>
             )}
           </div>
@@ -324,10 +324,10 @@ function RosterGroup({ title, rows, v }: { title: string; rows: RosterRow[]; v: 
 
 function MoveItem({ player, sub, tradeId }: { player: string; sub: string; tradeId?: string }) {
   return (
-    <div className="flex justify-between items-baseline gap-2.5 pb-2 border-b border-[#efefe8]">
+    <div className="flex justify-between items-baseline gap-3 pb-2 border-b border-[var(--hairline)]">
       <div className="min-w-0 flex flex-col gap-0.5">
         <span className="text-[14px] font-semibold">{player}</span>
-        <span className="text-[12px] text-[#6b6b63]">{sub}</span>
+        <span className="text-[12px] text-[var(--muted-light)]">{sub}</span>
       </div>
       {tradeId && (
         <Link href={tradeHref(tradeId)} className="text-[12px] font-semibold text-[var(--accent)] whitespace-nowrap">
@@ -341,7 +341,7 @@ function MoveItem({ player, sub, tradeId }: { player: string; sub: string; trade
 function MoveGroup({ title, color, children }: { title: string; color: string; children: React.ReactNode }) {
   return (
     <div className="flex flex-col gap-2">
-      <div className="text-[10px] font-semibold tracking-[.12em]" style={{ ...MONO, color }}>
+      <div className="text-[11px] font-semibold tracking-[.14em]" style={{ ...MONO, color }}>
         {title}
       </div>
       {children}
@@ -353,8 +353,8 @@ function MovesPanel({ v, season }: { v: TeamView; season: number }) {
   const ins = v.changes?.ins ?? [];
   const outs = v.changes?.outs ?? [];
   return (
-    <aside className="min-w-0 bg-white px-4 md:px-6 pt-[18px] pb-6 flex flex-col gap-[18px] border-t border-[#e2e2da] min-[1000px]:border-t-0 min-[1000px]:border-l">
-      <div className="text-[11px] font-semibold tracking-[.12em] text-[#6b6b63]" style={MONO}>
+    <aside className="min-w-0 bg-white px-4 md:px-6 pt-[20px] pb-6 flex flex-col gap-[20px] border-t border-[var(--hairline)] min-[1000px]:border-t-0 min-[1000px]:border-l">
+      <div className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
         {v.isFinal ? `${season} SEASON MOVES` : `CHANGES SINCE WEEK ${v.week - 1}`}
       </div>
       {v.final && (
@@ -375,7 +375,7 @@ function MovesPanel({ v, season }: { v: TeamView; season: number }) {
         </>
       )}
       {v.changes && !ins.length && !outs.length && (
-        <p className="m-0 text-[14px] text-[#6b6b63]">
+        <p className="m-0 text-[14px] text-[var(--muted-light)]">
           {v.week === v.weeks[0] ? "Opening-week roster." : "No roster changes this week."}
         </p>
       )}
@@ -431,11 +431,11 @@ function TradesTab({ sp }: { sp: Params }) {
             className="flex-[1_1_200px]"
           />
         </div>
-        <span className="text-[11px] tracking-[.12em] text-[#6b6b63]" style={MONO}>
+        <span className="text-[11px] tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
           {list.length} TRADE{list.length === 1 ? "" : "S"}
         </span>
       </div>
-      <p className="m-0 text-[13px] text-[#6b6b63] max-w-[640px]">
+      <p className="m-0 text-[13px] text-[var(--muted-light)] max-w-[640px]">
         Points are what each side&apos;s new players scored in their new team&apos;s starting lineup for the rest of that
         season. More points = won the trade.
       </p>
@@ -443,7 +443,7 @@ function TradesTab({ sp }: { sp: Params }) {
         <TradeCard key={t.id} t={t} focused={t.id === focus} />
       ))}
       {focus && list.some((t) => t.id === focus) && <ScrollToId id={focus} />}
-      {!list.length && <p className="m-0 py-8 text-[14px] text-[#6b6b63]">No trades match these filters.</p>}
+      {!list.length && <p className="m-0 py-8 text-[14px] text-[var(--muted-light)]">No trades match these filters.</p>}
     </main>
   );
 }
@@ -453,10 +453,10 @@ function TradeCard({ t, focused }: { t: Trade; focused: boolean }) {
   return (
     <article
       id={t.id}
-      className={`scroll-mt-[124px] md:scroll-mt-[90px] bg-white border ${focused ? "border-[var(--accent)] shadow-[0_0_0_2px_var(--accent)]" : "border-[#e2e2da]"}`}
+      className={`scroll-mt-[124px] md:scroll-mt-[92px] bg-white border ${focused ? "border-[var(--accent)] shadow-[0_0_0_2px_var(--accent)]" : "border-[var(--hairline)]"}`}
     >
       <div
-        className="px-4 md:px-6 py-3 border-b border-[#e2e2da] flex justify-between gap-3 flex-wrap text-[11px] font-semibold tracking-[.12em] text-[#6b6b63]"
+        className="px-4 md:px-6 py-3 border-b border-[var(--hairline)] flex justify-between gap-3 flex-wrap text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)]"
         style={MONO}
       >
         <span>
@@ -468,37 +468,37 @@ function TradeCard({ t, focused }: { t: Trade; focused: boolean }) {
         {t.sides.map((s) => (
           <div
             key={s.mgr}
-            className={`px-4 md:px-6 pt-4 pb-[18px] flex flex-col gap-2.5 border-r border-b border-[#efefe8] ${s.won ? "bg-[#f1f6f2]" : "bg-white"}`}
+            className={`px-4 md:px-6 pt-4 pb-[20px] flex flex-col gap-3 border-r border-b border-[var(--hairline)] ${s.won ? "bg-[#f1f6f2]" : "bg-white"}`}
           >
             <div className="flex justify-between items-baseline gap-3">
               <Link href={teamHref(t.season, s.mgr, t.week)} className="flex flex-col gap-0.5 min-w-0">
-                <span className="text-[16px] font-bold text-[#151515]">{s.mgr}</span>
+                <span className="text-[16px] font-medium text-foreground">{s.mgr}</span>
                 <span className="text-[12px] text-[var(--accent)] font-medium">{s.team} · see roster →</span>
               </Link>
               <div className="text-right flex flex-col gap-0.5 shrink-0">
-                <span className="text-[18px] font-bold tabular-nums">{f1(s.total)}</span>
+                <span className="text-[18px] font-medium tabular-nums">{f1(s.total)}</span>
                 <span
-                  className={`text-[10px] font-semibold tracking-[.1em] ${s.won ? "text-[var(--accent)]" : "text-[#8a8a80]"}`}
+                  className={`text-[11px] font-semibold tracking-[.08em] ${s.won ? "text-[var(--accent)]" : "text-[var(--muted-light)]"}`}
                   style={MONO}
                 >
                   {s.won ? "WON THE TRADE" : "PTS AFTER TRADE"}
                 </span>
               </div>
             </div>
-            <div className="text-[10px] font-semibold tracking-[.12em] text-[#6b6b63]" style={MONO}>
+            <div className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
               RECEIVED
             </div>
             {s.gets.map((g) => (
               <div key={g.player} className="flex justify-between gap-3 text-[14px]">
                 <span className="min-w-0">
-                  <Link href={playerHref(g.player)} className="font-semibold text-[#151515] hover:text-[var(--accent)]">
+                  <Link href={playerHref(g.player)} className="font-semibold text-foreground hover:text-[var(--accent)]">
                     {g.player}
                   </Link>{" "}
-                  <span className="text-[#6b6b63] text-[12px]">
+                  <span className="text-[var(--muted-light)] text-[12px]">
                     {[g.pos, g.nfl ? g.nfl.toUpperCase() : ""].filter(Boolean).join(" · ")}
                   </span>
                 </span>
-                <span className="tabular-nums text-[#151515] whitespace-nowrap">
+                <span className="tabular-nums text-foreground whitespace-nowrap">
                   {f1(g.pts)} · {g.starts} st
                 </span>
               </div>

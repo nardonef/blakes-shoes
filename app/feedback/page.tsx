@@ -5,10 +5,10 @@ export const metadata = { title: "Feedback | Blake's Shoes" };
 export default function FeedbackPage() {
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
-      <header className="bg-[#151515] text-[#f5f5f0] px-4 md:px-10 py-8 md:py-[52px]">
+      <header className="bg-foreground text-background px-4 md:px-10 py-8 md:py-[52px]">
         <div className="max-w-[1160px] mx-auto">
           <div
-            className="text-[11px] font-semibold tracking-[.26em] text-[var(--accent-light)] mb-2.5"
+            className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-light)] mb-3"
             style={{ fontFamily: "var(--font-geist-mono)" }}
           >
             TALK TO THE COMMISH

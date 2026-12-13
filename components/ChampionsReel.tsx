@@ -28,13 +28,13 @@ export default function ChampionsReel({ champions }: { champions: ReelChampion[]
     <div
       key={`${copy}-${c.year}`}
       aria-hidden={copy === 1 || undefined}
-      className="flex items-center gap-3 px-7 py-3.5 border-r border-[#262624] whitespace-nowrap"
+      className="flex items-center gap-3 px-7 py-4 border-r border-[#262624] whitespace-nowrap"
     >
       <div className="relative w-[34px] h-[34px] rounded-full overflow-hidden shrink-0 bg-[var(--accent)] flex items-center justify-center">
         {c.image ? (
           <Image src={c.image} alt={copy === 0 ? c.manager : ""} fill sizes="34px" className="object-cover" />
         ) : (
-          <span className="text-[16px] text-[#f5f5f0]" style={{ fontFamily: "var(--font-bebas-neue)" }}>
+          <span className="text-[16px] text-background" style={{ fontFamily: "var(--font-bebas-neue)" }}>
             {c.manager.charAt(0)}
           </span>
         )}
@@ -42,7 +42,7 @@ export default function ChampionsReel({ champions }: { champions: ReelChampion[]
       <span className="text-[24px] leading-none text-[var(--accent-light)]" style={{ fontFamily: "var(--font-bebas-neue)" }}>
         {c.year}
       </span>
-      <span className="text-[11px] tracking-[.12em] text-[#d4d4d0]" style={{ fontFamily: "var(--font-geist-mono)" }}>
+      <span className="text-[11px] tracking-[.14em] text-[var(--dim)]" style={{ fontFamily: "var(--font-geist-mono)" }}>
         {c.manager.toUpperCase()}
       </span>
     </div>

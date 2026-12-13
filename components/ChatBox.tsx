@@ -50,7 +50,7 @@ export default function ChatBox() {
     <div className="max-w-[760px] mx-auto px-4 flex flex-col min-h-[calc(100dvh-110px)] md:min-h-[calc(100dvh-68px)]">
       {empty ? (
         <div className="flex-1 flex flex-col items-center justify-center text-center py-10">
-          <h1 className="text-[56px] md:text-[80px] leading-[.9] text-[#151515]" style={{ fontFamily: "var(--font-bebas-neue)" }}>
+          <h1 className="text-[56px] md:text-[80px] leading-[.9] text-foreground" style={{ fontFamily: "var(--font-bebas-neue)" }}>
             SHOES<span className="text-[var(--accent)]">GPT</span>
           </h1>
           <p className="mt-2 mb-8 text-[15px] text-[var(--body-text)]">
@@ -75,7 +75,7 @@ export default function ChatBox() {
             <button
               type="button"
               onClick={newChat}
-              className="min-h-11 px-4 text-[11px] font-semibold tracking-[.16em] text-[var(--muted-light)] border border-[var(--rule)] rounded-full hover:text-[#151515] hover:border-[#151515]"
+              className="min-h-11 px-4 text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] border border-[var(--rule)] rounded-full hover:text-foreground hover:border-foreground"
               style={mono}
             >
               + NEW CHAT
@@ -86,7 +86,7 @@ export default function ChatBox() {
             const text = m.parts.map((p) => (p.type === "text" ? p.text : "")).join("");
             if (m.role === "user") {
               return (
-                <div key={m.id} className="self-end max-w-[85%] bg-white border border-[var(--hairline)] rounded-2xl px-4 py-2.5 text-[15px] leading-[1.5] text-[#151515] whitespace-pre-wrap break-words">
+                <div key={m.id} className="self-end max-w-[85%] bg-white border border-[var(--hairline)] rounded-2xl px-4 py-3 text-[15px] leading-[1.5] text-foreground whitespace-pre-wrap break-words">
                   {text}
                 </div>
               );
@@ -94,7 +94,7 @@ export default function ChatBox() {
             return (
               <div key={m.id} className="flex gap-3">
                 <Avatar />
-                <div className="flex-1 min-w-0 pt-1 text-[15px] leading-[1.6] text-[#151515] whitespace-pre-wrap break-words">
+                <div className="flex-1 min-w-0 pt-1 text-[15px] leading-[1.6] text-foreground whitespace-pre-wrap break-words">
                   {text ||
                     (busy ? (
                       <Thinking />
@@ -149,14 +149,14 @@ export default function ChatBox() {
               }
             }}
             placeholder="Ask ShoesGPT"
-            className="flex-1 resize-none bg-transparent py-2.5 text-base text-[#151515] focus:outline-none"
+            className="flex-1 resize-none bg-transparent py-3 text-base text-foreground focus:outline-none"
           />
           {busy ? (
             <button
               type="button"
               onClick={stop}
               aria-label="Stop answering"
-              className="shrink-0 w-11 h-11 rounded-full bg-[#151515] flex items-center justify-center"
+              className="shrink-0 w-11 h-11 rounded-full bg-foreground flex items-center justify-center"
             >
               <span className="block w-3.5 h-3.5 bg-white rounded-[2px]" />
             </button>

@@ -27,7 +27,7 @@ export default function RostersSelect({ label, param, value, options, resets = [
   return (
     <label className={`flex flex-col gap-1.5 ${className}`}>
       <span
-        className="text-[11px] font-semibold tracking-[.12em] text-[#6b6b63]"
+        className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)]"
         style={{ fontFamily: "var(--font-geist-mono)" }}
       >
         {label}
@@ -35,7 +35,7 @@ export default function RostersSelect({ label, param, value, options, resets = [
       <select
         value={value}
         onChange={(e) => onChange(e.target.value)}
-        className="h-11 px-3 border border-[#d6d6cc] bg-white text-[15px] font-semibold text-[#151515]"
+        className="h-11 px-3 border border-[var(--rule)] bg-white text-[15px] font-semibold text-foreground"
       >
         {options.map((o) => (
           <option key={o.value} value={o.value}>

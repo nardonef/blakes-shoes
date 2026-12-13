@@ -6,10 +6,10 @@ export const metadata = { title: "Jobs | Blake's Shoes" };
 export default function JobsPage() {
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
-      <header className="bg-[#151515] text-[#f5f5f0] px-4 md:px-10 py-8 md:py-[52px]">
+      <header className="bg-foreground text-background px-4 md:px-10 py-8 md:py-[52px]">
         <div className="max-w-[1160px] mx-auto">
           <div
-            className="text-[11px] font-semibold tracking-[.26em] text-[var(--accent-light)] mb-2.5"
+            className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-light)] mb-3"
             style={{ fontFamily: "var(--font-geist-mono)" }}
           >
             LEAGUE OPERATIONS
@@ -27,7 +27,7 @@ export default function JobsPage() {
         <section>
           <div className="bg-white">
             <div
-              className="grid grid-cols-[140px_1fr] md:grid-cols-[260px_1fr] bg-[#151515] text-[#f5f5f0] text-[9.5px] font-semibold tracking-[.16em]"
+              className="grid grid-cols-[140px_1fr] md:grid-cols-[260px_1fr] bg-foreground text-background text-[11px] font-semibold tracking-[.14em]"
               style={{ fontFamily: "var(--font-geist-mono)" }}
             >
               <div className="px-4 md:px-6 py-3">HOLDER</div>
@@ -58,9 +58,9 @@ export default function JobsPage() {
           </div>
         </section>
 
-        <section className="bg-[var(--accent)] text-[#f5f5f0] p-6 md:p-9">
+        <section className="bg-[var(--accent)] text-background p-6 md:p-9">
           <div
-            className="text-[11px] font-semibold tracking-[.26em] text-[var(--accent-pale)] mb-[18px]"
+            className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-pale)] mb-[20px]"
             style={{ fontFamily: "var(--font-geist-mono)" }}
           >
             JOBS PENDING
