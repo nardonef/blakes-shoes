@@ -8,6 +8,7 @@ import {
   rarityAnswers,
   shareLine,
   throwLabel,
+  zoneAt,
   type Prompt,
 } from "./trivia";
 import { NFL_PROMPTS, triviaPool } from "./trivia-prompts";
@@ -167,6 +168,16 @@ describe("labels", () => {
     expect(throwLabel(100)).toBe("TOUCHDOWN");
     expect(throwLabel(75)).toBe("BOMB");
     expect(throwLabel(0)).toBe("INCOMPLETE");
-    expect(shareLine(346, [100, 45, 10, 0, 70, 20, 5])).toBe("DEEP BALL #346: 250/700 YDS [#+-x#--]");
+    expect(shareLine(346, [100, 45, 10, 0, 70, 20, 5])).toBe("SHOESIONS #346: 250/700 YDS [#+-x#--]");
+  });
+});
+
+describe("zoneAt", () => {
+  it("finds the deepest zone reached", () => {
+    expect(zoneAt(0).name).toBe("UPPER DECK");
+    expect(zoneAt(99).name).toBe("UPPER DECK");
+    expect(zoneAt(100).name).toBe("CLUB LEVEL");
+    expect(zoneAt(470).name).toBe("THE SIDELINE");
+    expect(zoneAt(700).name).toBe("UNDER THE TURF");
   });
 });

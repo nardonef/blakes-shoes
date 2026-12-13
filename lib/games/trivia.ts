@@ -1,4 +1,4 @@
-// DEEP BALL: the daily trivia game. Seven prompts a day, the same for everyone; name one answer to
+// SHOESIONS: the daily trivia game. Seven prompts a day, the same for everyone; name one answer to
 // each before the clock runs out. Obvious answers barely move the ball, rare ones go deep: every
 // answer is worth 1-100 yards, so a perfect day is 700.
 
@@ -157,5 +157,24 @@ export function throwLabel(yards: number): string {
 /** Share line, one mark per prompt: # for 70+ yards, + for 40+, - for any gain, x for a miss. */
 export function shareLine(day: number, yards: number[]): string {
   const marks = yards.map((y) => (y >= 70 ? "#" : y >= 40 ? "+" : y > 0 ? "-" : "x")).join("");
-  return `DEEP BALL #${day}: ${yards.reduce((a, b) => a + b, 0)}/700 YDS [${marks}]`;
+  return `SHOESIONS #${day}: ${yards.reduce((a, b) => a + b, 0)}/700 YDS [${marks}]`;
+}
+
+/** The night-game descent: every yard drops you further from the upper deck toward the field. */
+export const ZONES = [
+  { at: 0, name: "UPPER DECK", note: "Nosebleeds. Binoculars recommended." },
+  { at: 100, name: "CLUB LEVEL", note: "Suites, shrimp cocktail, nobody watching the game." },
+  { at: 200, name: "LOWER BOWL", note: "Beer vendors patrol these aisles." },
+  { at: 300, name: "FRONT ROW", note: "Close enough to heckle the kicker." },
+  { at: 400, name: "THE SIDELINE", note: "Gatorade buckets and headsets." },
+  { at: 500, name: "THE FIELD", note: "Between the hashes, under the lights." },
+  { at: 600, name: "THE TUNNEL", note: "Where the legends walk out." },
+  { at: 700, name: "UNDER THE TURF", note: "A perfect day. Nobody has ever been down here." },
+] as const;
+
+export type Zone = (typeof ZONES)[number];
+
+/** The deepest zone a running total has reached. */
+export function zoneAt(yards: number): Zone {
+  return [...ZONES].reverse().find((z) => yards >= z.at) ?? ZONES[0];
 }

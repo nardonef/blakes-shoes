@@ -1,4 +1,4 @@
-// Server-only: every DEEP BALL prompt. League prompts are built from the league's own data, with
+// Server-only: every SHOESIONS prompt. League prompts are built from the league's own data, with
 // yards set by how memorable each answer is in league history. NFL prompts are written by hand with preset yards;
 // they stick to closed lists that don't change week to week.
 
