@@ -216,7 +216,7 @@ draft: every draft pick, snake order (15 rounds in 2012, 16 after)
   season, round INTEGER, pick INTEGER (overall, 1 = first pick), manager, team, player,
   position TEXT ('' when unknown). A handful of picks are player = 'Unknown player...'.
   Join to lineups/transactions on (season, player) to see how a pick worked out.
-Manager names are full display names (e.g. 'Ryan Kaplan'). Games against a hidden Yahoo manager have opponent = 'Hidden manager'.`;
+Manager names are full display names (e.g. 'Ryan Kaplan').`;
 
 // Runs inside the child process (CommonJS via `node -e`).
 const CHILD_SOURCE = `

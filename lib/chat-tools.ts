@@ -70,7 +70,6 @@ export function listManagers() {
   return {
     currentOwners: CURRENT_OWNERS.map((o) => ({ name: o.name, currentTeam: o.team })),
     allManagersEver: allManagerNames(),
-    note: "Some seasons include managers hidden by Yahoo privacy settings; they are excluded.",
   };
 }
 

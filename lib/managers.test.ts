@@ -35,7 +35,8 @@ describe("manager registry", () => {
   it("names a hidden manager only for the season and team they ran", () => {
     expect(personFor(2017, "Cam Shoopton", HIDDEN)).toBe("John Cox");
     expect(personFor(2012, "Brianas red carpet", HIDDEN)).toBe("Ryan Jenks");
-    expect(personFor(2012, "Chelsea vigorita", HIDDEN)).toBe(HIDDEN);
+    expect(personFor(2012, "Chelsea vigorita", HIDDEN)).toBe("Amin");
+    expect(personFor(2013, "Blue Sparks", HIDDEN)).toBe("Jake Slagle");
     expect(personFor(2018, "Cam Shoopton", HIDDEN)).toBe(HIDDEN);
   });
 
@@ -46,9 +47,17 @@ describe("manager registry", () => {
     }
   });
 
-  it("leaves the 11 unidentified hidden team-seasons hidden", () => {
+  it("identifies every hidden team-season", () => {
     expect(standingsData.filter((s) => s.manager_name === HIDDEN)).toHaveLength(16);
-    expect(standings.filter((s) => s.manager_name === HIDDEN)).toHaveLength(11);
+    expect(standings.filter((s) => s.manager_name === HIDDEN)).toEqual([]);
+  });
+
+  it("never gives one person two teams in a season", () => {
+    const seen = new Set<string>();
+    const doubles = standings
+      .map((s) => `${s.season_year} ${s.manager_name}`)
+      .filter((k) => seen.has(k) || !seen.add(k));
+    expect(doubles).toEqual([]);
   });
 });
 

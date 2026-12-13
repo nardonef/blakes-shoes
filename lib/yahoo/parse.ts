@@ -188,7 +188,8 @@ export function parseStandings(html: string): StandingRow[] {
     return {
       team_id: id,
       team: text(team),
-      rank: Number(text(c[0])),
+      // Clinched teams show a marker before the rank, e.g. "*1".
+      rank: Number(text(c[0]).replace(/\D/g, "")),
       wins, losses, ties,
       points_for: Number(text(c[3])),
       points_against: Number(text(c[4])),

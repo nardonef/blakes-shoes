@@ -51,7 +51,7 @@ describe("managers", () => {
     expect(managerLabel("john", "x")).toBe("John Cox");
     expect(managerLabel("newguy", "x")).toBe("Newguy");
     expect(managerLabel("Hidden manager", "MD Celtics")).toBe("MD Celtics (unknown manager)");
-    expect(getSeasonModel(2012)!.managers).toContain("MD Celtics (unknown manager)");
+    expect(getSeasonModel(2012)!.managers).toContain("John Cox");
     expect(managerSlug("Blake Kozloski")).toBe("blake-kozloski");
   });
 

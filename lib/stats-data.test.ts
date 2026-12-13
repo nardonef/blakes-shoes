@@ -36,6 +36,13 @@ import championsData from "@/data/champions.json";
 import standingsData from "@/data/standings.json";
 import type { Champion, Standing } from "@/types/stats";
 
+describe("standings data", () => {
+  it("gives every team-season a rank from 1 to 12", () => {
+    const bad = (standingsData as Standing[]).filter((s) => !(s.final_rank >= 1 && s.final_rank <= 12));
+    expect(bad.map((s) => `${s.season_year} ${s.team_name}: ${s.final_rank}`)).toEqual([]);
+  });
+});
+
 describe("resolveManagerName", () => {
   it("maps an account name to the person's full name", () => {
     expect(resolveManagerName("efuego93")).toBe("Eric Rios");
@@ -70,11 +77,12 @@ describe("account merging across stats aggregators", () => {
     }
   });
 
-  it("John Cox's totals include both accounts and his hidden 2017 season", () => {
+  it("John Cox's totals include both accounts and his hidden 2012-2014 and 2017 seasons", () => {
+    const hidden = ["2012|MD Celtics", "2013|allie's exorcist", "2014|Vals Conserta bottle", "2017|Cam Shoopton"];
     const rows = (standingsData as Standing[]).filter(
-      (s) => ["John", "john"].includes(s.manager_name) || (s.season_year === 2017 && s.team_name === "Cam Shoopton"),
+      (s) => ["John", "john"].includes(s.manager_name) || hidden.includes(`${s.season_year}|${s.team_name}`),
     );
-    expect(rows).toHaveLength(9);
+    expect(rows).toHaveLength(12);
     const john = getManagerStats().find((s) => s.manager === "John Cox");
     expect(john?.totalWins).toBe(rows.reduce((a, s) => a + s.wins, 0));
     expect(john?.totalLosses).toBe(rows.reduce((a, s) => a + s.losses, 0));

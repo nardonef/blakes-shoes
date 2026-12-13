@@ -10,16 +10,17 @@ describe("buildLeagueTables", () => {
   const t = buildLeagueTables();
 
   it("has one games row per visible side of every matchup", () => {
-    // 2012-2025: 1314 matchups x 2 sides, minus the 161 sides played by still-unknown hidden managers.
+    // 2012-2025: 1314 matchups x 2 sides; every hidden manager is identified, so no side is dropped.
     // (Pinned to finished seasons; the season in progress keeps adding games.)
-    expect(t.games.filter((g) => g.season <= 2025)).toHaveLength(2467);
+    expect(t.games.filter((g) => g.season <= 2025)).toHaveLength(2628);
     expect(t.games.some((g) => g.manager === "--hidden--")).toBe(false);
   });
 
   it("resolves aliases and marks hidden opponents", () => {
     expect(t.games.some((g) => g.manager === "efuego93")).toBe(false);
     expect(t.games.some((g) => g.manager === "Eric Rios")).toBe(true);
-    expect(t.games.some((g) => g.opponent === "Hidden manager")).toBe(true);
+    // Every hidden manager is identified, so no opponent is left as "Hidden manager".
+    expect(t.games.some((g) => g.opponent === "Hidden manager")).toBe(false);
   });
 
   it("flags current owners", () => {
@@ -32,7 +33,8 @@ describe("buildLeagueTables", () => {
       const k = `${l.season}|${l.week}|${l.team}`;
       started.set(k, (started.get(k) ?? 0) + (l.points ?? 0));
     }
-    const off = t.games.filter((g) => Math.abs((started.get(`${g.season}|${g.week}|${g.team}`) ?? -1) - g.points) > 0.011);
+    // An abandoned team (Be Careful CJ!, 2016 weeks 13-15) scores 0 with no lineup rows.
+    const off = t.games.filter((g) => Math.abs((started.get(`${g.season}|${g.week}|${g.team}`) ?? 0) - g.points) > 0.011);
     expect(off).toEqual([]);
   });
 
