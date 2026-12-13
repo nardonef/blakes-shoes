@@ -3,7 +3,7 @@
 export default function Loading() {
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }} aria-busy="true" aria-label="Loading">
-      <div className="bg-[#151515] px-4 md:px-10 py-8 md:py-[52px]">
+      <div className="bg-foreground px-4 md:px-10 py-8 md:py-[52px]">
         <div className="max-w-[1160px] mx-auto flex flex-col gap-4">
           <div className="h-3 w-40 bg-[#2a2a28] motion-safe:animate-pulse" />
           <div className="h-14 md:h-20 w-72 max-w-full bg-[#2a2a28] motion-safe:animate-pulse" />

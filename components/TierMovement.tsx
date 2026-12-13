@@ -53,7 +53,7 @@ export default function TierMovement({ data }: { data: Movement }) {
       <p className="text-sm min-h-[2.6em] leading-[1.3] text-[var(--body-text)]" aria-live="polite">
         {current ? (
           <>
-            <b className="font-semibold text-[#151515]">{current.team}</b>:{" "}
+            <b className="font-semibold text-foreground">{current.team}</b>:{" "}
             {current.ranks.map((r, i) => `#${r} ${current.tiers[i]}`).join(" → ")}
           </>
         ) : (
@@ -62,7 +62,7 @@ export default function TierMovement({ data }: { data: Movement }) {
       </p>
 
       <div
-        className="mt-2 grid grid-cols-[28px_minmax(0,1fr)_minmax(0,1.35fr)] sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2 text-[10px] font-semibold tracking-[.14em] text-[var(--muted-light)]"
+        className="mt-2 grid grid-cols-[28px_minmax(0,1fr)_minmax(0,1.35fr)] sm:grid-cols-[minmax(0,1fr)_minmax(0,1.2fr)_minmax(0,1fr)] gap-x-2 text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)]"
         style={MONO}
       >
         <div className="text-right truncate">
@@ -158,7 +158,7 @@ export default function TierMovement({ data }: { data: Movement }) {
                   style={{ left: `${xPct(w, t.ranks.length)}%`, top: yPx(r) }}
                 >
                   {on && (
-                    <span className="text-[10px] font-semibold tabular-nums" style={MONO}>
+                    <span className="text-[11px] font-semibold tabular-nums" style={MONO}>
                       {r}
                     </span>
                   )}
@@ -174,7 +174,7 @@ export default function TierMovement({ data }: { data: Movement }) {
             <li
               key={name}
               aria-hidden="true"
-              className="absolute left-0 text-[9px] font-semibold tracking-[.16em] text-[var(--muted-light)] whitespace-nowrap leading-none"
+              className="absolute left-0 text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] whitespace-nowrap leading-none"
               style={{ ...MONO, top: i * bandH + 5 }}
             >
               {name.toUpperCase()}
@@ -191,7 +191,7 @@ export default function TierMovement({ data }: { data: Movement }) {
                   {t.ranks.at(-1)}
                 </span>
                 <span className={`min-w-0 line-clamp-2 ${active === t.team ? "font-semibold" : ""}`}>{t.team}</span>
-                <span className="ml-auto shrink-0 text-[10.5px] text-[var(--muted-light)] tabular-nums" style={MONO}>
+                <span className="ml-auto shrink-0 text-[11px] text-[var(--muted-light)] tabular-nums" style={MONO}>
                   {change(t)}
                 </span>
               </button>
@@ -206,7 +206,7 @@ export default function TierMovement({ data }: { data: Movement }) {
         </summary>
         <div className="overflow-x-auto">
           <table className="w-full text-left text-[13px]">
-            <thead className="text-[10px] tracking-[.12em] text-[var(--muted-light)]" style={MONO}>
+            <thead className="text-[11px] tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
               <tr>
                 <th className="py-1.5 pr-2 font-semibold">TEAM</th>
                 {weeks.map((w) => (

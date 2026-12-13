@@ -14,7 +14,7 @@ type Clip = { slug: string; date: string; likes?: number; width: number; height:
 function VideoCard({ v, title }: { v: Clip; title: React.ReactNode }) {
   return (
     <article id={v.slug} className="bg-white p-3 md:p-4 scroll-mt-20">
-      <div className="bg-[#151515] flex justify-center">
+      <div className="bg-foreground flex justify-center">
         <video
           controls
           playsInline
@@ -30,7 +30,7 @@ function VideoCard({ v, title }: { v: Clip; title: React.ReactNode }) {
       <h3 className="mt-3 text-[28px] md:text-[32px] leading-none" style={BEBAS}>
         {title}
       </h3>
-      <div className="mt-1.5 text-[10.5px] font-semibold tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
+      <div className="mt-1.5 text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
         {formatPostedOn(v.date).toUpperCase()} · {formatDuration(v.seconds)}
         {v.likes !== undefined && ` · ${v.likes} ${v.likes === 1 ? "LIKE" : "LIKES"}`}
       </div>
@@ -44,15 +44,15 @@ const GRID = "grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6 item
 export default function BigPetePage() {
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
-      <header className="bg-[#151515] text-[#f5f5f0] px-4 md:px-10 py-8 md:py-[52px]">
+      <header className="bg-foreground text-background px-4 md:px-10 py-8 md:py-[52px]">
         <div className="max-w-[1160px] mx-auto">
-          <div className="text-[11px] font-semibold tracking-[.26em] text-[var(--accent-light)] mb-2.5" style={MONO}>
+          <div className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-light)] mb-3" style={MONO}>
             BIG PETE
           </div>
           <h1 className="text-[48px] md:text-[88px] leading-[.86]" style={BEBAS}>
             DRAFT ORDER ANNOUNCEMENT ARCHIVES
           </h1>
-          <p className="mt-3 text-sm md:text-base text-[#c9c9c2] max-w-[560px]">
+          <p className="mt-3 text-sm md:text-base text-[var(--dim)] max-w-[560px]">
             Every year Big Pete reveals the draft order. Every reveal since 2016, newest first.
           </p>
         </div>
@@ -78,7 +78,7 @@ export default function BigPetePage() {
         </section>
 
         <section>
-          <div className="text-[11px] font-semibold tracking-[.26em] text-[var(--accent)] mb-1" style={MONO}>
+          <div className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent)] mb-1" style={MONO}>
             NOT A DRAFT ORDER
           </div>
           <h2 className="text-[34px] md:text-[48px] leading-none mb-4" style={BEBAS}>

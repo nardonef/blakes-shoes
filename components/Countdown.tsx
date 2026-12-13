@@ -47,9 +47,9 @@ export default function Countdown({ at }: { at: number }) {
   const values = unitsLeft(now == null ? 0 : at - now);
 
   return (
-    <div className="grid grid-cols-4 gap-1.5 md:gap-2.5">
+    <div className="grid grid-cols-4 gap-1.5 md:gap-3">
       {UNITS.map((u, i) => (
-        <div key={u.label} className="bg-[var(--panel)] text-center py-2.5 md:py-[15px] overflow-hidden">
+        <div key={u.label} className="bg-[var(--panel)] text-center py-3 md:py-[16px] overflow-hidden">
           <div
             ref={(el) => {
               digits.current[i] = el;
@@ -60,7 +60,7 @@ export default function Countdown({ at }: { at: number }) {
             {String(values[i]).padStart(2, "0")}
           </div>
           <div
-            className="text-[9.5px] tracking-[.18em] text-[var(--muted-dark)] mt-1"
+            className="text-[11px] tracking-[.14em] text-[var(--muted-dark)] mt-1"
             style={{ fontFamily: "var(--font-geist-mono)" }}
           >
             {u.label}

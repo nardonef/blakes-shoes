@@ -27,9 +27,9 @@ const POS: Record<string, { bg: string; fg: string }> = {
   WR: { bg: "#f3ead9", fg: "#8a5a14" },
   QB: { bg: "#f2e1dc", fg: "#a3412f" },
   TE: { bg: "#e3e8ee", fg: "#3f5670" },
-  K: { bg: "#efeee8", fg: "#6b6b63" },
-  DEF: { bg: "#efeee8", fg: "#6b6b63" },
-  "": { bg: "#fff", fg: "#8a8a80" },
+  K: { bg: "#efeee8", fg: "var(--muted-light)" },
+  DEF: { bg: "#efeee8", fg: "var(--muted-light)" },
+  "": { bg: "#fff", fg: "var(--muted-light)" },
 };
 const posStyle = (pos: string) => POS[pos] ?? POS[""];
 
@@ -86,9 +86,9 @@ function DraftContent({ model }: { model: DraftModel }) {
 
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
-      <header className="bg-[#151515] text-[#f5f5f0] px-4 md:px-10 pt-8 md:pt-[52px]">
+      <header className="bg-foreground text-background px-4 md:px-10 pt-8 md:pt-[52px]">
         <div className="max-w-[1160px] mx-auto">
-          <div className="text-[11px] tracking-[.14em] text-[var(--accent-light)] mb-2.5" style={MONO}>
+          <div className="text-[11px] tracking-[.14em] text-[var(--accent-light)] mb-3" style={MONO}>
             DRAFT ARCHIVE · {years[years.length - 1]}–{years[0]}
           </div>
           <h1 className="text-[clamp(44px,7vw,76px)] leading-[.92] mb-3 tracking-[.01em]" style={BEBAS}>
@@ -113,11 +113,11 @@ function DraftContent({ model }: { model: DraftModel }) {
                 key={t.id}
                 href={t.id === "board" ? "/draft" : `/draft?tab=${t.id}`}
                 scroll={false}
-                className={`flex flex-col gap-[3px] px-5 pt-3.5 pb-[13px] min-w-[150px] flex-[1_1_150px] max-w-[260px] ${
-                  tab === t.id ? "bg-[#f5f5f0] text-[#151515]" : "bg-[#262624] text-[#d6d6cc] hover:text-white"
+                className={`flex flex-col gap-[4px] px-5 pt-4 pb-[12px] min-w-[150px] flex-[1_1_150px] max-w-[260px] ${
+                  tab === t.id ? "bg-background text-foreground" : "bg-[#262624] text-[var(--rule)] hover:text-white"
                 }`}
               >
-                <span className="text-[11px] font-semibold tracking-[.12em]" style={MONO}>
+                <span className="text-[11px] font-semibold tracking-[.14em]" style={MONO}>
                   {t.label}
                 </span>
                 <span className="text-[13px] opacity-80">{t.desc}</span>
@@ -137,7 +137,7 @@ function DraftContent({ model }: { model: DraftModel }) {
 
 function Label({ children }: { children: React.ReactNode }) {
   return (
-    <span className="text-[11px] font-semibold tracking-[.12em] text-[#6b6b63]" style={MONO}>
+    <span className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
       {children}
     </span>
   );
@@ -156,7 +156,7 @@ function Select({
     <select
       value={value}
       onChange={(e) => onChange(e.target.value)}
-      className="h-11 px-3 border border-[#d6d6cc] bg-white text-[15px] font-semibold text-[#151515] w-full"
+      className="h-11 px-3 border border-[var(--rule)] bg-white text-[15px] font-semibold text-foreground w-full"
     >
       {options.map((o) => (
         <option key={o.value} value={o.value}>
@@ -192,7 +192,7 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
           { label: "Near slot", bg: "#fff" },
           { label: "Well below", bg: "#f8ece8" },
           { label: "Bust", bg: "#f0d6cf" },
-        ].map((l) => ({ ...l, border: "#d6d6cc" }));
+        ].map((l) => ({ ...l, border: "var(--rule)" }));
 
   return (
     <main className="tab-fade max-w-[1520px] mx-auto px-4 md:px-10 pt-7 pb-16 flex flex-col gap-4">
@@ -211,7 +211,7 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
           </label>
           <div className="flex flex-col gap-1.5">
             <Label>COLOR BY</Label>
-            <div className="flex border border-[#d6d6cc] bg-white h-11">
+            <div className="flex border border-[var(--rule)] bg-white h-11">
               {[
                 { id: "pos", label: "Position" },
                 { id: "value", label: "Value" },
@@ -221,7 +221,7 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
                   type="button"
                   aria-pressed={mode === m.id}
                   onClick={() => setParams({ color: m.id === "value" ? "value" : null })}
-                  className={`px-4 text-[14px] font-semibold ${mode === m.id ? "bg-[#151515] text-white" : "bg-white text-[#151515]"}`}
+                  className={`px-4 text-[14px] font-semibold ${mode === m.id ? "bg-foreground text-white" : "bg-white text-foreground"}`}
                 >
                   {m.label}
                 </button>
@@ -229,12 +229,12 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
             </div>
           </div>
           {S.inProgressThroughWeek != null && (
-            <span className="h-11 flex items-center px-3 bg-[#151515] text-white text-[11px] font-semibold tracking-[.12em]" style={MONO}>
+            <span className="h-11 flex items-center px-3 bg-foreground text-white text-[11px] font-semibold tracking-[.14em]" style={MONO}>
               IN PROGRESS · THROUGH WEEK {S.inProgressThroughWeek}
             </span>
           )}
         </div>
-        <div className="flex flex-wrap gap-x-3.5 gap-y-1.5 items-center">
+        <div className="flex flex-wrap gap-x-4 gap-y-1.5 items-center">
           {legend.map((l) => (
             <span key={l.label} className="flex items-center gap-1.5 text-[12px] text-[#4a4a44]">
               <span className="w-3.5 h-3.5 border" style={{ background: l.bg, borderColor: l.border }} />
@@ -274,13 +274,13 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
 
       <PickDetail season={S} pick={sel} />
 
-      <div className="overflow-x-auto border border-[#e2e2da] bg-white">
+      <div className="overflow-x-auto border border-[var(--hairline)] bg-white">
         <div
           className="grid [--cw:104px] min-[760px]:[--cw:112px] grid-cols-[48px_repeat(var(--n),minmax(var(--cw),1fr))] min-w-[calc(48px+var(--n)*var(--cw))]"
           style={{ "--n": S.n } as React.CSSProperties}
         >
           <div
-            className="sticky left-0 z-[2] bg-[#fafaf6] border-b border-[#d6d6cc] border-r border-r-[#e2e2da] px-2 py-2.5 text-[10px] font-semibold tracking-[.1em] text-[#6b6b63] flex items-end"
+            className="sticky left-0 z-[2] bg-[#fafaf6] border-b border-[var(--rule)] border-r border-r-[var(--hairline)] px-2 py-3 text-[11px] font-semibold tracking-[.08em] text-[var(--muted-light)] flex items-end"
             style={MONO}
           >
             RD
@@ -292,10 +292,10 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
               <div
                 key={m}
                 title={`${m} · ${t.team} · ${ord(t.rank)} in draft points`}
-                className="bg-[#fafaf6] border-b border-[#d6d6cc] border-r border-r-[#efefe8] px-2.5 pt-2.5 pb-[9px] flex flex-col gap-1 min-w-0"
+                className="bg-[#fafaf6] border-b border-[var(--rule)] border-r border-r-[var(--hairline)] px-3 pt-3 pb-[8px] flex flex-col gap-1 min-w-0"
               >
                 <span
-                  className={`text-[13px] font-bold truncate ${unknown ? "text-[#6b6b63] italic" : "text-[#151515]"}`}
+                  className={`text-[13px] font-medium truncate ${unknown ? "text-[var(--muted-light)]" : "text-foreground"}`}
                 >
                   {shortName(m)}
                 </span>
@@ -303,22 +303,22 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
                   <span className="text-[26px] leading-none" style={{ ...BEBAS, color: gradeColor(t.grade) }}>
                     {t.grade}
                   </span>
-                  <span className="text-[11px] text-[#6b6b63] tabular-nums">{Math.round(t.pts).toLocaleString("en-US")} pts</span>
+                  <span className="text-[11px] text-[var(--muted-light)] tabular-nums">{Math.round(t.pts).toLocaleString("en-US")} pts</span>
                 </div>
               </div>
             );
           })}
           {Array.from({ length: S.rounds }, (_, i) => i + 1).map((round) => (
             <div key={round} className="contents">
-              <div className="sticky left-0 z-[1] bg-[#fafaf6] border-r border-[#e2e2da] border-b border-b-[#efefe8] p-2 flex flex-col justify-center items-center gap-0.5">
-                <span className="text-[15px] font-bold tabular-nums">{round}</span>
-                <span className="text-[12px] text-[#8a8a80]" aria-hidden="true">
+              <div className="sticky left-0 z-[1] bg-[#fafaf6] border-r border-[var(--hairline)] border-b border-b-[var(--hairline)] p-2 flex flex-col justify-center items-center gap-0.5">
+                <span className="text-[15px] font-medium tabular-nums">{round}</span>
+                <span className="text-[12px] text-[var(--muted-light)]" aria-hidden="true">
                   {round % 2 ? "→" : "←"}
                 </span>
               </div>
               {S.slots.map((m, j) => {
                 const p = grid.get(`${round}|${j + 1}`);
-                if (!p) return <div key={m} className="bg-[#fafaf6] border-r border-b border-[#efefe8]" />;
+                if (!p) return <div key={m} className="bg-[#fafaf6] border-r border-b border-[var(--hairline)]" />;
                 const pc = posStyle(p.pos);
                 const inRun = run != null && p.pick >= run.from && p.pick <= run.to;
                 const dim = (run != null && !inRun) || (focusMgr != null && p.manager !== focusMgr);
@@ -328,7 +328,7 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
                     : p.kind === "kept" ? "" : p.short;
                 const tagFg =
                   mode === "value"
-                    ? (p.value ?? 0) > 0 ? "#2D5A3D" : (p.value ?? 0) < 0 ? "#a3412f" : "#6b6b63"
+                    ? (p.value ?? 0) > 0 ? "#2D5A3D" : (p.value ?? 0) < 0 ? "#a3412f" : "var(--muted-light)"
                     : p.kind === "traded" ? "#8a5a14" : "#a3412f";
                 const selected = selPick === p.pick;
                 return (
@@ -338,7 +338,7 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
                     title={`${p.label} · ${p.player} · ${p.manager}`}
                     aria-pressed={selected}
                     onClick={() => setParams({ pick: selected ? null : String(p.pick) })}
-                    className="text-left border-r border-b border-[#efefe8] px-[9px] pt-[7px] pb-2 min-h-[74px] flex flex-col justify-between gap-[3px] min-w-0"
+                    className="text-left border-r border-b border-[var(--hairline)] px-[8px] pt-[8px] pb-2 min-h-[74px] flex flex-col justify-between gap-[4px] min-w-0"
                     style={{
                       background: mode === "pos" ? pc.bg : valueBg(p),
                       opacity: dim ? 0.28 : 1,
@@ -346,19 +346,19 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
                       outlineOffset: -2,
                     }}
                   >
-                    <span className="flex justify-between gap-1 text-[10px] font-semibold tracking-[.04em]" style={MONO}>
-                      <span className="text-[#8a8a80]">{p.label}</span>
+                    <span className="flex justify-between gap-1 text-[11px] font-semibold tracking-[.08em]" style={MONO}>
+                      <span className="text-[var(--muted-light)]">{p.label}</span>
                       <span style={{ color: pc.fg }}>{p.posFull || "?"}</span>
                     </span>
                     <span
                       className="text-[13px] font-semibold leading-[1.2] line-clamp-2"
-                      style={{ color: p.kind === "dropped" && mode === "pos" ? "#6b6b63" : "#151515" }}
+                      style={{ color: p.kind === "dropped" && mode === "pos" ? "var(--muted-light)" : "#151515" }}
                     >
                       {p.player}
                     </span>
                     <span className="flex justify-between gap-1 text-[11px] tabular-nums">
-                      <span className="font-semibold text-[#151515]">{f1(p.pts)}</span>
-                      <span className="text-[9px] font-semibold tracking-[.06em]" style={{ ...MONO, color: tagFg }}>
+                      <span className="font-semibold text-foreground">{f1(p.pts)}</span>
+                      <span className="text-[11px] font-semibold tracking-[.08em]" style={{ ...MONO, color: tagFg }}>
                         {tag}
                       </span>
                     </span>
@@ -369,13 +369,13 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
           ))}
         </div>
       </div>
-      <p className="m-0 text-[13px] text-[#6b6b63] max-w-[760px]">
+      <p className="m-0 text-[13px] text-[var(--muted-light)] max-w-[760px]">
         Points are what the player scored in the drafting team&apos;s starting lineup.{" "}
-        <strong className="text-[#151515]">Grade</strong> ranks each team by the total points its own picks scored for it
-        that season. <strong className="text-[#151515]">Finished</strong> ranks drafted QBs, RBs, WRs and TEs by how far
+        <strong className="text-foreground">Grade</strong> ranks each team by the total points its own picks scored for it
+        that season. <strong className="text-foreground">Finished</strong> ranks drafted QBs, RBs, WRs and TEs by how far
         they outscored a typical starter at their position each week, so a QB&apos;s big raw totals don&apos;t count
-        extra; kickers and defenses aren&apos;t rated. <strong className="text-[#151515]">Steal</strong>: finished top 60
-        and at least 60 spots above where he was taken. <strong className="text-[#151515]">Bust</strong>: a round 1–4 pick
+        extra; kickers and defenses aren&apos;t rated. <strong className="text-foreground">Steal</strong>: finished top 60
+        and at least 60 spots above where he was taken. <strong className="text-foreground">Bust</strong>: a round 1–4 pick
         who finished 100th or worse.
       </p>
     </main>
@@ -385,8 +385,8 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
 function PickDetail({ season, pick: p }: { season: DraftSeason; pick: BoardPick | undefined }) {
   if (!p) {
     return (
-      <section className="bg-white border border-[#e2e2da] px-4 md:px-6 py-4 flex items-center min-h-[84px]">
-        <p className="m-0 text-[14px] text-[#6b6b63]">Pick any square on the board to see how that pick turned out.</p>
+      <section className="bg-white border border-[var(--hairline)] px-4 md:px-6 py-4 flex items-center min-h-[84px]">
+        <p className="m-0 text-[14px] text-[var(--muted-light)]">Pick any square on the board to see how that pick turned out.</p>
       </section>
     );
   }
@@ -419,8 +419,8 @@ function PickDetail({ season, pick: p }: { season: DraftSeason; pick: BoardPick 
     },
   ];
   return (
-    <section className="bg-white border border-[#e2e2da] px-4 md:px-6 py-4 flex flex-wrap gap-x-8 gap-y-3.5 items-center min-h-[84px]">
-      <div className="flex flex-col gap-[3px] min-w-[200px] flex-[1_1_240px]">
+    <section className="bg-white border border-[var(--hairline)] px-4 md:px-6 py-4 flex flex-wrap gap-x-8 gap-y-4 items-center min-h-[84px]">
+      <div className="flex flex-col gap-[4px] min-w-[200px] flex-[1_1_240px]">
         <Label>
           {season.year} · ROUND {p.round} · PICK {p.pick} · {p.posFull || "POS UNKNOWN"}
         </Label>
@@ -431,7 +431,7 @@ function PickDetail({ season, pick: p }: { season: DraftSeason; pick: BoardPick 
         ) : (
           <Link
             href={playerHref(p.player)}
-            className="text-[34px] leading-none tracking-[.01em] text-[#151515] hover:text-[var(--accent)]"
+            className="text-[34px] leading-none tracking-[.01em] text-foreground hover:text-[var(--accent)]"
             style={BEBAS}
           >
             {p.player}
@@ -444,13 +444,13 @@ function PickDetail({ season, pick: p }: { season: DraftSeason; pick: BoardPick 
       </div>
       {facts.map((f) => (
         <div key={f.k} className="flex flex-col gap-0.5 min-w-24">
-          <span className="text-[10px] font-semibold tracking-[.12em] text-[#6b6b63]" style={MONO}>
+          <span className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
             {f.k}
           </span>
-          <span className="text-[17px] font-bold tabular-nums" style={{ color: f.fg }}>
+          <span className="text-[17px] font-medium tabular-nums" style={{ color: f.fg }}>
             {f.v}
           </span>
-          <span className="text-[12px] text-[#6b6b63]">{f.sub}</span>
+          <span className="text-[12px] text-[var(--muted-light)]">{f.sub}</span>
         </div>
       ))}
     </section>
@@ -486,7 +486,7 @@ function Steals({
             options={[{ value: "all", label: "All seasons" }, ...years.map((y) => ({ value: String(y), label: String(y) }))]}
           />
         </label>
-        <p className="m-0 mb-1 text-[13px] text-[#6b6b63] max-w-[560px] flex-[1_1_300px]">
+        <p className="m-0 mb-1 text-[13px] text-[var(--muted-light)] max-w-[560px] flex-[1_1_300px]">
           Value = where he was picked minus where he finished among that year&apos;s drafted QBs, RBs, WRs and TEs, ranked
           by points above a typical starter at their position. Kickers and defenses aren&apos;t rated. Busts only count
           rounds 1–5, where the misses hurt.
@@ -494,12 +494,12 @@ function Steals({
       </div>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,420px),1fr))] gap-5">
         {lists.map((L) => (
-          <section key={L.title} className="bg-white border border-[#e2e2da]">
-            <div className="px-4 md:px-[22px] pt-4 pb-3 border-b border-[#e2e2da] flex justify-between items-baseline gap-3">
+          <section key={L.title} className="bg-white border border-[var(--hairline)]">
+            <div className="px-4 md:px-[24px] pt-4 pb-3 border-b border-[var(--hairline)] flex justify-between items-baseline gap-3">
               <span className="text-[30px] leading-none" style={{ ...BEBAS, color: L.fg }}>
                 {L.title}
               </span>
-              <span className="text-[10px] font-semibold tracking-[.12em] text-[#6b6b63]" style={MONO}>
+              <span className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
                 {L.sub}
               </span>
             </div>
@@ -508,25 +508,25 @@ function Steals({
                 key={`${p.season}-${p.pick}`}
                 type="button"
                 onClick={() => goBoard(p.season, p.pick, null)}
-                className="w-full border-b border-[#efefe8] bg-white text-left grid grid-cols-[28px_minmax(0,1fr)_auto] gap-3 items-center px-4 md:px-[22px] py-[11px]"
+                className="w-full border-b border-[var(--hairline)] bg-white text-left grid grid-cols-[28px_minmax(0,1fr)_auto] gap-3 items-center px-4 md:px-[24px] py-[12px]"
               >
-                <span className="text-[13px] font-semibold text-[#8a8a80] tabular-nums">{i + 1}</span>
+                <span className="text-[13px] font-semibold text-[var(--muted-light)] tabular-nums">{i + 1}</span>
                 <span className="flex flex-col gap-0.5 min-w-0">
-                  <span className="text-[15px] font-semibold text-[#151515]">
+                  <span className="text-[15px] font-semibold text-foreground">
                     {p.player}{" "}
-                    <span className="text-[10px] font-semibold" style={{ ...MONO, color: posStyle(p.pos).fg }}>
+                    <span className="text-[11px] font-semibold" style={{ ...MONO, color: posStyle(p.pos).fg }}>
                       {p.posFull}
                     </span>
                   </span>
-                  <span className="text-[12px] text-[#6b6b63]">
+                  <span className="text-[12px] text-[var(--muted-light)]">
                     Rd {p.round}, pick {p.pick} → finished {ord(p.finish!)} · {plainMgr(p.manager)}
                   </span>
                 </span>
                 <span className="flex flex-col items-end gap-px">
-                  <span className="text-[17px] font-bold tabular-nums" style={{ color: L.fg }}>
+                  <span className="text-[17px] font-medium tabular-nums" style={{ color: L.fg }}>
                     {sgn(p.value)}
                   </span>
-                  <span className="text-[11px] text-[#8a8a80]">{p.season}</span>
+                  <span className="text-[11px] text-[var(--muted-light)]">{p.season}</span>
                 </span>
               </button>
             ))}
@@ -567,24 +567,24 @@ function Slots({ stats }: { stats: SlotStats[] }) {
   ];
   return (
     <main className="tab-fade max-w-[1160px] mx-auto px-4 md:px-10 pt-7 pb-16 flex flex-col gap-5">
-      <p className="m-0 text-[13px] text-[#6b6b63] max-w-[680px]">
+      <p className="m-0 text-[13px] text-[var(--muted-light)] max-w-[680px]">
         How the team picking from each round-1 slot finished, over the {seasons} completed seasons. A playoff trip is a
         top-8 finish in 2012–13 and top 6 since.
       </p>
       <div className="grid grid-cols-[repeat(auto-fit,minmax(min(100%,240px),1fr))] gap-3">
         {takeaways.map((t) => (
-          <div key={t.label} className="bg-white border border-[#e2e2da] px-4 py-3.5 flex flex-col gap-1">
+          <div key={t.label} className="bg-white border border-[var(--hairline)] px-4 py-4 flex flex-col gap-1">
             <Label>{t.label}</Label>
-            <span className="text-[30px] leading-none text-[#151515]" style={BEBAS}>
+            <span className="text-[30px] leading-none text-foreground" style={BEBAS}>
               {t.value}
             </span>
             <span className="text-[13px] text-[#4a4a44]">{t.note}</span>
           </div>
         ))}
       </div>
-      <section className="bg-white border border-[#e2e2da]">
+      <section className="bg-white border border-[var(--hairline)]">
         <div
-          className="grid grid-cols-[52px_minmax(0,1fr)_56px] md:grid-cols-[72px_140px_120px_minmax(0,1fr)] gap-3 px-4 md:px-[22px] py-2.5 border-b border-[#e2e2da] text-[10px] font-semibold tracking-[.12em] text-[#6b6b63]"
+          className="grid grid-cols-[52px_minmax(0,1fr)_56px] md:grid-cols-[72px_140px_120px_minmax(0,1fr)] gap-3 px-4 md:px-[24px] py-3 border-b border-[var(--hairline)] text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)]"
           style={MONO}
         >
           <span>SLOT</span>
@@ -597,33 +597,33 @@ function Slots({ stats }: { stats: SlotStats[] }) {
         {stats.map((s) => (
           <div
             key={s.slot}
-            className="grid grid-cols-[52px_minmax(0,1fr)_56px] md:grid-cols-[72px_140px_120px_minmax(0,1fr)] gap-x-3 gap-y-1 items-center px-4 md:px-[22px] py-3 border-b border-[#efefe8] last:border-b-0"
+            className="grid grid-cols-[52px_minmax(0,1fr)_56px] md:grid-cols-[72px_140px_120px_minmax(0,1fr)] gap-x-3 gap-y-1 items-center px-4 md:px-[24px] py-3 border-b border-[var(--hairline)] last:border-b-0"
           >
-            <span className="text-[26px] leading-none text-[#151515]" style={BEBAS}>
+            <span className="text-[26px] leading-none text-foreground" style={BEBAS}>
               {s.slot}
             </span>
             <div className="flex flex-col gap-1 min-w-0 md:contents">
               <span className="text-[15px] text-[#4a4a44] whitespace-nowrap tabular-nums">
-                <strong className="text-[#151515]">{s.playoffs}</strong> of {s.seasons}
+                <strong className="text-foreground">{s.playoffs}</strong> of {s.seasons}
               </span>
               <span className="text-[12px] md:text-[13px] text-[#4a4a44] min-w-0 md:order-last">
                 {s.titles.length ? (
                   <>
-                    <strong className="text-[#151515]">
+                    <strong className="text-foreground">
                       {s.titles.length} title{s.titles.length === 1 ? "" : "s"}
                     </strong>
-                    <span className="text-[#6b6b63]">
+                    <span className="text-[var(--muted-light)]">
                       {" "}
                       · {s.titles.map((t) => `${t.year} ${shortName(t.manager)}`).join(", ")}
                     </span>
                   </>
                 ) : (
-                  <span className="text-[#8a8a80]">No titles</span>
+                  <span className="text-[var(--muted-light)]">No titles</span>
                 )}
               </span>
             </div>
             <span
-              className="text-right md:text-left text-[17px] font-bold tabular-nums"
+              className="text-right md:text-left text-[17px] font-medium tabular-nums"
               style={{ color: s.avgFinish === best ? "#2D5A3D" : s.avgFinish === worst ? "#a3412f" : "#151515" }}
             >
               {f1(s.avgFinish)}
@@ -631,7 +631,7 @@ function Slots({ stats }: { stats: SlotStats[] }) {
           </div>
         ))}
       </section>
-      <p className="m-0 text-[13px] text-[#6b6b63] max-w-[680px]">
+      <p className="m-0 text-[13px] text-[var(--muted-light)] max-w-[680px]">
         Average finish is the final standing, 1st through 12th; green is the best slot, red the worst. Every slot&apos;s
         manager changes year to year, so this measures the pick position, not the people.
       </p>
@@ -692,17 +692,17 @@ function History({
           options={mgrs.map((m) => ({ value: managerSlug(m), label: m }))}
         />
       </label>
-      <section className="bg-white border border-[#e2e2da]">
-        <div className="px-4 md:px-6 py-5 border-b border-[#e2e2da] flex flex-wrap gap-x-8 gap-y-4 items-center justify-between">
-          <div className="flex items-center gap-3.5 min-w-0">
+      <section className="bg-white border border-[var(--hairline)]">
+        <div className="px-4 md:px-6 py-5 border-b border-[var(--hairline)] flex flex-wrap gap-x-8 gap-y-4 items-center justify-between">
+          <div className="flex items-center gap-4 min-w-0">
             <div
-              className="w-14 h-14 flex-none bg-[#e2e2da] bg-cover bg-center"
+              className="w-14 h-14 flex-none bg-[var(--hairline)] bg-cover bg-center"
               style={{ backgroundImage: `url("${photo}")` }}
               role="img"
               aria-label={mgr}
             />
             <div className="flex flex-col gap-0.5 min-w-0">
-              <span className="text-[11px] tracking-[.12em] text-[#6b6b63]" style={MONO}>
+              <span className="text-[11px] tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
                 DRAFT HISTORY
               </span>
               <span className="text-[clamp(30px,4vw,40px)] leading-none" style={BEBAS}>
@@ -713,19 +713,19 @@ function History({
           <div className="flex gap-7 flex-wrap">
             {facts.map((f) => (
               <div key={f.k} className="flex flex-col gap-0.5 max-w-[220px]">
-                <span className="text-[10px] tracking-[.12em] text-[#6b6b63]" style={MONO}>
+                <span className="text-[11px] tracking-[.14em] text-[var(--muted-light)]" style={MONO}>
                   {f.k}
                 </span>
-                <span className="text-[18px] font-bold" style={{ color: f.fg }}>
+                <span className="text-[18px] font-medium" style={{ color: f.fg }}>
                   {f.v}
                 </span>
-                <span className="text-[12px] text-[#6b6b63]">{f.sub}</span>
+                <span className="text-[12px] text-[var(--muted-light)]">{f.sub}</span>
               </div>
             ))}
           </div>
         </div>
         <div
-          className={`grid ${cols} gap-3 px-4 md:px-6 pt-3 pb-2 text-[10px] font-semibold tracking-[.12em] text-[#6b6b63] border-b border-[#e2e2da]`}
+          className={`grid ${cols} gap-3 px-4 md:px-6 pt-3 pb-2 text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] border-b border-[var(--hairline)]`}
           style={MONO}
         >
           <span>YEAR</span>
@@ -739,34 +739,34 @@ function History({
             key={y.year}
             type="button"
             onClick={() => goBoard(y.year, null, mgr)}
-            className={`w-full border-b border-[#efefe8] bg-white text-left grid ${cols} gap-3 items-center px-4 md:px-6 py-[11px]`}
+            className={`w-full border-b border-[var(--hairline)] bg-white text-left grid ${cols} gap-3 items-center px-4 md:px-6 py-[12px]`}
           >
             <span className="flex flex-col gap-px">
-              <span className="text-[15px] font-bold text-[#151515] tabular-nums">{y.year}</span>
-              <span className="text-[11px] text-[#8a8a80]">Slot {y.slot}</span>
+              <span className="text-[15px] font-medium text-foreground tabular-nums">{y.year}</span>
+              <span className="text-[11px] text-[var(--muted-light)]">Slot {y.slot}</span>
             </span>
             <span className="text-[26px] leading-none" style={{ ...BEBAS, color: gradeColor(y.grade) }}>
               {y.grade}
             </span>
             <span className="flex flex-col gap-0.5 min-w-0">
-              <span className="text-[14px] font-semibold text-[#151515]">{y.first?.player ?? "—"}</span>
-              <span className="text-[12px]" style={{ color: y.first?.bust ? "#a3412f" : "#6b6b63" }}>
+              <span className="text-[14px] font-semibold text-foreground">{y.first?.player ?? "—"}</span>
+              <span className="text-[12px]" style={{ color: y.first?.bust ? "#a3412f" : "var(--muted-light)" }}>
                 {y.first?.finish ? `finished ${ord(y.first.finish)}${y.first.bust ? " · bust" : ""}` : ""}
               </span>
             </span>
             <span className="hidden min-[760px]:flex flex-col gap-0.5 min-w-0">
-              <span className="text-[14px] font-semibold text-[#151515]">{y.best?.player ?? "—"}</span>
+              <span className="text-[14px] font-semibold text-foreground">{y.best?.player ?? "—"}</span>
               <span className="text-[12px] text-[var(--accent)]">
                 {y.best ? `Rd ${y.best.round} → ${ord(y.best.finish!)} · ${sgn(y.best.value)}` : ""}
               </span>
             </span>
-            <span className="text-right text-[15px] font-bold text-[#151515] tabular-nums">
+            <span className="text-right text-[15px] font-medium text-foreground tabular-nums">
               {Math.round(y.pts).toLocaleString("en-US")}
             </span>
           </button>
         ))}
       </section>
-      <p className="m-0 text-[13px] text-[#6b6b63]">Pick a year to open that draft board with this manager&apos;s column.</p>
+      <p className="m-0 text-[13px] text-[var(--muted-light)]">Pick a year to open that draft board with this manager&apos;s column.</p>
     </main>
   );
 }

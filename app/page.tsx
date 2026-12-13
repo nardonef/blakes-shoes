@@ -57,14 +57,14 @@ export default function Home() {
 
       <main className="max-w-[1160px] mx-auto px-4 md:px-10 py-7 md:py-11 pb-14 md:pb-[88px] flex flex-col gap-8 md:gap-12">
         {/* Champion band */}
-        <section data-reveal="" className="relative overflow-hidden bg-[var(--accent)] text-[#f5f5f0] grid grid-cols-1 sm:grid-cols-2">
+        <section data-reveal="" className="relative overflow-hidden bg-[var(--accent)] text-background grid grid-cols-1 sm:grid-cols-2">
           <div
             data-sweep=""
             aria-hidden="true"
             className="pointer-events-none absolute inset-y-0 left-0 w-[40%] bg-[linear-gradient(100deg,transparent,rgb(255_255_255/0.10),transparent)]"
           />
-          <div className="p-[26px] md:p-[34px] flex flex-col items-center gap-4 border-b sm:border-b-0 sm:border-r border-white/[.18]">
-            <div data-pop="" className="w-[118px] h-[118px] md:w-[152px] md:h-[152px] rounded-full overflow-hidden border-[3px] border-[#f5f5f0] relative">
+          <div className="p-[28px] md:p-[36px] flex flex-col items-center gap-4 border-b sm:border-b-0 sm:border-r border-white/[.18]">
+            <div data-pop="" className="w-[118px] h-[118px] md:w-[152px] md:h-[152px] rounded-full overflow-hidden border-[3px] border-background relative">
               <Image
                 src={currentChampion.avatar}
                 alt={currentChampion.name}
@@ -80,17 +80,17 @@ export default function Home() {
                 {currentChampion.name.toUpperCase()}
               </div>
               <div
-                className="text-[11px] tracking-[.16em] text-[var(--accent-pale)]"
+                className="text-[11px] tracking-[.14em] text-[var(--accent-pale)]"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
                 {currentChampion.team.toUpperCase()}
               </div>
             </div>
           </div>
-          <div className="p-[26px] md:p-[34px] flex flex-col justify-center gap-5 md:gap-[26px]">
+          <div className="p-[28px] md:p-[36px] flex flex-col justify-center gap-5 md:gap-[28px]">
             <div>
               <div
-                className="text-[9.5px] md:text-[11px] font-semibold tracking-[.3em] text-[var(--accent-pale)] mb-1.5"
+                className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-pale)] mb-1.5"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
                 {currentChampion.year} SEASON
@@ -103,9 +103,9 @@ export default function Home() {
               </div>
             </div>
             <div className="grid grid-cols-3 border-t border-white/[.22] gap-3 md:gap-6">
-              <div className="pt-[18px]">
+              <div className="pt-[20px]">
                 <div
-                  className="text-[10px] tracking-[.16em] text-[var(--accent-pale)] mb-1"
+                  className="text-[11px] tracking-[.14em] text-[var(--accent-pale)] mb-1"
                   style={{ fontFamily: "var(--font-geist-mono)" }}
                 >
                   RECORD
@@ -114,9 +114,9 @@ export default function Home() {
                   {currentChampion.record}
                 </div>
               </div>
-              <div className="pt-[18px] border-l border-white/[.22] pl-3 md:pl-6">
+              <div className="pt-[20px] border-l border-white/[.22] pl-3 md:pl-6">
                 <div
-                  className="text-[10px] tracking-[.16em] text-[var(--accent-pale)] mb-1"
+                  className="text-[11px] tracking-[.14em] text-[var(--accent-pale)] mb-1"
                   style={{ fontFamily: "var(--font-geist-mono)" }}
                 >
                   AVG POINTS
@@ -125,9 +125,9 @@ export default function Home() {
                   <CountUp text={currentChampion.avgPoints} delay={400} duration={1000} />
                 </div>
               </div>
-              <div className="pt-[18px] border-l border-white/[.22] pl-3 md:pl-6">
+              <div className="pt-[20px] border-l border-white/[.22] pl-3 md:pl-6">
                 <div
-                  className="text-[10px] tracking-[.16em] text-[var(--accent-pale)] mb-1"
+                  className="text-[11px] tracking-[.14em] text-[var(--accent-pale)] mb-1"
                   style={{ fontFamily: "var(--font-geist-mono)" }}
                 >
                   TITLE NO.
@@ -141,8 +141,8 @@ export default function Home() {
         </section>
 
         {/* Trade deadline + Next up */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-[26px]">
-          <section data-reveal="" style={{ "--i": 0 } as React.CSSProperties} className="bg-[#151515] text-[#f5f5f0] p-[22px] md:p-[30px]">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-5 md:gap-[28px]">
+          <section data-reveal="" style={{ "--i": 0 } as React.CSSProperties} className="bg-foreground text-background p-[24px] md:p-[32px]">
             <div className="flex items-baseline justify-between gap-3 mb-5 flex-wrap">
               <h3 className="text-[26px] md:text-[36px]" style={{ fontFamily: "var(--font-bebas-neue)" }}>
                 TRADE DEADLINE
@@ -157,9 +157,9 @@ export default function Home() {
             <Countdown at={deadline.at} />
           </section>
 
-          <section data-reveal="" style={{ "--i": 1 } as React.CSSProperties} className="bg-white p-[22px] md:p-[30px] border-l-[3px] border-[var(--accent)]">
+          <section data-reveal="" style={{ "--i": 1 } as React.CSSProperties} className="bg-white p-[24px] md:p-[32px] border-l-[3px] border-[var(--accent)]">
             <div className="flex items-baseline justify-between gap-3 mb-5 flex-wrap">
-              <h3 className="text-[26px] md:text-[36px] text-[#151515]" style={{ fontFamily: "var(--font-bebas-neue)" }}>
+              <h3 className="text-[26px] md:text-[36px] text-foreground" style={{ fontFamily: "var(--font-bebas-neue)" }}>
                 NEXT UP
               </h3>
               <span
@@ -169,9 +169,9 @@ export default function Home() {
                 2027 CALENDAR
               </span>
             </div>
-            <div className="flex items-center gap-4 md:gap-[22px]">
-              <div className="w-[78px] h-[78px] bg-[#151515] text-white flex flex-col items-center justify-center shrink-0">
-                <span className="text-[10px] tracking-[.16em] text-[var(--accent-light)]" style={{ fontFamily: "var(--font-geist-mono)" }}>
+            <div className="flex items-center gap-4 md:gap-[24px]">
+              <div className="w-[78px] h-[78px] bg-foreground text-white flex flex-col items-center justify-center shrink-0">
+                <span className="text-[11px] tracking-[.14em] text-[var(--accent-light)]" style={{ fontFamily: "var(--font-geist-mono)" }}>
                   JUNE
                 </span>
                 <span className="text-[38px] leading-[.9]" style={{ fontFamily: "var(--font-bebas-neue)" }}>
@@ -179,11 +179,11 @@ export default function Home() {
                 </span>
               </div>
               <div>
-                <div className="text-[24px] md:text-[30px] text-[#151515] leading-none" style={{ fontFamily: "var(--font-bebas-neue)" }}>
+                <div className="text-[24px] md:text-[30px] text-foreground leading-none" style={{ fontFamily: "var(--font-bebas-neue)" }}>
                   J1 MEETING
                 </div>
                 <div
-                  className="text-[11px] tracking-[.1em] text-[#5a5a56] mt-2"
+                  className="text-[11px] tracking-[.08em] text-[#5a5a56] mt-2"
                   style={{ fontFamily: "var(--font-geist-mono)" }}
                 >
                   TIME TBD &middot; LOCATION TBD
@@ -196,10 +196,10 @@ export default function Home() {
         {/* Hall of Champions */}
         <section>
           <div className="flex items-center gap-4 mb-5">
-            <h2 data-reveal="" className="text-[32px] md:text-[46px] text-[#151515]" style={{ fontFamily: "var(--font-bebas-neue)" }}>
+            <h2 data-reveal="" className="text-[32px] md:text-[46px] text-foreground" style={{ fontFamily: "var(--font-bebas-neue)" }}>
               HALL OF CHAMPIONS
             </h2>
-            <span data-bar="" className="flex-1 h-0.5 bg-[#151515] origin-left" />
+            <span data-bar="" className="flex-1 h-0.5 bg-foreground origin-left" />
           </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-x-6 md:gap-x-11">
             {champions.map((c, index) => {
@@ -209,7 +209,7 @@ export default function Home() {
                   key={c.year}
                   data-reveal=""
                   style={{ "--i": Math.floor(index / 2) } as React.CSSProperties}
-                  className="flex items-center gap-3 md:gap-4 py-2.5 border-b border-[var(--rule)]"
+                  className="flex items-center gap-3 md:gap-4 py-3 border-b border-[var(--rule)]"
                 >
                   <div className="w-[44px] h-[44px] md:w-[50px] md:h-[50px] rounded-full overflow-hidden shrink-0 relative bg-[var(--accent)]">
                     {champOwner ? (
@@ -217,7 +217,7 @@ export default function Home() {
                     ) : (
                       <div className="w-full h-full flex items-center justify-center">
                         <span
-                          className="text-[18px] text-[#f5f5f0]"
+                          className="text-[18px] text-background"
                           style={{ fontFamily: "var(--font-bebas-neue)" }}
                         >
                           {c.manager.charAt(0)}
@@ -231,17 +231,17 @@ export default function Home() {
                   >
                     {c.year}
                   </span>
-                  <span className="text-[15px] font-semibold text-[#151515]">{c.manager}</span>
+                  <span className="text-[15px] font-semibold text-foreground">{c.manager}</span>
                   {(titleCounts.get(c.manager) ?? 0) > 1 && (
                     <span
-                      className="text-[9.5px] font-semibold tracking-[.08em] text-[var(--accent)]"
+                      className="text-[11px] font-semibold tracking-[.08em] text-[var(--accent)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       ×{titleCounts.get(c.manager)}
                     </span>
                   )}
                   <span
-                    className="text-[10.5px] text-[var(--muted-light)] ml-auto text-right"
+                    className="text-[11px] text-[var(--muted-light)] ml-auto text-right"
                     style={{ fontFamily: "var(--font-geist-mono)" }}
                   >
                     {c.team}
@@ -255,10 +255,10 @@ export default function Home() {
         {/* The Owners */}
         <section>
           <div className="flex items-center gap-4 mb-6 flex-wrap">
-            <h2 data-reveal="" className="text-[32px] md:text-[46px] text-[#151515]" style={{ fontFamily: "var(--font-bebas-neue)" }}>
+            <h2 data-reveal="" className="text-[32px] md:text-[46px] text-foreground" style={{ fontFamily: "var(--font-bebas-neue)" }}>
               THE OWNERS
             </h2>
-            <span data-bar="" className="flex-1 min-w-[20px] h-0.5 bg-[#151515] origin-left" />
+            <span data-bar="" className="flex-1 min-w-[20px] h-0.5 bg-foreground origin-left" />
             <span
               className="text-[11px] tracking-[.14em] text-[var(--muted-light)]"
               style={{ fontFamily: "var(--font-geist-mono)" }}
@@ -279,9 +279,9 @@ export default function Home() {
                   <Image src={owner.image} alt={owner.name} fill className="object-cover" />
                 </div>
                 <div className="min-w-0">
-                  <div className="text-[16px] md:text-[17px] font-bold text-[#151515]">{owner.name}</div>
+                  <div className="text-[16px] md:text-[17px] font-medium text-foreground">{owner.name}</div>
                   <div
-                    className="text-[10.5px] tracking-[.06em] text-[var(--muted-light)] truncate"
+                    className="text-[11px] tracking-[.08em] text-[var(--muted-light)] truncate"
                     style={{ fontFamily: "var(--font-geist-mono)" }}
                   >
                     {owner.team.toUpperCase()}
@@ -302,11 +302,11 @@ export default function Home() {
         <section data-reveal="">
           <Link
             href="/feedback"
-            className="bg-[var(--accent)] text-[#f5f5f0] p-6 md:p-9 min-h-12 flex items-center justify-between gap-4 hover:opacity-90 transition-opacity duration-150"
+            className="bg-[var(--accent)] text-background p-6 md:p-9 min-h-12 flex items-center justify-between gap-4 hover:opacity-90 transition-opacity duration-150"
           >
             <div>
               <div
-                className="text-[11px] font-semibold tracking-[.26em] text-[var(--accent-pale)] mb-2"
+                className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-pale)] mb-2"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
                 GOT FEEDBACK?

@@ -330,7 +330,7 @@ export default function RivalryGame({ managers, rosters, seriesBy, nemesisBy }: 
       {banner && (
         <div className="absolute inset-x-0 top-[30%] landscape:top-[24%] flex justify-center pointer-events-none px-4">
           <div
-            className={`px-5 py-2 text-white text-[40px] landscape:text-[30px] lg:landscape:text-[56px] leading-none text-center shadow-2xl ${banner.tone === "good" ? "bg-[var(--accent)]" : banner.tone === "bad" ? "bg-[var(--negative)]" : "bg-[#151515]/90"}`}
+            className={`px-5 py-2 text-white text-[40px] landscape:text-[30px] lg:landscape:text-[56px] leading-none text-center shadow-2xl ${banner.tone === "good" ? "bg-[var(--accent)]" : banner.tone === "bad" ? "bg-[var(--negative)]" : "bg-foreground/90"}`}
             style={BEBAS}
           >
             {banner.text}
@@ -373,10 +373,10 @@ export default function RivalryGame({ managers, rosters, seriesBy, nemesisBy }: 
               key={t.id}
               type="button"
               onPointerDown={() => (inputRef.current.throwTo = t.id)}
-              className="min-h-14 px-1 bg-[#151515]/90 text-white border-b-4 touch-manipulation active:scale-95 transition-transform"
+              className="min-h-14 px-1 bg-foreground/90 text-white border-b-4 touch-manipulation active:scale-95 transition-transform"
               style={{ borderColor: t.sep > 2.5 ? "#7CFC9A" : t.sep > 1.2 ? "#ffd23f" : "#ff6b5b" }}
             >
-              <div className="text-[9px] tracking-[.14em] text-[#a3a3a0]" style={MONO}>
+              <div className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]" style={MONO}>
                 {desktop ? `${i + 1} · ` : ""}
                 {t.sep > 2.5 ? "OPEN" : t.sep > 1.2 ? "WINDOW" : "COVERED"}
               </div>
@@ -417,7 +417,7 @@ function ScoreBug({ me, them, myScore, theirScore, clock, drive }: { me: GameRos
           [me, myScore],
           [them, theirScore],
         ].map(([t, sc]) => (
-          <div key={(t as GameRoster).manager} className="flex items-center gap-2 px-2.5 py-1.5 border-r border-white/10" style={{ boxShadow: `inset 4px 0 0 ${(t as GameRoster).color}` }}>
+          <div key={(t as GameRoster).manager} className="flex items-center gap-2 px-3 py-1.5 border-r border-white/10" style={{ boxShadow: `inset 4px 0 0 ${(t as GameRoster).color}` }}>
             <span className="text-[17px] md:text-[20px] leading-none truncate max-w-[82px] md:max-w-none" style={BEBAS}>
               {lastName((t as GameRoster).manager)}
             </span>
@@ -426,20 +426,20 @@ function ScoreBug({ me, them, myScore, theirScore, clock, drive }: { me: GameRos
             </span>
           </div>
         ))}
-        <div className="flex-1 flex flex-col justify-center px-2.5 py-1 min-w-0">
+        <div className="flex-1 flex flex-col justify-center px-3 py-1 min-w-0">
           <div className="flex items-baseline gap-2">
-            <span className="text-[10px] tracking-[.14em] text-[#a3a3a0]" style={MONO}>
+            <span className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]" style={MONO}>
               4TH
             </span>
             <span className={`text-[22px] leading-none tabular-nums ${clock < 30 ? "text-[#ff6b5b]" : ""}`} style={BEBAS}>
               {clockLabel(clock)}
             </span>
-            <span className="ml-auto text-[10px] tracking-[.1em] text-[#a3a3a0]" style={MONO} aria-label={`${drive.timeouts} timeouts`}>
+            <span className="ml-auto text-[11px] tracking-[.08em] text-[var(--muted-dark)]" style={MONO} aria-label={`${drive.timeouts} timeouts`}>
               TO {"●".repeat(drive.timeouts)}
               {"○".repeat(1 - drive.timeouts)}
             </span>
           </div>
-          <div className="text-[10.5px] tracking-[.08em] text-[#e6e6e0] truncate" style={MONO}>
+          <div className="text-[11px] tracking-[.08em] text-[#e6e6e0] truncate" style={MONO}>
             {drive.outcome ? `FINAL · ${drive.outcome.toUpperCase()}` : `${downLabel(drive.downs)} · ${spotLabel(drive.downs.yardLine)}`}
           </div>
         </div>
@@ -478,7 +478,7 @@ function SetupCard(p: {
     <div className="absolute inset-x-0 bottom-0 max-h-full overflow-y-auto touch-pan-y">
       <div className="h-24" />
       <div className="mx-auto max-w-[640px] bg-[#0d0f13]/95 text-white border-t-4 border-[var(--accent)] p-4 md:p-6 pb-[max(16px,env(safe-area-inset-bottom))]">
-        <div className="text-[10.5px] tracking-[.24em] text-[var(--accent-light)]" style={MONO}>
+        <div className="text-[11px] tracking-[.14em] text-[var(--accent-light)]" style={MONO}>
           BLAKE&apos;S SHOES · 3D
         </div>
         <h1 className="text-[46px] md:text-[64px] leading-[.9]" style={BEBAS}>
@@ -486,10 +486,10 @@ function SetupCard(p: {
         </h1>
         <div className="grid grid-cols-2 gap-2 mt-3">
           <label className="block">
-            <span className="text-[10px] tracking-[.18em] text-[#a3a3a0]" style={MONO}>
+            <span className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]" style={MONO}>
               YOU
             </span>
-            <select value={p.me} onChange={(e) => p.onMe(e.target.value)} className="mt-1 w-full min-h-11 bg-[#151515] border border-white/20 px-2 text-[18px]" style={BEBAS}>
+            <select value={p.me} onChange={(e) => p.onMe(e.target.value)} className="mt-1 w-full min-h-11 bg-foreground border border-white/20 px-2 text-[18px]" style={BEBAS}>
               {p.managers.map((m) => (
                 <option key={m} value={m}>
                   {m.toUpperCase()}
@@ -498,10 +498,10 @@ function SetupCard(p: {
             </select>
           </label>
           <label className="block">
-            <span className="text-[10px] tracking-[.18em] text-[#a3a3a0]" style={MONO}>
+            <span className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]" style={MONO}>
               RIVAL
             </span>
-            <select value={p.rival} onChange={(e) => p.onRival(e.target.value)} className="mt-1 w-full min-h-11 bg-[#151515] border border-white/20 px-2 text-[18px]" style={BEBAS}>
+            <select value={p.rival} onChange={(e) => p.onRival(e.target.value)} className="mt-1 w-full min-h-11 bg-foreground border border-white/20 px-2 text-[18px]" style={BEBAS}>
               {p.managers
                 .filter((m) => m !== p.me)
                 .map((m) => (
@@ -519,7 +519,7 @@ function SetupCard(p: {
             {seriesLine(p.series, meS, themS)}
           </div>
           {p.series.last && (
-            <div className="text-[11px] tracking-[.08em] text-[#c9c9c2] mt-1" style={MONO}>
+            <div className="text-[11px] tracking-[.08em] text-[var(--dim)] mt-1" style={MONO}>
               LAST MEETING: {p.series.last.season} WK {p.series.last.week} · {p.series.last.mine.toFixed(1)}-{p.series.last.theirs.toFixed(1)}{" "}
               {p.series.last.mine > p.series.last.theirs ? "W" : p.series.last.mine < p.series.last.theirs ? "L" : "T"}
             </div>
@@ -545,7 +545,7 @@ function SetupCard(p: {
                     {pos}
                   </span>
                   <span className="truncate flex-1">{pl.name}</span>
-                  <span className="text-[#a3a3a0] tabular-nums" style={MONO}>
+                  <span className="text-[var(--muted-dark)] tabular-nums" style={MONO}>
                     {pl.ppg.toFixed(1)}
                   </span>
                 </div>
@@ -559,21 +559,21 @@ function SetupCard(p: {
             </div>
           ))}
         </div>
-        <div className="text-[9.5px] tracking-[.12em] text-[#7a7a76] mt-1" style={MONO}>
+        <div className="text-[11px] tracking-[.14em] text-[#7a7a76] mt-1" style={MONO}>
           WEEK {p.week} STARTERS · BETTER FANTASY SEASONS PLAY BETTER
         </div>
 
-        <p className="mt-3 text-[10.5px] tracking-[.12em] text-[#7a7a76] portrait:block hidden" style={MONO}>
+        <p className="mt-3 text-[11px] tracking-[.14em] text-[#7a7a76] portrait:block hidden" style={MONO}>
           TIP: TURN YOUR PHONE SIDEWAYS FOR THE FULL-FIELD VIEW
         </p>
         <button type="button" onClick={p.onKickoff} className="mt-4 w-full min-h-14 bg-[var(--accent)] text-white text-[28px] tracking-[.04em] active:brightness-90" style={BEBAS}>
           TAKE THE FIELD
         </button>
-        <p className="text-[11px] text-[#a3a3a0] mt-2">
+        <p className="text-[11px] text-[var(--muted-dark)] mt-2">
           Call a play. On runs and after catches, drag the stick to steer and hit JUKE to make a man miss. On passes, tap a receiver to throw: green is open.
         </p>
         {p.board && p.board.length > 0 && (
-          <div className="mt-3 text-[11px] text-[#c9c9c2]" style={MONO}>
+          <div className="mt-3 text-[11px] text-[var(--dim)]" style={MONO}>
             FASTEST WINS ·{" "}
             {p.board
               .slice(0, 5)
@@ -591,18 +591,18 @@ function PlayCallSheet({ drive, huddlePending, onCall, onSpike, onTimeout }: { d
     <div className="absolute inset-x-0 bottom-0 p-2 md:p-4 pb-[max(8px,env(safe-area-inset-bottom))]">
       <div className="mx-auto max-w-[720px]">
         <div className="flex items-center justify-between mb-1.5 px-1">
-          <span className="text-[10.5px] tracking-[.18em] text-white/80" style={MONO}>
+          <span className="text-[11px] tracking-[.14em] text-white/80" style={MONO}>
             CALL A PLAY{huddlePending ? " · CLOCK RUNNING (-0:15 HUDDLE)" : ""}
           </span>
         </div>
         <div className="grid grid-cols-2 md:grid-cols-3 gap-1.5">
           {PLAYS.map((c) => (
-            <button key={c.name} type="button" onClick={() => onCall(c)} className="text-left bg-[#0d0f13]/92 border border-white/10 hover:border-[var(--accent-light)] active:scale-[.98] transition-transform p-2.5 min-h-[72px]">
+            <button key={c.name} type="button" onClick={() => onCall(c)} className="text-left bg-[#0d0f13]/92 border border-white/10 hover:border-[var(--accent-light)] active:scale-[.98] transition-transform p-3 min-h-[72px]">
               <div className="flex items-baseline justify-between gap-2">
                 <span className="text-white text-[22px] leading-none" style={BEBAS}>
                   {c.name}
                 </span>
-                <span className={`text-[9px] tracking-[.16em] ${c.kind === "run" ? "text-[#ffd23f]" : "text-[#7cc4ff]"}`} style={MONO}>
+                <span className={`text-[11px] tracking-[.14em] ${c.kind === "run" ? "text-[#ffd23f]" : "text-[#7cc4ff]"}`} style={MONO}>
                   {c.kind.toUpperCase()}
                 </span>
               </div>
@@ -611,10 +611,10 @@ function PlayCallSheet({ drive, huddlePending, onCall, onSpike, onTimeout }: { d
           ))}
         </div>
         <div className="grid grid-cols-2 gap-1.5 mt-1.5">
-          <button type="button" onClick={onSpike} disabled={drive.downs.down === 4} className="min-h-11 bg-[#151515]/92 text-[#ffd23f] border border-white/10 text-[18px] disabled:opacity-40" style={BEBAS}>
+          <button type="button" onClick={onSpike} disabled={drive.downs.down === 4} className="min-h-11 bg-foreground/92 text-[#ffd23f] border border-white/10 text-[18px] disabled:opacity-40" style={BEBAS}>
             SPIKE IT (STOP CLOCK, LOSE A DOWN)
           </button>
-          <button type="button" onClick={onTimeout} disabled={!huddlePending || drive.timeouts === 0} className="min-h-11 bg-[#151515]/92 text-[#ffd23f] border border-white/10 text-[18px] disabled:opacity-40" style={BEBAS}>
+          <button type="button" onClick={onTimeout} disabled={!huddlePending || drive.timeouts === 0} className="min-h-11 bg-foreground/92 text-[#ffd23f] border border-white/10 text-[18px] disabled:opacity-40" style={BEBAS}>
             TIMEOUT ({drive.timeouts} LEFT)
           </button>
         </div>
@@ -688,7 +688,7 @@ function FinalCard(p: {
   return (
     <div className="absolute inset-x-0 bottom-0 p-3 pb-[max(12px,env(safe-area-inset-bottom))]">
       <div className="mx-auto max-w-[560px] bg-[#0d0f13]/95 text-white border-t-4 p-4" style={{ borderColor: p.won ? p.me.color : "var(--negative)" }}>
-        <div className="text-[10.5px] tracking-[.22em] text-[#a3a3a0]" style={MONO}>
+        <div className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]" style={MONO}>
           FINAL{p.won ? "" : ` · ${p.outcome.toUpperCase()}`}
         </div>
         <div className="text-[52px] leading-[.9]" style={BEBAS}>
@@ -698,7 +698,7 @@ function FinalCard(p: {
           {p.won ? `Scored with ${clockLabel(p.secondsLeft)} left. That's on the board.` : `The real series still reads ${seriesLine(p.series, lastName(p.me.manager), lastName(p.them.manager))}.`}
         </p>
         {p.board && p.board.length > 0 && (
-          <div className="mt-2 text-[11px] text-[#c9c9c2]" style={MONO}>
+          <div className="mt-2 text-[11px] text-[var(--dim)]" style={MONO}>
             FASTEST WINS ·{" "}
             {p.board
               .slice(0, 5)
@@ -710,7 +710,7 @@ function FinalCard(p: {
           <button type="button" onClick={p.onAgain} className="min-h-12 bg-[var(--accent)] text-white text-[22px]" style={BEBAS}>
             RUN IT BACK
           </button>
-          <button type="button" onClick={p.onNewRival} className="min-h-12 bg-white text-[#151515] text-[22px]" style={BEBAS}>
+          <button type="button" onClick={p.onNewRival} className="min-h-12 bg-white text-foreground text-[22px]" style={BEBAS}>
             NEW RIVAL
           </button>
         </div>

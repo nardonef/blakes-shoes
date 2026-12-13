@@ -74,8 +74,8 @@ function DepthRail({ depth }: { depth: number }) {
         const reached = depth >= z.at;
         return (
           <div key={z.name} className="absolute left-0 right-0 flex items-center gap-2 -translate-y-1/2" style={{ top: pct(z.at) }}>
-            <span className={`ml-[9px] md:ml-[13px] w-[7px] h-[7px] rounded-full border ${reached ? "border-transparent" : "border-white/30 bg-[#070a10]"}`} style={reached ? { background: AMBER } : undefined} />
-            <span className={`hidden md:block text-[10px] font-semibold tracking-[.14em] ${z === here ? "" : reached ? "text-white/60" : "text-white/30"}`} style={z === here ? { ...MONO, ...GLOW } : MONO}>
+            <span className={`ml-[8px] md:ml-[12px] w-[7px] h-[7px] rounded-full border ${reached ? "border-transparent" : "border-white/30 bg-[#070a10]"}`} style={reached ? { background: AMBER } : undefined} />
+            <span className={`hidden md:block text-[11px] font-semibold tracking-[.14em] ${z === here ? "" : reached ? "text-white/60" : "text-white/30"}`} style={z === here ? { ...MONO, ...GLOW } : MONO}>
               {z.name}
             </span>
           </div>
@@ -92,7 +92,7 @@ function DepthRail({ depth }: { depth: number }) {
 function AnswerList({ title, answers, mine }: { title: string; answers: Answer[]; mine: Answer | null }) {
   return (
     <div>
-      <div className="text-[10px] font-semibold tracking-[.16em] text-white/40 mb-1.5" style={MONO}>
+      <div className="text-[11px] font-semibold tracking-[.14em] text-white/40 mb-1.5" style={MONO}>
         {title}
       </div>
       <ul className="space-y-1">
@@ -281,10 +281,10 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
 
       <div className="relative max-w-[1100px] mx-auto px-3 md:px-8 pt-8 pb-10">
         <div className="flex items-baseline justify-between gap-3 mb-5">
-          <Link href="/games" className="text-[11px] font-semibold tracking-[.16em] text-white/50 hover:text-white" style={MONO}>
+          <Link href="/games" className="text-[11px] font-semibold tracking-[.14em] text-white/50 hover:text-white" style={MONO}>
             ← GAMES
           </Link>
-          <div className="text-[11px] font-semibold tracking-[.16em] text-white/50" style={MONO}>
+          <div className="text-[11px] font-semibold tracking-[.14em] text-white/50" style={MONO}>
             THE NIGHT GAME · #{day}
           </div>
         </div>
@@ -301,7 +301,7 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
                 ["DEPTH", `${depth}`],
               ].map(([k, v]) => (
                 <div key={k} className="px-2 py-2 text-center border-r border-white/10 last:border-r-0">
-                  <div className="text-[9.5px] font-semibold tracking-[.18em] text-white/40" style={MONO}>
+                  <div className="text-[11px] font-semibold tracking-[.14em] text-white/40" style={MONO}>
                     {k}
                   </div>
                   <div className="text-[28px] leading-none mt-1 tabular-nums" style={{ ...BEBAS, ...GLOW }}>
@@ -329,7 +329,7 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
                   <li>· ONE GAME A DAY. SAME PROMPTS FOR EVERYONE.</li>
                 </ul>
                 <div className="max-w-[420px] space-y-3">
-                  <label htmlFor="manager" className="block text-[10.5px] font-semibold tracking-[.2em] text-white/45" style={MONO}>
+                  <label htmlFor="manager" className="block text-[11px] font-semibold tracking-[.14em] text-white/45" style={MONO}>
                     YOU ARE
                   </label>
                   <select
@@ -360,7 +360,7 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
                 <div className="h-[3px] bg-white/10 mb-6">
                   <div className="h-full" style={{ width: `${(left / PROMPT_SECONDS) * 100}%`, background: AMBER, boxShadow: `0 0 8px ${AMBER}` }} />
                 </div>
-                <div className="text-[10.5px] font-semibold tracking-[.22em] text-white/45" style={MONO}>
+                <div className="text-[11px] font-semibold tracking-[.14em] text-white/45" style={MONO}>
                   {prompt.category === "LEAGUE" ? "BLAKE'S SHOES" : "THE NFL"} · PROMPT {idx + 1}
                 </div>
                 <h2 className="text-[36px] md:text-[54px] leading-[.98] mt-2 mb-6" style={BEBAS}>
@@ -392,7 +392,7 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
               <section className="space-y-6">
                 <div className="text-[13px] text-white/55">{prompt.text}</div>
                 <div>
-                  <div className="text-[12px] font-semibold tracking-[.22em]" style={{ ...MONO, ...GLOW }}>
+                  <div className="text-[12px] font-semibold tracking-[.14em]" style={{ ...MONO, ...GLOW }}>
                     {throwLabel(yardsOf(last))}
                   </div>
                   <div className="text-[44px] md:text-[60px] leading-[.9] mt-1" style={BEBAS}>
@@ -404,7 +404,7 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
                 </div>
                 {zone !== before && (
                   <div className="border-l-2 pl-3" style={{ borderColor: AMBER }}>
-                    <div className="text-[11px] font-semibold tracking-[.2em] text-white/45" style={MONO}>
+                    <div className="text-[11px] font-semibold tracking-[.14em] text-white/45" style={MONO}>
                       NOW ENTERING
                     </div>
                     <div className="text-[30px] leading-none" style={{ ...BEBAS, ...GLOW }}>
@@ -417,7 +417,7 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
                   <AnswerList title="EVERYONE SAYS" answers={prompt.answers.slice(0, 3)} mine={last.answer} />
                   <AnswerList title="DEEP CUTS" answers={[...prompt.answers].sort((a, b) => b.score - a.score).slice(0, 3)} mine={last.answer} />
                 </div>
-                <div className="text-[10.5px] tracking-[.14em] text-white/35" style={MONO}>
+                <div className="text-[11px] tracking-[.14em] text-white/35" style={MONO}>
                   {prompt.answers.length} ANSWERS ON THE BOARD
                 </div>
                 <AmberButton onPress={next}>{idx + 1 < prompts.length ? "NEXT PROMPT" : "SEE HOW DEEP YOU WENT"}</AmberButton>
@@ -425,7 +425,7 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
             ) : (
               <section className="space-y-6">
                 <div>
-                  <div className="text-[12px] font-semibold tracking-[.22em] text-white/45" style={MONO}>
+                  <div className="text-[12px] font-semibold tracking-[.14em] text-white/45" style={MONO}>
                     FINAL DEPTH · #{day}
                   </div>
                   <div className="text-[84px] md:text-[120px] leading-[.85] tabular-nums" style={{ ...BEBAS, ...GLOW }}>
@@ -439,7 +439,7 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
                 </div>
                 <ol className="divide-y divide-white/10 border-y border-white/10">
                   {results.map((r, i) => (
-                    <li key={i} className="py-2.5 flex items-baseline gap-3">
+                    <li key={i} className="py-3 flex items-baseline gap-3">
                       <span className="w-5 text-[11px] text-white/35" style={MONO}>
                         {i + 1}
                       </span>
@@ -466,7 +466,7 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
               <h2 id="board-title" className="text-[26px] leading-none" style={BEBAS}>
                 DEEPEST DAYS
               </h2>
-              <div className="text-[10px] font-semibold tracking-[.16em] text-white/40 mt-1 mb-3" style={MONO}>
+              <div className="text-[11px] font-semibold tracking-[.14em] text-white/40 mt-1 mb-3" style={MONO}>
                 EACH MANAGER&apos;S BEST, IN YARDS
               </div>
               {status === "loading" && <p className="text-sm text-white/50">Loading...</p>}

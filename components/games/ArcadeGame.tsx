@@ -85,28 +85,28 @@ export default function ArcadeGame({ game, name, managers, rosters }: { game: Ar
 
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
-      <header className="bg-[#151515] text-[#f5f5f0] px-4 md:px-10 pt-6 pb-6 md:pb-8">
+      <header className="bg-foreground text-background px-4 md:px-10 pt-6 pb-6 md:pb-8">
         <div className="max-w-[1160px] mx-auto">
-          <Link href="/games" className="text-[11px] font-semibold tracking-[.16em] text-[#a3a3a0] hover:text-white" style={MONO}>
+          <Link href="/games" className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-dark)] hover:text-white" style={MONO}>
             ← ALL GAMES
           </Link>
           <h1 className="text-[56px] md:text-[80px] leading-[.86] mt-3" style={BEBAS}>
             {name.toUpperCase()}
           </h1>
-          <p className="mt-2 text-sm md:text-base text-[#c9c9c2] max-w-[620px]">{HOW[game]}</p>
+          <p className="mt-2 text-sm md:text-base text-[var(--dim)] max-w-[620px]">{HOW[game]}</p>
         </div>
       </header>
 
       <div className="max-w-[1160px] mx-auto px-4 md:px-10 py-6 md:py-8">
         <section aria-labelledby="pick-label" className="mb-6">
-          <label id="pick-label" htmlFor="manager" className="block text-[11px] font-semibold tracking-[.2em] text-[var(--muted-light)] mb-2" style={MONO}>
+          <label id="pick-label" htmlFor="manager" className="block text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] mb-2" style={MONO}>
             YOU ARE
           </label>
           <select
             id="manager"
             value={manager}
             onChange={(e) => choose(e.target.value)}
-            className="w-full sm:w-auto min-h-12 px-3 bg-white border-2 border-[#151515] text-[22px] tracking-[.02em]"
+            className="w-full sm:w-auto min-h-12 px-3 bg-white border-2 border-foreground text-[22px] tracking-[.02em]"
             style={BEBAS}
           >
             <option value="" disabled>
@@ -123,7 +123,7 @@ export default function ArcadeGame({ game, name, managers, rosters }: { game: Ar
         <div className="grid gap-6 grid-cols-[minmax(0,1fr)] lg:grid-cols-[minmax(0,1fr)_320px]">
           <section aria-label={`${name} game`}>
             {!team || !opp ? (
-              <div className="bg-[#151515] text-[#f5f5f0] p-8 text-center text-[28px]" style={BEBAS}>
+              <div className="bg-foreground text-background p-8 text-center text-[28px]" style={BEBAS}>
                 PICK YOUR MANAGER TO PLAY
               </div>
             ) : (
@@ -146,7 +146,7 @@ export default function ArcadeGame({ game, name, managers, rosters }: { game: Ar
             <h2 id="board-title" className="text-[30px] leading-none" style={BEBAS}>
               LEADERBOARD
             </h2>
-            <div className="text-[10.5px] font-semibold tracking-[.14em] text-[var(--muted-light)] mt-1 mb-3" style={MONO}>
+            <div className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] mt-1 mb-3" style={MONO}>
               BEST {GAMES[game].unit} PER MANAGER
             </div>
             {status === "loading" && <p className="text-sm text-[var(--muted-light)]">Loading...</p>}

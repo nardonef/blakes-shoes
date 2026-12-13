@@ -56,11 +56,11 @@ export default function Coach({ team, opp: oppTeam, onFinish }: { team: GameRost
 
   if (!started) {
     return (
-      <div className="bg-[#151515] text-[#f5f5f0] p-6 text-center">
+      <div className="bg-foreground text-background p-6 text-center">
         <div className="text-[34px] leading-none" style={BEBAS}>
           <span style={{ color: team.color }}>{lastName(manager)}</span> VS <span style={{ color: oppTeam.color }}>{lastName(opp)}</span>
         </div>
-        <p className="text-sm text-[#c9c9c2] mt-2 mb-4">
+        <p className="text-sm text-[var(--dim)] mt-2 mb-4">
           {team.qb.short}, {team.rb.short} and {team.wr1.short} vs {oppTeam.qb.short}, {oppTeam.rb.short} and {oppTeam.wr1.short}.
         </p>
         <BigButton onPress={start}>KICKOFF</BigButton>
@@ -85,7 +85,7 @@ export default function Coach({ team, opp: oppTeam, onFinish }: { team: GameRost
           ["BALL ON", g.over ? "-" : spotLabel(g.drive.yardLine)],
         ]}
       />
-      <div className="bg-[#2D5A3D] px-4 py-2 text-[10px] font-semibold tracking-[.08em] text-[#e6efe9]" style={MONO}>
+      <div className="bg-[#2D5A3D] px-4 py-2 text-[11px] font-semibold tracking-[.08em] text-[#e6efe9]" style={MONO}>
         {g.over ? "FINAL" : `${name(g.possession)} BALL`} · DRIVES LEFT {g.left.you}-{g.left.cpu}
       </div>
 
@@ -96,7 +96,7 @@ export default function Coach({ team, opp: oppTeam, onFinish }: { team: GameRost
         />
       ) : yours ? (
         <div className="bg-[#232322] p-3">
-          <div className="text-[10.5px] font-semibold tracking-[.14em] text-[#c9c9c2] mb-2" style={MONO}>
+          <div className="text-[11px] font-semibold tracking-[.14em] text-[var(--dim)] mb-2" style={MONO}>
             YOUR BALL · CALL A PLAY
           </div>
           <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -115,14 +115,14 @@ export default function Coach({ team, opp: oppTeam, onFinish }: { team: GameRost
         </div>
       ) : cpuDecision !== "go" ? (
         <div className="bg-[#232322] p-3">
-          <div className="text-[10.5px] font-semibold tracking-[.14em] text-[#c9c9c2] mb-2" style={MONO}>
+          <div className="text-[11px] font-semibold tracking-[.14em] text-[var(--dim)] mb-2" style={MONO}>
             4TH DOWN · {lastName(opp)} {cpuDecision === "fg" ? `LINES UP FOR A ${fg}-YARD FIELD GOAL` : "PUNTS"}
           </div>
           <BigButton onPress={() => apply(cpuDecision === "fg" ? fieldGoal(g, Math.random) : punt(g))}>CONTINUE</BigButton>
         </div>
       ) : (
         <div className="bg-[#232322] p-3">
-          <div className="text-[10.5px] font-semibold tracking-[.14em] text-[#c9c9c2] mb-2" style={MONO}>
+          <div className="text-[11px] font-semibold tracking-[.14em] text-[var(--dim)] mb-2" style={MONO}>
             {lastName(opp)} HAS THE BALL · CALL A DEFENSE
           </div>
           <div className="grid grid-cols-3 gap-2">
@@ -145,7 +145,7 @@ export default function Coach({ team, opp: oppTeam, onFinish }: { team: GameRost
       <ol className="bg-white divide-y divide-[var(--hairline)]" aria-label="Play by play" aria-live="polite">
         {log.map((e, i) => (
           <li key={log.length - i} className={`px-3 py-2 text-sm flex gap-3 ${i === 0 ? "font-semibold" : "text-[var(--body-text)]"}`}>
-            <span className="w-20 shrink-0 text-[10.5px] tracking-[.1em] text-[var(--muted-light)] pt-0.5 truncate" style={MONO}>
+            <span className="w-20 shrink-0 text-[11px] tracking-[.08em] text-[var(--muted-light)] pt-0.5 truncate" style={MONO}>
               {name(e.side)}
             </span>
             <span>{e.text}</span>
@@ -161,7 +161,7 @@ function CallButton({ onClick, children, tone, color }: { onClick: () => void; c
     <button
       type="button"
       onClick={onClick}
-      className={`min-h-12 px-2 text-[19px] leading-tight touch-manipulation active:brightness-90 ${tone === "dark" ? "bg-[#151515] text-[#e8c547] border border-[#555]" : "text-white"}`}
+      className={`min-h-12 px-2 text-[19px] leading-tight touch-manipulation active:brightness-90 ${tone === "dark" ? "bg-foreground text-[#e8c547] border border-[#555]" : "text-white"}`}
       style={{ ...BEBAS, background: tone === "dark" ? undefined : (color ?? "var(--accent)") }}
     >
       {children}

@@ -68,40 +68,17 @@ export default function Masthead({ seasonCount, children }: { seasonCount: numbe
     };
   }, []);
 
-  // Cursor spotlight + title parallax: CSS variables written straight to the header, no React state.
-  const onPointerMove = (e: React.PointerEvent<HTMLElement>) => {
-    if (e.pointerType !== "mouse") return;
-    const el = e.currentTarget;
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width;
-    const y = (e.clientY - r.top) / r.height;
-    el.style.setProperty("--mx", `${x * 100}%`);
-    el.style.setProperty("--my", `${y * 100}%`);
-    el.style.setProperty("--px", String(x - 0.5));
-    el.style.setProperty("--py", String(y - 0.5));
-    el.style.setProperty("--spot", "1");
-  };
-  const onPointerLeave = (e: React.PointerEvent<HTMLElement>) => {
-    const el = e.currentTarget;
-    el.style.setProperty("--px", "0");
-    el.style.setProperty("--py", "0");
-    el.style.setProperty("--spot", "0");
-  };
-
   return (
     <header
       ref={header}
-      onPointerMove={onPointerMove}
-      onPointerLeave={onPointerLeave}
-      className={`relative overflow-hidden bg-[#151515] text-[#f5f5f0] text-center pt-10 md:pt-[60px] ${children ? "" : "pb-9 md:pb-12"}`}
+      className={`relative overflow-hidden bg-foreground text-background text-center pt-10 md:pt-[60px] ${children ? "" : "pb-9 md:pb-12"}`}
     >
-      <div aria-hidden="true" className="hero-spot pointer-events-none absolute inset-0" />
       <div className="relative px-4 md:px-10">
-        <div className="flex items-center justify-center gap-3.5 mb-4 flex-wrap">
+        <div className="flex items-center justify-center gap-4 mb-4 flex-wrap">
           <span data-hero="rule" className="w-4 md:w-8 h-0.5 bg-[var(--accent-light)] origin-right" />
           <span
             data-hero="label"
-            className="text-[9.5px] md:text-[11px] font-semibold tracking-[.26em] text-[var(--accent-light)]"
+            className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-light)]"
             style={MONO}
           >
             FANTASY FOOTBALL LEAGUE
@@ -110,23 +87,23 @@ export default function Masthead({ seasonCount, children }: { seasonCount: numbe
         </div>
         <h1
           aria-label={TITLE}
-          className="hero-title flex justify-center overflow-hidden pt-[.06em] pb-[.02em] text-[58px] md:text-[124px] leading-[.86] tracking-[-.01em] mb-5"
+          className="flex justify-center overflow-hidden pt-[.06em] pb-[.02em] text-[58px] md:text-[124px] leading-[.86] tracking-[-.01em] mb-5"
           style={{ fontFamily: "var(--font-bebas-neue)" }}
         >
           {[...TITLE].map((c, i) => (
-            <span key={i} aria-hidden="true" className="hero-char inline-block whitespace-pre cursor-default">
+            <span key={i} aria-hidden="true" className="hero-char inline-block whitespace-pre">
               {c}
             </span>
           ))}
         </h1>
-        <div className="flex justify-center flex-wrap text-[10px] md:text-[12px] tracking-[.1em] text-[#d4d4d0]" style={MONO}>
-          <span data-hero="stat" className="px-3 md:px-[22px] py-1 border-r border-[#3a3a38]">
+        <div className="flex justify-center flex-wrap text-[11px] md:text-[12px] tracking-[.08em] text-[var(--dim)]" style={MONO}>
+          <span data-hero="stat" className="px-3 md:px-[24px] py-1 border-r border-[#3a3a38]">
             <b data-hero-count="12" className="text-white">12</b> TEAMS
           </span>
-          <span data-hero="stat" className="px-3 md:px-[22px] py-1 border-r border-[#3a3a38]">
+          <span data-hero="stat" className="px-3 md:px-[24px] py-1 border-r border-[#3a3a38]">
             <b data-hero-count={seasonCount} className="text-white">{seasonCount}</b> SEASONS
           </span>
-          <span data-hero="stat" className="px-3 md:px-[22px] py-1">
+          <span data-hero="stat" className="px-3 md:px-[24px] py-1">
             EST. <b data-hero-count="2012" data-hero-from="1990" className="text-white">2012</b>
           </span>
         </div>
