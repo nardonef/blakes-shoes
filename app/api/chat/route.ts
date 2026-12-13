@@ -58,7 +58,8 @@ const tools = {
     execute: async () => getChampions(),
   }),
   getSeasonStandings: tool({
-    description: "Final standings for one season: rank, manager, team, record, points for/against, playoff seed.",
+    description:
+      "Standings for one season. finalRank is the final finish after the playoffs (1 = champion; current rank while the season is in progress). regularSeasonRank is the regular-season order (record, then points for). playoffSeed is null for teams that missed the playoffs. Record and points are regular season.",
     inputSchema: z.object({ year: season }),
     execute: async ({ year }) => getSeasonStandings(year),
   }),

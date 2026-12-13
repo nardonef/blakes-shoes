@@ -57,10 +57,19 @@ describe("getChampions", () => {
 });
 
 describe("getSeasonStandings", () => {
-  it("returns 12 teams in rank order", () => {
-    const r = getSeasonStandings(2020) as { rank: number }[];
+  type Row = { finalRank: number; regularSeasonRank: number; manager: string; playoffSeed: number | null };
+
+  it("returns 12 teams in final-rank order", () => {
+    const r = getSeasonStandings(2020) as Row[];
     expect(r).toHaveLength(12);
-    expect(r.map((s) => s.rank)).toEqual([...r.map((s) => s.rank)].sort((a, b) => a - b));
+    expect(r.map((s) => s.finalRank)).toEqual([...r.map((s) => s.finalRank)].sort((a, b) => a - b));
+  });
+
+  it("gives a seed only to playoff teams and a separate regular-season rank", () => {
+    const r = getSeasonStandings(2019) as Row[];
+    expect(r.filter((s) => s.playoffSeed !== null).map((s) => s.playoffSeed).sort((a, b) => a! - b!)).toEqual([1, 2, 3, 4, 5, 6]);
+    expect(r.find((s) => s.regularSeasonRank === 12)?.manager).toBe("Ryan Curran");
+    expect(r.find((s) => s.finalRank === 12)?.manager).toBe("Anthony Bove");
   });
 
   it("errors on a season with no data", () => {
