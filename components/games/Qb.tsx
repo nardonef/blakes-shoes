@@ -245,7 +245,7 @@ export default function Qb({ team, opp, onFinish }: { team: GameRoster; opp: Gam
           ["CALL", concept],
         ]}
       />
-      <div className="relative bg-[#151515]">
+      <div className="relative bg-foreground">
         <canvas
           ref={canvas}
           onPointerDown={onCanvasTap}
@@ -255,7 +255,7 @@ export default function Qb({ team, opp, onFinish }: { team: GameRoster; opp: Gam
         />
         {msg && (
           <div className="absolute inset-x-0 top-3 text-center pointer-events-none">
-            <span className="inline-block px-3 py-1 bg-[#151515]/85 text-white text-[30px] leading-none" style={{ fontFamily: "var(--font-bebas-neue)" }}>
+            <span className="inline-block px-3 py-1 bg-foreground/85 text-white text-[30px] leading-none" style={{ fontFamily: "var(--font-bebas-neue)" }}>
               {msg}
             </span>
           </div>
@@ -268,7 +268,7 @@ export default function Qb({ team, opp, onFinish }: { team: GameRoster; opp: Gam
               key={i}
               type="button"
               onClick={() => throwTo(i)}
-              className="min-h-14 px-1 truncate text-white text-[22px] border-r border-[#151515] last:border-r-0 touch-manipulation active:brightness-90"
+              className="min-h-14 px-1 truncate text-white text-[22px] border-r border-foreground last:border-r-0 touch-manipulation active:brightness-90"
               style={{ fontFamily: "var(--font-bebas-neue)", background: team.color }}
             >
               {l}

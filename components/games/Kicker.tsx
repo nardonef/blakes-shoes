@@ -98,7 +98,7 @@ export default function Kicker({ team, onFinish }: { team: GameRoster; onFinish:
           ["LEG", `${Math.round(leg)} YD`],
         ]}
       />
-      <div className="relative bg-[#151515]">
+      <div className="relative bg-foreground">
         <svg viewBox="0 0 300 260" className="w-full block select-none" aria-hidden="true">
           <defs>
             <linearGradient id="k-sky" x1="0" y1="0" x2="0" y2="1">
@@ -206,10 +206,10 @@ export default function Kicker({ team, onFinish }: { team: GameRoster; onFinish:
 function Meter({ label, value, zone, need, active }: { label: string; value: number; zone?: { center: number; width: number }; need?: number; active: boolean }) {
   return (
     <div className="flex items-center gap-3">
-      <span className={`w-14 text-[10.5px] font-semibold tracking-[.14em] ${active ? "text-white" : "text-[#7a7a76]"}`} style={{ fontFamily: "var(--font-geist-mono)" }}>
+      <span className={`w-14 text-[11px] font-semibold tracking-[.14em] ${active ? "text-white" : "text-[#7a7a76]"}`} style={{ fontFamily: "var(--font-geist-mono)" }}>
         {label}
       </span>
-      <div className="relative flex-1 h-4 bg-[#151515]">
+      <div className="relative flex-1 h-4 bg-foreground">
         {zone && (
           <div className="absolute inset-y-0 bg-[var(--accent)]" style={{ left: `${(zone.center - zone.width / 2) * 100}%`, width: `${zone.width * 100}%` }} />
         )}

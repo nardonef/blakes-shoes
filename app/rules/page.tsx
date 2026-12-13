@@ -51,16 +51,16 @@ function SectionHeading({ children, subtitle }: { children: React.ReactNode; sub
     <div className="mb-2">
       <div className="flex items-center gap-4 flex-wrap">
         <h2
-          className="text-[30px] md:text-[42px] text-[#151515]"
+          className="text-[30px] md:text-[42px] text-foreground"
           style={{ fontFamily: "var(--font-bebas-neue)" }}
         >
           {children}
         </h2>
-        <span className="flex-1 min-w-[20px] h-0.5 bg-[#151515]" />
+        <span className="flex-1 min-w-[20px] h-0.5 bg-foreground" />
       </div>
       {subtitle && (
         <p
-          className="text-[10.5px] tracking-[.08em] text-[var(--muted-light)] uppercase mt-2"
+          className="text-[11px] tracking-[.08em] text-[var(--muted-light)] uppercase mt-2"
           style={{ fontFamily: "var(--font-geist-mono)" }}
         >
           {subtitle}
@@ -78,9 +78,9 @@ function RuleCard({
   children: React.ReactNode;
 }) {
   return (
-    <div className="bg-white p-[22px] md:p-7">
+    <div className="bg-white p-[24px] md:p-7">
       <h3
-        className="text-[22px] md:text-[27px] mb-4 text-[#151515]"
+        className="text-[22px] md:text-[27px] mb-4 text-foreground"
         style={{ fontFamily: "var(--font-bebas-neue)" }}
       >
         {title}
@@ -92,23 +92,23 @@ function RuleCard({
 
 function Fact({ label, value }: { label: string; value: string | number }) {
   return (
-    <div className="flex items-baseline justify-between gap-3 py-2.5 border-t border-[var(--hairline)] first:border-t-0">
+    <div className="flex items-baseline justify-between gap-3 py-3 border-t border-[var(--hairline)] first:border-t-0">
       <span
-        className="text-[10px] tracking-[.1em] text-[var(--muted-light)]"
+        className="text-[11px] tracking-[.08em] text-[var(--muted-light)]"
         style={{ fontFamily: "var(--font-geist-mono)" }}
       >
         {label.toUpperCase()}
       </span>
-      <span className="text-sm font-semibold text-[#151515] text-right">{value}</span>
+      <span className="text-sm font-semibold text-foreground text-right">{value}</span>
     </div>
   );
 }
 
 function TbdBlock({ children }: { children: React.ReactNode }) {
   return (
-    <div className="border-2 border-[var(--hairline)] p-3.5">
+    <div className="border-2 border-[var(--hairline)] p-4">
       <div
-        className="text-[9px] font-semibold tracking-[.18em] text-[var(--dim)] mb-1.5"
+        className="text-[11px] font-semibold tracking-[.14em] text-[var(--dim)] mb-1.5"
         style={{ fontFamily: "var(--font-geist-mono)" }}
       >
         UNCONFIRMED
@@ -120,10 +120,10 @@ function TbdBlock({ children }: { children: React.ReactNode }) {
 
 function MarkerList({ items }: { items: string[] }) {
   return (
-    <div className="flex flex-col gap-2.5">
+    <div className="flex flex-col gap-3">
       {items.map((item, index) => (
-        <div key={index} className="flex gap-2.5 text-[14px] text-[var(--body-text)] leading-[1.5]">
-          <span className="text-[var(--accent)] font-bold">/</span>
+        <div key={index} className="flex gap-3 text-[14px] text-[var(--body-text)] leading-[1.5]">
+          <span className="text-[var(--accent)] font-medium">/</span>
           <span>{item}</span>
         </div>
       ))}
@@ -136,11 +136,11 @@ export const metadata = { title: "Rules | Blake's Shoes" };
 export default function RulesPage() {
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
-      <header className="bg-[#151515] text-[#f5f5f0] px-4 md:px-10 py-8 md:py-[52px]">
+      <header className="bg-foreground text-background px-4 md:px-10 py-8 md:py-[52px]">
         <div className="max-w-[1160px] mx-auto flex items-end justify-between gap-5 flex-wrap">
           <div>
             <div
-              className="text-[11px] font-semibold tracking-[.26em] text-[var(--accent-light)] mb-2.5"
+              className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-light)] mb-3"
               style={{ fontFamily: "var(--font-geist-mono)" }}
             >
               THE RULE BOOK
@@ -163,9 +163,9 @@ export default function RulesPage() {
 
       <main className="max-w-[1160px] mx-auto px-4 md:px-10 py-7 md:py-11 pb-14 md:pb-[88px] flex flex-col gap-9 md:gap-14">
         {/* Official Rules */}
-        <section className="bg-[var(--accent)] text-[#f5f5f0] p-6 md:p-9">
+        <section className="bg-[var(--accent)] text-background p-6 md:p-9">
           <div
-            className="text-[11px] font-semibold tracking-[.26em] text-[var(--accent-pale)] mb-[18px]"
+            className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-pale)] mb-[20px]"
             style={{ fontFamily: "var(--font-geist-mono)" }}
           >
             OFFICIAL RULES
@@ -174,10 +174,10 @@ export default function RulesPage() {
             {officialRules.map((rule, index) => (
               <div
                 key={index}
-                className="flex gap-3.5 md:gap-[22px] items-baseline border-t border-white/[.22] pt-[18px]"
+                className="flex gap-4 md:gap-[24px] items-baseline border-t border-white/[.22] pt-[20px]"
               >
                 <span
-                  className="text-[34px] md:text-[44px] leading-none shrink-0 text-[#f5f5f0]"
+                  className="text-[34px] md:text-[44px] leading-none shrink-0 text-background"
                   style={{ fontFamily: "var(--font-bebas-neue)" }}
                 >
                   {String(index + 1).padStart(2, "0")}
@@ -195,13 +195,13 @@ export default function RulesPage() {
           </SectionHeading>
           <div className="bg-white border-l-[3px] border-[var(--accent)] p-6 md:p-9 mt-5">
             <h3
-              className="text-[22px] md:text-[30px] mb-1 text-[#151515]"
+              className="text-[22px] md:text-[30px] mb-1 text-foreground"
               style={{ fontFamily: "var(--font-bebas-neue)" }}
             >
               JUNE 1, 2026 — FIRST ANNUAL BICENTENNIAL MEMORIAL J1 TOWN HALL
             </h3>
             <p
-              className="text-[10.5px] tracking-[.08em] text-[var(--muted-light)] uppercase mb-7"
+              className="text-[11px] tracking-[.08em] text-[var(--muted-light)] uppercase mb-7"
               style={{ fontFamily: "var(--font-geist-mono)" }}
             >
               League changes and decisions announced after the meeting
@@ -210,7 +210,7 @@ export default function RulesPage() {
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 md:gap-9">
               <div>
                 <h4
-                  className="text-[10px] font-semibold tracking-[.2em] text-[var(--accent)] border-b-2 border-[var(--accent)] pb-2 mb-3.5"
+                  className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent)] border-b-2 border-[var(--accent)] pb-2 mb-4"
                   style={{ fontFamily: "var(--font-geist-mono)" }}
                 >
                   PART 1 — RULE CHANGES
@@ -227,7 +227,7 @@ export default function RulesPage() {
 
               <div>
                 <h4
-                  className="text-[10px] font-semibold tracking-[.2em] text-[var(--accent)] border-b-2 border-[var(--accent)] pb-2 mb-3.5"
+                  className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent)] border-b-2 border-[var(--accent)] pb-2 mb-4"
                   style={{ fontFamily: "var(--font-geist-mono)" }}
                 >
                   PART 2 — WEEKLY LOSER PARLAY
@@ -243,7 +243,7 @@ export default function RulesPage() {
 
               <div>
                 <h4
-                  className="text-[10px] font-semibold tracking-[.2em] text-[var(--accent)] border-b-2 border-[var(--accent)] pb-2 mb-3.5"
+                  className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent)] border-b-2 border-[var(--accent)] pb-2 mb-4"
                   style={{ fontFamily: "var(--font-geist-mono)" }}
                 >
                   PART 3 — SACKO PUNISHMENT
@@ -257,7 +257,7 @@ export default function RulesPage() {
 
               <div>
                 <h4
-                  className="text-[10px] font-semibold tracking-[.2em] text-[var(--accent)] border-b-2 border-[var(--accent)] pb-2 mb-3.5"
+                  className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent)] border-b-2 border-[var(--accent)] pb-2 mb-4"
                   style={{ fontFamily: "var(--font-geist-mono)" }}
                 >
                   PART 4 — OTHER ANNOUNCEMENTS
@@ -279,12 +279,12 @@ export default function RulesPage() {
           <SectionHeading subtitle="Result of the draft-position lottery">DRAFT ORDER</SectionHeading>
           <div className="mt-5">
             <div
-              className="grid grid-cols-[52px_1fr_auto] bg-[#151515] text-[#f5f5f0] text-[9.5px] font-semibold tracking-[.16em]"
+              className="grid grid-cols-[52px_1fr_auto] bg-foreground text-background text-[11px] font-semibold tracking-[.14em]"
               style={{ fontFamily: "var(--font-geist-mono)" }}
             >
-              <div className="py-3 px-3.5">PICK</div>
-              <div className="py-3 px-3.5">OWNER / TEAM</div>
-              <div className="py-3 px-3.5 text-right">KEEPER &middot; COST</div>
+              <div className="py-3 px-4">PICK</div>
+              <div className="py-3 px-4">OWNER / TEAM</div>
+              <div className="py-3 px-4 text-right">KEEPER &middot; COST</div>
             </div>
             <div className="bg-white">
               {draftLotteryOrder.map((slot) => (
@@ -293,24 +293,24 @@ export default function RulesPage() {
                   className="grid grid-cols-[52px_1fr_auto] border-b border-[var(--hairline)] items-center"
                 >
                   <div
-                    className="py-3 px-3.5 text-[24px] text-[var(--accent)] leading-none"
+                    className="py-3 px-4 text-[24px] text-[var(--accent)] leading-none"
                     style={{ fontFamily: "var(--font-bebas-neue)" }}
                   >
                     {slot.pick}
                   </div>
-                  <div className="py-3 px-3.5 min-w-0">
-                    <div className="text-sm font-semibold text-[#151515]">{slot.owner}</div>
+                  <div className="py-3 px-4 min-w-0">
+                    <div className="text-sm font-semibold text-foreground">{slot.owner}</div>
                     <div
-                      className="text-[10px] tracking-[.06em] text-[var(--muted-light)] truncate"
+                      className="text-[11px] tracking-[.08em] text-[var(--muted-light)] truncate"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       {slot.team.toUpperCase()}
                     </div>
                   </div>
-                  <div className="py-3 px-3.5 text-right">
-                    <div className="text-sm font-semibold text-[#151515]">{slot.keeper}</div>
+                  <div className="py-3 px-4 text-right">
+                    <div className="text-sm font-semibold text-foreground">{slot.keeper}</div>
                     <div
-                      className="text-[10px] tracking-[.06em] text-[var(--muted-light)]"
+                      className="text-[11px] tracking-[.08em] text-[var(--muted-light)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       {`ROUND ${slot.keeperCost}`}
@@ -354,7 +354,7 @@ export default function RulesPage() {
             </RuleCard>
           </div>
           <p
-            className="text-[10px] tracking-[.04em] text-[var(--muted-dark)] mt-3 leading-[1.6]"
+            className="text-[11px] tracking-[.08em] text-[var(--muted-dark)] mt-3 leading-[1.6]"
             style={{ fontFamily: "var(--font-geist-mono)" }}
           >
             Waiver type/processing codes (e.g. &quot;FR&quot;, &quot;gametime&quot;) are shown as recorded
@@ -372,65 +372,65 @@ export default function RulesPage() {
                 className="grid grid-cols-[64px_1fr] border-b border-[var(--hairline)] items-start"
               >
                 <div
-                  className="p-3.5 text-[26px] text-[var(--accent)] leading-none"
+                  className="p-4 text-[26px] text-[var(--accent)] leading-none"
                   style={{ fontFamily: "var(--font-bebas-neue)" }}
                 >
                   {s.season_year}
                 </div>
-                <div className="py-3.5 pr-3.5 grid grid-cols-2 sm:grid-cols-3 gap-2.5 md:gap-4">
+                <div className="py-4 pr-4 grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4">
                   <div>
                     <div
-                      className="text-[9px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       TEAMS
                     </div>
-                    <div className="text-[13.5px] font-semibold text-[#151515]">{s.num_teams}</div>
+                    <div className="text-[13.5px] font-semibold text-foreground">{s.num_teams}</div>
                   </div>
                   <div>
                     <div
-                      className="text-[9px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       DRAFT
                     </div>
-                    <div className="text-[13.5px] font-semibold text-[#151515] capitalize">{s.draft_type}</div>
+                    <div className="text-[13.5px] font-semibold text-foreground capitalize">{s.draft_type}</div>
                   </div>
                   <div>
                     <div
-                      className="text-[9px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       PLAYOFF TEAMS
                     </div>
-                    <div className="text-[13.5px] font-semibold text-[#151515]">{s.num_playoff_teams}</div>
+                    <div className="text-[13.5px] font-semibold text-foreground">{s.num_playoff_teams}</div>
                   </div>
                   <div>
                     <div
-                      className="text-[9px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       PLAYOFFS START
                     </div>
-                    <div className="text-[13.5px] font-semibold text-[#151515]">{`Week ${s.playoff_start_week}`}</div>
+                    <div className="text-[13.5px] font-semibold text-foreground">{`Week ${s.playoff_start_week}`}</div>
                   </div>
                   <div>
                     <div
-                      className="text-[9px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       TRADE DEADLINE
                     </div>
-                    <div className="text-[13.5px] font-semibold text-[#151515]">{formatDate(s.trade_end_date)}</div>
+                    <div className="text-[13.5px] font-semibold text-foreground">{formatDate(s.trade_end_date)}</div>
                   </div>
                   <div>
                     <div
-                      className="text-[9px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       WAIVERS
                     </div>
-                    <div className="text-[13.5px] font-semibold text-[#151515]">{`${s.waiver_type} · ${s.waiver_rule}`}</div>
+                    <div className="text-[13.5px] font-semibold text-foreground">{`${s.waiver_type} · ${s.waiver_rule}`}</div>
                   </div>
                 </div>
               </div>

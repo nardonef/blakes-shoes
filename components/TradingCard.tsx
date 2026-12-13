@@ -58,7 +58,7 @@ export default function TradingCard({ card }: { card: CardData }) {
   };
 
   const tag = TAG[card.rarity];
-  const face = "absolute inset-0 rounded-[12px] p-[7px] shadow-[0_10px_24px_rgb(0_0_0/0.22)]";
+  const face = "absolute inset-0 rounded-[12px] p-[8px] shadow-[0_10px_24px_rgb(0_0_0/0.22)]";
 
   return (
     <button
@@ -74,7 +74,7 @@ export default function TradingCard({ card }: { card: CardData }) {
         <div ref={body} className="relative aspect-[5/7]">
           {/* Front */}
           <div className={`${face} ${flipped ? "hidden" : ""}`} style={{ background: FRAME[card.rarity] }}>
-            <div className="relative h-full rounded-[7px] overflow-hidden bg-[#151515]">
+            <div className="relative h-full rounded-[7px] overflow-hidden bg-foreground">
               <Image src={card.image} alt="" fill sizes="300px" className="object-cover" />
               <div className="absolute inset-0 bg-[linear-gradient(180deg,transparent_45%,rgb(0_0_0/0.75)_80%)]" />
               {card.rarity !== "base" && <div aria-hidden="true" className="card-foil absolute inset-0" />}
@@ -83,12 +83,12 @@ export default function TradingCard({ card }: { card: CardData }) {
                 className="absolute inset-0 pointer-events-none mix-blend-overlay transition-opacity duration-300"
                 style={{ background: "radial-gradient(circle at var(--gx,50%) var(--gy,30%), rgb(255 255 255/0.55), transparent 45%)", opacity: "var(--glare,0)" }}
               />
-              <span className="absolute top-2 left-2 px-1.5 py-0.5 bg-[#151515] text-white text-[11px] font-bold tracking-[.1em]" style={MONO}>
+              <span className="absolute top-2 left-2 px-1.5 py-0.5 bg-foreground text-white text-[11px] font-bold tracking-[.08em]" style={MONO}>
                 #{card.number}
               </span>
               {tag && (
                 <span
-                  className="absolute top-2 right-2 px-1.5 py-0.5 text-[9.5px] font-bold tracking-[.14em] text-[#151515]"
+                  className="absolute top-2 right-2 px-1.5 py-0.5 text-[11px] font-bold tracking-[.14em] text-foreground"
                   style={{ ...MONO, background: FRAME[card.rarity] }}
                 >
                   {tag}
@@ -96,14 +96,14 @@ export default function TradingCard({ card }: { card: CardData }) {
               )}
               <div className="absolute inset-x-0 bottom-0 p-3">
                 <div className="-skew-x-12 inline-block bg-[var(--accent)] px-2 py-0.5 mb-1.5">
-                  <span className="skew-x-12 inline-block text-[10px] font-bold tracking-[.14em] text-white" style={MONO}>
+                  <span className="skew-x-12 inline-block text-[11px] font-bold tracking-[.14em] text-white" style={MONO}>
                     {card.team.toUpperCase()}
                   </span>
                 </div>
                 <div className="text-[34px] leading-[.9] text-white" style={BEBAS}>
                   {card.name.toUpperCase()}
                 </div>
-                <div className="text-[10px] tracking-[.18em] text-[#c9c9c2] mt-1" style={MONO}>
+                <div className="text-[11px] tracking-[.14em] text-[var(--dim)] mt-1" style={MONO}>
                   MANAGER · SINCE {card.rookieYear}
                 </div>
               </div>
@@ -112,14 +112,14 @@ export default function TradingCard({ card }: { card: CardData }) {
 
           {/* Back */}
           <div className={`${face} ${flipped ? "" : "hidden"}`} style={{ background: FRAME[card.rarity] }}>
-            <div className="h-full rounded-[7px] bg-[#f1ead8] text-[#151515] p-3.5 flex flex-col" style={MONO}>
-              <div className="flex items-baseline justify-between border-b-2 border-[#151515] pb-1.5">
+            <div className="h-full rounded-[7px] bg-[#f1ead8] text-foreground p-4 flex flex-col" style={MONO}>
+              <div className="flex items-baseline justify-between border-b-2 border-foreground pb-1.5">
                 <span className="text-[24px] leading-none" style={BEBAS}>
                   {card.name.toUpperCase()}
                 </span>
                 <span className="text-[11px] font-bold">#{card.number}</span>
               </div>
-              <div className="text-[9px] tracking-[.16em] text-[#6b6455] mt-1">BLAKE&apos;S SHOES · SERIES 2026</div>
+              <div className="text-[11px] tracking-[.14em] text-[#6b6455] mt-1">BLAKE&apos;S SHOES · SERIES 2026</div>
               <dl className="mt-3 grid grid-cols-[1fr_auto] gap-y-1.5 text-[12px]">
                 {[
                   ["SEASONS", String(card.seasons)],
@@ -130,16 +130,16 @@ export default function TradingCard({ card }: { card: CardData }) {
                   ["ROOKIE YEAR", String(card.rookieYear)],
                 ].map(([k, v]) => (
                   <div key={k} className="contents">
-                    <dt className="text-[#6b6455] tracking-[.1em]">{k}</dt>
+                    <dt className="text-[#6b6455] tracking-[.08em]">{k}</dt>
                     <dd className="font-bold text-right tabular-nums">{v}</dd>
                   </div>
                 ))}
               </dl>
-              <div className="mt-3 pt-2 border-t border-dashed border-[#151515]/40 text-[11px]">
-                <span className="tracking-[.1em] text-[#6b6455]">TITLES </span>
+              <div className="mt-3 pt-2 border-t border-dashed border-foreground/40 text-[11px]">
+                <span className="tracking-[.08em] text-[#6b6455]">TITLES </span>
                 <span className="font-bold">{card.titleYears.length ? card.titleYears.join(" · ") : "Still hunting"}</span>
               </div>
-              <div className="mt-auto text-center text-[9px] tracking-[.2em] text-[#6b6455]">TAP TO FLIP</div>
+              <div className="mt-auto text-center text-[11px] tracking-[.14em] text-[#6b6455]">TAP TO FLIP</div>
             </div>
           </div>
         </div>

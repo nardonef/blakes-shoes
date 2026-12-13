@@ -65,17 +65,13 @@ textarea,
   from { opacity: 0; }
   to { opacity: 1; }
 }
-/* Trading cards (components/TradingCard.tsx): a rainbow foil sheen; it drifts when motion is allowed. */
+/* Trading cards (components/TradingCard.tsx): a static rainbow foil sheen. */
 .card-foil {
   background: linear-gradient(115deg, transparent 25%, rgb(255 255 255 / 0.28) 32%, rgb(140 220 255 / 0.18) 37%, rgb(255 190 240 / 0.14) 42%, transparent 50%);
   background-size: 250% 100%;
   background-position: 30% 0;
   mix-blend-mode: soft-light;
   pointer-events: none;
-}
-@keyframes card-shine {
-  from { background-position: 120% 0; }
-  to { background-position: -120% 0; }
 }
 /* Light sweep across the home champion band (data-sweep, played by Motion.tsx). Parked off to the
    left by default so it never shows when motion is off. */
@@ -93,9 +89,6 @@ textarea,
   .tab-fade {
     animation: fade-in 0.25s ease-out both;
   }
-  .card-foil {
-    animation: card-shine 4.5s linear infinite;
-  }
   /* Home masthead (components/Masthead.tsx, ChampionsReel.tsx): start states for the load-in. */
   html.motion [data-hero="rule"] {
     transform: scaleX(0);
@@ -108,23 +101,6 @@ textarea,
   }
   html.motion .hero-char {
     transform: translateY(105%);
-  }
-  /* translate, not transform: the entrance animation holds transform. */
-  .hero-char {
-    transition: translate 0.25s cubic-bezier(0.2, 0.7, 0.2, 1), color 0.25s ease;
-  }
-  .hero-char:hover {
-    translate: 0 -0.08em;
-    color: #6ba57e;
-  }
-  .hero-title {
-    translate: calc(var(--px, 0) * 14px) calc(var(--py, 0) * 8px);
-    transition: translate 0.6s cubic-bezier(0.2, 0.7, 0.2, 1);
-  }
-  .hero-spot {
-    background: radial-gradient(520px circle at var(--mx, 50%) var(--my, 45%), rgb(107 165 126 / 0.22), transparent 62%);
-    opacity: var(--spot, 0);
-    transition: opacity 0.5s ease;
   }
   /* translate, not transform: the finished reveal animation holds transform. */
   .lift {

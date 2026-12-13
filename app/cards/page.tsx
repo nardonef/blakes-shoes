@@ -12,15 +12,15 @@ export default function CardsPage() {
   const cards = getCards();
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
-      <header className="bg-[#151515] text-[#f5f5f0] px-4 md:px-10 py-8 md:py-[52px]">
+      <header className="bg-foreground text-background px-4 md:px-10 py-8 md:py-[52px]">
         <div className="max-w-[1160px] mx-auto">
-          <div className="text-[11px] font-semibold tracking-[.26em] text-[var(--accent-light)] mb-2.5" style={MONO}>
+          <div className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-light)] mb-3" style={MONO}>
             SERIES 2026 · {cards.length} CARDS
           </div>
           <h1 className="text-[48px] md:text-[88px] leading-[.86] mb-4" style={{ fontFamily: "var(--font-bebas-neue)" }}>
             TRADING CARDS
           </h1>
-          <p className="text-base text-[#b0b0aa] leading-[1.6] max-w-[62ch]">
+          <p className="text-base text-[var(--muted-dark)] leading-[1.6] max-w-[62ch]">
             Every current owner, numbered by all-time win percentage. Tap a card to flip it for the stats. Champions
             come in foil; two-time champs in gold.
           </p>

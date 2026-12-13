@@ -4,8 +4,8 @@ import { useState } from "react";
 import { MAX_MESSAGE_LENGTH, buildFeedbackMailto } from "@/lib/feedback";
 
 const fieldClass =
-  "w-full bg-[var(--background)] border border-[var(--rule)] px-4 py-3 text-base text-[#151515] focus:outline-none focus:border-[var(--accent)]";
-const labelClass = "block text-[11px] font-semibold tracking-[.16em] text-[var(--muted-light)] mb-2";
+  "w-full bg-[var(--background)] border border-[var(--rule)] px-4 py-3 text-base text-foreground focus:outline-none focus:border-[var(--accent)]";
+const labelClass = "block text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] mb-2";
 
 export default function FeedbackForm() {
   const [name, setName] = useState("");
@@ -52,7 +52,7 @@ export default function FeedbackForm() {
           className={`${fieldClass} resize-y`}
         />
         <div
-          className="mt-1.5 text-right text-[10.5px] tracking-[.06em] text-[var(--muted-light)]"
+          className="mt-1.5 text-right text-[11px] tracking-[.08em] text-[var(--muted-light)]"
           style={{ fontFamily: "var(--font-geist-mono)" }}
         >
           {message.length}/{MAX_MESSAGE_LENGTH}
@@ -62,7 +62,7 @@ export default function FeedbackForm() {
       <button
         type="submit"
         disabled={!canSubmit}
-        className="min-h-12 bg-[var(--accent)] text-[#f5f5f0] text-[13px] font-semibold tracking-[.16em] px-6 disabled:opacity-40 disabled:cursor-not-allowed"
+        className="min-h-12 bg-[var(--accent)] text-background text-[13px] font-semibold tracking-[.14em] px-6 disabled:opacity-40 disabled:cursor-not-allowed"
         style={{ fontFamily: "var(--font-geist-mono)" }}
       >
         SEND FEEDBACK

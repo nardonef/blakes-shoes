@@ -29,13 +29,13 @@ export default function NavBar() {
 
   return (
     <nav
-      className="sticky top-0 z-50 bg-[#151515] border-b-[3px] border-[var(--accent)]"
+      className="sticky top-0 z-50 bg-foreground border-b-[3px] border-[var(--accent)]"
       onKeyDown={(e) => e.key === "Escape" && setOpenOn(null)}
     >
       <div className="max-w-[1160px] mx-auto px-4 md:px-10 flex items-center justify-between">
         <Link
           href="/"
-          className="py-3.5 whitespace-nowrap text-[19px] md:text-[24px] tracking-[.02em] text-white"
+          className="py-4 whitespace-nowrap text-[19px] md:text-[24px] tracking-[.02em] text-white"
           style={{ fontFamily: "var(--font-bebas-neue)" }}
         >
           BLAKE&apos;S SHOES
@@ -49,10 +49,10 @@ export default function NavBar() {
               <Link
                 key={link.href}
                 href={link.href}
-                className={`flex items-center justify-center px-2 xl:px-[14px] py-4 text-[11px] font-semibold tracking-[.06em] xl:tracking-[.12em] whitespace-nowrap transition-colors duration-150 ${
+                className={`flex items-center justify-center px-2 xl:px-[16px] py-4 text-[11px] font-semibold tracking-[.08em] xl:tracking-[.14em] whitespace-nowrap transition-colors duration-150 ${
                   isActive
                     ? "bg-[var(--accent)] text-white"
-                    : "text-[#a3a3a0] hover:text-white"
+                    : "text-[var(--muted-dark)] hover:text-white"
                 }`}
                 style={MONO}
               >
@@ -64,16 +64,16 @@ export default function NavBar() {
 
         <button
           type="button"
-          className="lg:hidden flex items-center gap-2 -mr-2 px-2 min-h-11 text-[12px] font-semibold tracking-[.12em] text-white"
+          className="lg:hidden flex items-center gap-2 -mr-2 px-2 min-h-11 text-[12px] font-semibold tracking-[.14em] text-white"
           style={MONO}
           aria-expanded={menuOpen}
           aria-controls="mobile-nav"
           onClick={() => setOpenOn(menuOpen ? null : pathname)}
         >
           {menuOpen ? "CLOSE" : "MENU"}
-          <span aria-hidden="true" className="text-[16px] leading-none">
-            {menuOpen ? "✕" : "☰"}
-          </span>
+          <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round">
+            {menuOpen ? <path d="M3.5 3.5l9 9M12.5 3.5l-9 9" /> : <path d="M2.5 4.5h11M2.5 8h11M2.5 11.5h11" />}
+          </svg>
         </button>
       </div>
 
@@ -87,8 +87,8 @@ export default function NavBar() {
                 href={link.href}
                 aria-current={isActive ? "page" : undefined}
                 onClick={() => setOpenOn(null)}
-                className={`block px-4 py-3.5 text-[13px] font-semibold tracking-[.12em] border-b border-[#262624] last:border-b-0 ${
-                  isActive ? "bg-[var(--accent)] text-white" : "text-[#d6d6cc] hover:text-white"
+                className={`block px-4 py-4 text-[13px] font-semibold tracking-[.14em] border-b border-[#262624] last:border-b-0 ${
+                  isActive ? "bg-[var(--accent)] text-white" : "text-[var(--rule)] hover:text-white"
                 }`}
                 style={MONO}
               >

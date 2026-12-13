@@ -13,15 +13,15 @@ const BEBAS = { fontFamily: "var(--font-bebas-neue)" };
 export default function GamesPage() {
   return (
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
-      <header className="bg-[#151515] text-[#f5f5f0] px-4 md:px-10 py-7 md:py-10">
+      <header className="bg-foreground text-background px-4 md:px-10 py-7 md:py-10">
         <div className="max-w-[1160px] mx-auto">
-          <div className="text-[11px] font-semibold tracking-[.26em] text-[var(--accent-light)] mb-2" style={MONO}>
+          <div className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-light)] mb-2" style={MONO}>
             {CATALOG.length} GAMES · ONE LEADERBOARD EACH
           </div>
           <h1 className="text-[56px] md:text-[88px] leading-[.86]" style={BEBAS}>
             GAMES
           </h1>
-          <p className="mt-2 text-sm md:text-base text-[#c9c9c2] max-w-[560px]">
+          <p className="mt-2 text-sm md:text-base text-[var(--dim)] max-w-[560px]">
             Every game uses your real league roster and history. Your best score in each one goes on its leaderboard.
           </p>
         </div>
