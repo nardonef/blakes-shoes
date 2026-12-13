@@ -78,6 +78,7 @@ export default function RivalryGame({ managers, rosters, seriesBy, nemesisBy }: 
       m = localStorage.getItem(MANAGER_KEY) ?? "";
     } catch {}
     if (!managers.includes(m)) m = managers[0];
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setMe(m);
     setRival(nemesisBy[m]);
     setDesktop(window.matchMedia("(pointer: fine)").matches && window.innerWidth >= 1024);

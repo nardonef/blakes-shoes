@@ -40,6 +40,8 @@ export default function ArcadeGame({ game, name, managers, rosters }: { game: Ar
     try {
       const m = localStorage.getItem(MANAGER_KEY);
       if (m && managers.includes(m)) {
+        // localStorage is client-only, so read it after mount to keep hydration stable.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setManager(m);
         setOppName(rollOpponent(managers, m));
       }

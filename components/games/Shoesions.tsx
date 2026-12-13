@@ -166,6 +166,8 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
     try {
       const m = localStorage.getItem(MANAGER_KEY);
       if (m && managers.includes(m)) {
+        // localStorage is client-only, so read it after mount to keep hydration stable.
+        // eslint-disable-next-line react-hooks/set-state-in-effect
         setManager(m);
         loadDay(m);
       }
