@@ -14,7 +14,7 @@ const MONO = { fontFamily: "var(--font-geist-mono)" };
 const BEBAS = { fontFamily: "var(--font-bebas-neue)" };
 const MANAGER_KEY = "games-manager";
 
-type HubGame = Exclude<GameId, "rivalry">;
+type HubGame = Exclude<GameId, "rivalry" | "trivia">;
 
 const BLURBS: Record<HubGame, string> = {
   kicker: "Your kicker, your leg: better kickers have more range. Tap to set aim, tap to set power. Every make backs you up 5 yards. Three misses and you're done.",
@@ -25,8 +25,8 @@ const BLURBS: Record<HubGame, string> = {
 
 type Boards = Record<GameId, ScoreEntry[]>;
 
-/** The 2D games on this page; RIVALRY has its own page. */
-const HUB_GAMES = GAME_IDS.filter((g): g is HubGame => g !== "rivalry");
+/** The 2D games on this page; RIVALRY and DEEP BALL have their own pages. */
+const HUB_GAMES = GAME_IDS.filter((g): g is HubGame => g !== "rivalry" && g !== "trivia");
 
 /** A random other manager to play against. */
 function rollOpponent(managers: string[], me: string): string {
@@ -100,6 +100,19 @@ export default function GamesHub({ managers, rosters }: { managers: string[]; ro
           RIVALRY DRIVE <span className="text-[var(--accent-light)] group-hover:translate-x-1 inline-block transition-transform">→</span>
         </div>
         <p className="text-sm text-[#c9c9c2] mt-1">Two minutes, down to your nemesis, your real roster against theirs. Score to win.</p>
+      </Link>
+
+      <Link
+        href="/games/deep-ball"
+        className="group block mb-6 bg-[#151515] text-white p-4 md:p-6 border-l-4 border-[var(--accent)] hover:bg-[#1d1d1c]"
+      >
+        <div className="text-[10.5px] font-semibold tracking-[.2em] text-[var(--accent-light)]" style={MONO}>
+          NEW · DAILY TRIVIA
+        </div>
+        <div className="text-[36px] md:text-[48px] leading-none mt-1" style={BEBAS}>
+          DEEP BALL <span className="text-[var(--accent-light)] group-hover:translate-x-1 inline-block transition-transform">→</span>
+        </div>
+        <p className="text-sm text-[#c9c9c2] mt-1">Seven prompts a day on the league and the NFL. Obvious answers are checkdowns; rare ones go deep.</p>
       </Link>
 
       <section aria-labelledby="pick-label" className="mb-6">

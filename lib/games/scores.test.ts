@@ -25,6 +25,8 @@ describe("parseSubmission", () => {
     expect(parseSubmission(null, MANAGERS).ok).toBe(false);
     expect(parseSubmission({ game: "rivalry", manager: "Peter Klensch", score: 120 }, MANAGERS).ok).toBe(true);
     expect(parseSubmission({ game: "rivalry", manager: "Peter Klensch", score: 121 }, MANAGERS).ok).toBe(false);
+    expect(parseSubmission({ game: "trivia", manager: "Peter Klensch", score: 700 }, MANAGERS).ok).toBe(true);
+    expect(parseSubmission({ game: "trivia", manager: "Peter Klensch", score: 701 }, MANAGERS).ok).toBe(false);
   });
 });
 
