@@ -8,7 +8,6 @@ import {
   matchups,
   resolveManagerName,
   getSeasons,
-  getSeasonStandings as getRawSeasonStandings,
   getManagerStats,
   getTopPerformances,
   getLowestPerformances,
@@ -89,15 +88,19 @@ export function getChampions() {
 export function getSeasonStandings(year: number) {
   const err = checkSeason(year);
   if (err) return err;
-  return getRawSeasonStandings(year).map((s) => ({
-    rank: s.final_rank,
-    manager: resolveManagerName(s.manager_name),
-    team: s.team_name,
-    record: `${s.wins}-${s.losses}${s.ties ? `-${s.ties}` : ""}`,
-    pointsFor: s.points_for,
-    pointsAgainst: s.points_against,
-    playoffSeed: s.playoff_seed || null,
-  }));
+  return buildLeagueTables()
+    .standings.filter((s) => s.season === year)
+    .sort((a, b) => a.final_rank - b.final_rank)
+    .map((s) => ({
+      finalRank: s.final_rank,
+      regularSeasonRank: s.regular_season_rank,
+      manager: s.manager,
+      team: s.team,
+      record: `${s.wins}-${s.losses}${s.ties ? `-${s.ties}` : ""}`,
+      pointsFor: s.points_for,
+      pointsAgainst: s.points_against,
+      playoffSeed: s.playoff_seed,
+    }));
 }
 
 export function getCareerStats(manager?: string) {

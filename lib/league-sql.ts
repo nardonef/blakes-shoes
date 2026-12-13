@@ -41,6 +41,7 @@ export interface LeagueTables {
     manager: string;
     team: string;
     final_rank: number;
+    regular_season_rank: number;
     playoff_seed: number | null;
     wins: number;
     losses: number;
@@ -128,6 +129,14 @@ export function buildLeagueTables(): LeagueTables {
     teams.get(`${season}|${teamId}`) ?? { manager: HIDDEN_LABEL, team: `Team ${teamId}` };
 
   const playoffTeams = new Map(leagueInfoData.map((l) => [l.season_year, Number(l.num_playoff_teams)]));
+  // Regular-season order: record (a tie is half a win), then points for. Matches Yahoo's seeds in every season.
+  const regularSeasonRank = new Map<string, number>();
+  for (const y of new Set(standings.map((s) => s.season_year))) {
+    standings
+      .filter((s) => s.season_year === y)
+      .sort((a, b) => b.wins + b.ties / 2 - (a.wins + a.ties / 2) || b.points_for - a.points_for)
+      .forEach((s, i) => regularSeasonRank.set(`${y}|${s.team_name}`, i + 1));
+  }
 
   const names = new Set(games.map((g) => g.manager));
   return {
@@ -169,6 +178,7 @@ export function buildLeagueTables(): LeagueTables {
         manager: displayName(s.manager_name),
         team: s.team_name,
         final_rank: s.final_rank,
+        regular_season_rank: regularSeasonRank.get(`${s.season_year}|${s.team_name}`)!,
         // Yahoo seeds every team from 2014 on; keep only seeds that earned a playoff spot.
         playoff_seed: Number(s.playoff_seed) >= 1 && Number(s.playoff_seed) <= (playoffTeams.get(s.season_year) ?? 0) ? Number(s.playoff_seed) : null,
         wins: s.wins,
@@ -199,8 +209,9 @@ export const SQL_SCHEMA = `games: one row per team per game (both sides of every
   manager TEXT, team TEXT, points REAL,
   opponent TEXT, opponent_team TEXT, opponent_points REAL,
   result TEXT ('W'|'L'|'T', from manager's side), margin REAL (points - opponent_points)
-standings: final regular-season standings, one row per manager per season
-  season, manager, team, final_rank INTEGER (1 = champion), playoff_seed INTEGER|NULL (NULL = missed the playoffs, or the season is still in progress; to count playoff appearances, count non-NULL playoff_seed),
+standings: one row per manager per season; wins, losses, ties and points are regular season only
+  season, manager, team, final_rank INTEGER (final finish after the playoffs and consolation games, 1 = champion; current rank while the season is in progress),
+  regular_season_rank INTEGER (regular-season order by record, then points_for; use this for "first/last in the regular season"), playoff_seed INTEGER|NULL (NULL = missed the playoffs, or the season is still in progress; to count playoff appearances, count non-NULL playoff_seed),
   wins, losses, ties, points_for REAL, points_against REAL
 champions: one row per season
   season, champion, champion_team, runner_up, third_place
@@ -216,7 +227,7 @@ transactions: every add, drop and trade, one row per player moved
   type TEXT ('add'|'drop'|'trade'), manager, team (who received the player; for drops, who released him),
   player, nfl_team, position, detail TEXT ('Free Agent', '$12 Waiver', 'To Waivers', 'Traded to', ...),
   faab INTEGER|NULL (waiver bid in dollars)
-draft: every draft pick, snake order (15 rounds in 2012, 16 after)
+draft: every draft pick, snake order (15 or 16 rounds depending on the season; use MAX(round) for a season)
   season, round INTEGER, pick INTEGER (overall, 1 = first pick), manager, team, player,
   position TEXT ('' when unknown). A handful of picks are player = 'Unknown player...'.
   Join to lineups/transactions on (season, player) to see how a pick worked out.
@@ -229,7 +240,7 @@ const MAX_ROWS = ${MAX_SQL_ROWS};
 const SCHEMA = ${JSON.stringify(`
 CREATE TABLE games (season INTEGER, week INTEGER, game_type TEXT, manager TEXT, team TEXT, points REAL,
   opponent TEXT, opponent_team TEXT, opponent_points REAL, result TEXT, margin REAL);
-CREATE TABLE standings (season INTEGER, manager TEXT, team TEXT, final_rank INTEGER, playoff_seed INTEGER,
+CREATE TABLE standings (season INTEGER, manager TEXT, team TEXT, final_rank INTEGER, regular_season_rank INTEGER, playoff_seed INTEGER,
   wins INTEGER, losses INTEGER, ties INTEGER, points_for REAL, points_against REAL);
 CREATE TABLE champions (season INTEGER, champion TEXT, champion_team TEXT, runner_up TEXT, third_place TEXT);
 CREATE TABLE managers (name TEXT, is_current INTEGER, current_team TEXT);

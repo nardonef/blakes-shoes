@@ -1,5 +1,6 @@
 import { afterAll, describe, it, expect } from "vitest";
 import { existsSync } from "node:fs";
+import standingsData from "@/data/standings.json";
 import { buildLeagueTables, runSql, stopSqlProcess, MAX_SQL_ROWS, SQL_TIMEOUT_MS } from "./league-sql";
 
 afterAll(() => stopSqlProcess());
@@ -30,6 +31,22 @@ describe("buildLeagueTables", () => {
     const finished = (k: string) => Number(k.split("|")[0]) <= 2025;
     expect([...seeded].filter(finished).sort()).toEqual([...made].filter(finished).sort());
     expect(t.standings.filter((s) => s.manager === "Ryan Jenks" && s.season <= 2025 && s.playoff_seed !== null)).toHaveLength(6);
+  });
+
+  it("ranks every season's regular season by record, then points for, matching Yahoo's seeds", () => {
+    const yahooSeed = new Map(
+      standingsData.filter((s) => s.season_year >= 2014 && s.season_year <= 2025).map((s) => [`${s.season_year}|${s.team_name}`, Number(s.playoff_seed)]),
+    );
+    for (const s of t.standings) {
+      const seed = yahooSeed.get(`${s.season}|${s.team}`);
+      if (seed) expect(s.regular_season_rank, `${s.season} ${s.team}`).toBe(seed);
+    }
+    for (const y of new Set(t.standings.map((s) => s.season))) {
+      const ranks = t.standings.filter((s) => s.season === y).map((s) => s.regular_season_rank).sort((a, b) => a - b);
+      expect(ranks, String(y)).toEqual(Array.from({ length: 12 }, (_, i) => i + 1));
+    }
+    // 2019: Ryan Curran (4-9) was last in the regular season; Anthony Bove's final_rank 12 is a consolation finish.
+    expect(t.standings.find((s) => s.season === 2019 && s.regular_season_rank === 12)?.manager).toBe("Ryan Curran");
   });
 
   it("flags current owners", () => {
