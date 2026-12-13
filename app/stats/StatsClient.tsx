@@ -1115,6 +1115,11 @@ function StatsContent({
               );
             })}
           </div>
+          <p className="text-xs leading-[1.5] text-[var(--muted-light)] py-3 md:py-4">
+            <strong className="text-[#151515]">What counts:</strong> every regular-season game and every title-bracket
+            game, including the final and the third-place game. Loser&apos;s Bracket games are left out, since teams
+            often stop setting lineups once they&apos;re out of the title race.
+          </p>
         </div>
       </div>
 
