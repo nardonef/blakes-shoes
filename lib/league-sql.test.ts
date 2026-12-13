@@ -23,6 +23,15 @@ describe("buildLeagueTables", () => {
     expect(t.games.some((g) => g.opponent === "Hidden manager")).toBe(false);
   });
 
+  it("gives a playoff_seed only to teams that made the playoffs", () => {
+    // Yahoo seeds every team from 2014 on; a seed past the playoff spots is not a playoff berth.
+    const made = new Set(t.games.filter((g) => g.game_type === "playoff").map((g) => `${g.season}|${g.manager}`));
+    const seeded = new Set(t.standings.filter((s) => s.playoff_seed !== null).map((s) => `${s.season}|${s.manager}`));
+    const finished = (k: string) => Number(k.split("|")[0]) <= 2025;
+    expect([...seeded].filter(finished).sort()).toEqual([...made].filter(finished).sort());
+    expect(t.standings.filter((s) => s.manager === "Ryan Jenks" && s.season <= 2025 && s.playoff_seed !== null)).toHaveLength(6);
+  });
+
   it("flags current owners", () => {
     expect(t.managers.filter((m) => m.is_current === 1)).toHaveLength(12);
   });

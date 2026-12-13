@@ -5,6 +5,7 @@ import lineupsData from "@/data/weekly_lineups.json";
 import transactionsData from "@/data/transactions.json";
 import type { LineupRow, TransactionRow } from "@/lib/yahoo/parse";
 import { getDraftPicks } from "@/lib/draft-data";
+import leagueInfoData from "@/data/league_info.json";
 
 // Read-only SQL over league history for the ShoesGPT runSql tool.
 //
@@ -126,6 +127,8 @@ export function buildLeagueTables(): LeagueTables {
   const teamOf = (season: number, teamId: number) =>
     teams.get(`${season}|${teamId}`) ?? { manager: HIDDEN_LABEL, team: `Team ${teamId}` };
 
+  const playoffTeams = new Map(leagueInfoData.map((l) => [l.season_year, Number(l.num_playoff_teams)]));
+
   const names = new Set(games.map((g) => g.manager));
   return {
     lineups: (lineupsData as LineupRow[]).map((r) => ({
@@ -166,7 +169,8 @@ export function buildLeagueTables(): LeagueTables {
         manager: displayName(s.manager_name),
         team: s.team_name,
         final_rank: s.final_rank,
-        playoff_seed: s.playoff_seed ? Number(s.playoff_seed) : null,
+        // Yahoo seeds every team from 2014 on; keep only seeds that earned a playoff spot.
+        playoff_seed: Number(s.playoff_seed) >= 1 && Number(s.playoff_seed) <= (playoffTeams.get(s.season_year) ?? 0) ? Number(s.playoff_seed) : null,
         wins: s.wins,
         losses: s.losses,
         ties: s.ties,
@@ -196,7 +200,7 @@ export const SQL_SCHEMA = `games: one row per team per game (both sides of every
   opponent TEXT, opponent_team TEXT, opponent_points REAL,
   result TEXT ('W'|'L'|'T', from manager's side), margin REAL (points - opponent_points)
 standings: final regular-season standings, one row per manager per season
-  season, manager, team, final_rank INTEGER (1 = champion), playoff_seed INTEGER|NULL,
+  season, manager, team, final_rank INTEGER (1 = champion), playoff_seed INTEGER|NULL (NULL = missed the playoffs, or the season is still in progress; to count playoff appearances, count non-NULL playoff_seed),
   wins, losses, ties, points_for REAL, points_against REAL
 champions: one row per season
   season, champion, champion_team, runner_up, third_place
