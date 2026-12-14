@@ -27,5 +27,9 @@ export default function RivalryPage() {
     for (const r of others) seriesBy[`${me}|${r}`] = series(games, me, r);
     nemesisBy[me] = nemesis(games, me, others);
   }
-  return <RivalryLoader managers={managers} rosters={gameRosters()} seriesBy={seriesBy} nemesisBy={nemesisBy} />;
+  return (
+    <main>
+      <RivalryLoader managers={managers} rosters={gameRosters()} seriesBy={seriesBy} nemesisBy={nemesisBy} />
+    </main>
+  );
 }

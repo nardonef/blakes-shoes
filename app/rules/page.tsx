@@ -108,7 +108,7 @@ function TbdBlock({ children }: { children: React.ReactNode }) {
   return (
     <div className="border-2 border-[var(--hairline)] p-4">
       <div
-        className="text-[11px] font-semibold tracking-[.14em] text-[var(--dim)] mb-1.5"
+        className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] mb-1.5"
         style={{ fontFamily: "var(--font-geist-mono)" }}
       >
         UNCONFIRMED
@@ -354,7 +354,7 @@ export default function RulesPage() {
             </RuleCard>
           </div>
           <p
-            className="text-[11px] tracking-[.08em] text-[var(--muted-dark)] mt-3 leading-[1.6]"
+            className="text-[11px] tracking-[.08em] text-[var(--muted-light)] mt-3 leading-[1.6]"
             style={{ fontFamily: "var(--font-geist-mono)" }}
           >
             Waiver type/processing codes (e.g. &quot;FR&quot;, &quot;gametime&quot;) are shown as recorded
@@ -380,7 +380,7 @@ export default function RulesPage() {
                 <div className="py-4 pr-4 grid grid-cols-2 sm:grid-cols-3 gap-3 md:gap-4">
                   <div>
                     <div
-                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-light)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       TEAMS
@@ -389,7 +389,7 @@ export default function RulesPage() {
                   </div>
                   <div>
                     <div
-                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-light)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       DRAFT
@@ -398,7 +398,7 @@ export default function RulesPage() {
                   </div>
                   <div>
                     <div
-                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-light)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       PLAYOFF TEAMS
@@ -407,7 +407,7 @@ export default function RulesPage() {
                   </div>
                   <div>
                     <div
-                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-light)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       PLAYOFFS START
@@ -416,7 +416,7 @@ export default function RulesPage() {
                   </div>
                   <div>
                     <div
-                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-light)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       TRADE DEADLINE
@@ -425,7 +425,7 @@ export default function RulesPage() {
                   </div>
                   <div>
                     <div
-                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-light)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       WAIVERS

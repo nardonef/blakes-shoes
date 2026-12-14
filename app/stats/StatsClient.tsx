@@ -243,7 +243,7 @@ function WaiverSections({ data }: { data: WaiverReport }) {
   const pickups = data.pickups
     .filter((p) => (season === "all" || p.season === Number(season)) && (manager === "all" || p.manager === manager))
     .slice(0, 10);
-  const select = "bg-foreground text-white border-none px-4 py-3 text-[11px] font-semibold tracking-[.14em] focus:outline-none";
+  const select = "bg-foreground text-white border-none px-4 py-3 text-[11px] font-semibold tracking-[.14em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]";
   const cols =
     "grid-cols-[22px_minmax(0,1fr)_52px_64px] md:grid-cols-[36px_200px_76px_96px_56px_84px_minmax(0,1fr)]";
 
@@ -800,7 +800,7 @@ function PerfectLineups({ seasons }: { seasons: PerfectSeason[] }) {
         <select
           value={chosen.season}
           onChange={(e) => setYear(Number(e.target.value))}
-          className="bg-foreground text-white border-none px-4 py-3 text-[11px] font-semibold tracking-[.14em] focus:outline-none"
+          className="bg-foreground text-white border-none px-4 py-3 text-[11px] font-semibold tracking-[.14em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
           style={mono}
         >
           {seasons.map((s) => (
@@ -1058,7 +1058,7 @@ function StatsContent({
                 <CountUp text={allTimeHighScore.toFixed(1)} />
               </div>
               <div
-                className="text-[11px] text-[var(--muted-light)] mt-1"
+                className="text-[11px] text-[var(--muted-dark)] mt-1"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
                 SINGLE GAME
@@ -1075,7 +1075,7 @@ function StatsContent({
                 <CountUp text={avgPointsPerGame.toFixed(1)} />
               </div>
               <div
-                className="text-[11px] text-[var(--muted-light)] mt-1"
+                className="text-[11px] text-[var(--muted-dark)] mt-1"
                 style={{ fontFamily: "var(--font-geist-mono)" }}
               >
                 LEAGUE WIDE
@@ -1444,7 +1444,7 @@ function StatsContent({
                 <select
                   value={selectedSeason}
                   onChange={(e) => setSelectedSeason(Number(e.target.value))}
-                  className="bg-foreground text-white border-none px-4 py-3 text-[11px] font-semibold tracking-[.14em] focus:outline-none"
+                  className="bg-foreground text-white border-none px-4 py-3 text-[11px] font-semibold tracking-[.14em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
                   style={{ fontFamily: "var(--font-geist-mono)" }}
                 >
                   {seasons.map((season) => (
@@ -1654,7 +1654,7 @@ function StatsContent({
 
         {/* Footer */}
         <div
-          className="text-center text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
+          className="text-center text-[11px] tracking-[.14em] text-[var(--muted-light)]"
           style={{ fontFamily: "var(--font-geist-mono)" }}
         >
           DATA FROM {seasons[seasons.length - 1]}–{seasons[0]} SEASONS

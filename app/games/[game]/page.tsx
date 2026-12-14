@@ -21,5 +21,9 @@ export default async function ArcadeGamePage({ params }: { params: Promise<{ gam
   const { game } = await params;
   const e = entry(game);
   if (!isArcadeId(game) || !e) notFound();
-  return <ArcadeGame game={game} name={e.name} managers={leagueManagers()} rosters={gameRosters()} />;
+  return (
+    <main>
+      <ArcadeGame game={game} name={e.name} managers={leagueManagers()} rosters={gameRosters()} />
+    </main>
+  );
 }

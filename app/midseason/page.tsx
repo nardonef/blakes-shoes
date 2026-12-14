@@ -134,7 +134,7 @@ export default function MidseasonPage() {
                   t.rank === m.playoffTeams ? "border-b-2 border-[var(--accent)]" : "border-[var(--hairline)]"
                 }`}
               >
-                <div className="py-[12px] pl-1.5 md:pl-3 text-[15px] md:text-[20px] leading-none" style={{ ...BEBAS, color: t.rank <= m.playoffTeams ? "var(--accent)" : "var(--dim)" }}>
+                <div className="py-[12px] pl-1.5 md:pl-3 text-[15px] md:text-[20px] leading-none" style={{ ...BEBAS, color: t.rank <= m.playoffTeams ? "var(--accent)" : "var(--muted-light)" }}>
                   {t.rank}
                 </div>
                 <div className="py-[12px] px-1 md:px-2 min-w-0">
@@ -226,7 +226,7 @@ export default function MidseasonPage() {
           <div className="bg-white">
             {lineups.map((t, i) => (
               <div key={t.manager} className="grid grid-cols-[22px_minmax(0,1fr)_56px_64px_44px] md:grid-cols-[36px_minmax(0,1fr)_90px_120px_100px] gap-2 items-center px-3 py-3 border-b border-[var(--hairline)] text-[12px] md:text-[13.5px]">
-                <span className="text-[18px] leading-none" style={{ ...BEBAS, color: i < 3 ? "var(--accent)" : i >= lineups.length - 3 ? "var(--negative)" : "var(--dim)" }}>
+                <span className="text-[18px] leading-none" style={{ ...BEBAS, color: i < 3 ? "var(--accent)" : i >= lineups.length - 3 ? "var(--negative)" : "var(--muted-light)" }}>
                   {i + 1}
                 </span>
                 <span className="font-semibold text-foreground truncate">{t.manager}</span>

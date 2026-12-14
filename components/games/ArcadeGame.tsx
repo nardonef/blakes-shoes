@@ -87,7 +87,7 @@ export default function ArcadeGame({ game, name, managers, rosters }: { game: Ar
     <div className="min-h-screen" style={{ background: "var(--background)" }}>
       <header className="bg-foreground text-background px-4 md:px-10 pt-6 pb-6 md:pb-8">
         <div className="max-w-[1160px] mx-auto">
-          <Link href="/games" className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-dark)] hover:text-white" style={MONO}>
+          <Link href="/games" className="inline-flex items-center min-h-11 text-[11px] font-semibold tracking-[.14em] text-[var(--muted-dark)] hover:text-white" style={MONO}>
             ← ALL GAMES
           </Link>
           <h1 className="text-[56px] md:text-[80px] leading-[.86] mt-3" style={BEBAS}>

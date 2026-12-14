@@ -4,7 +4,7 @@ import { useState } from "react";
 import type { Movement, TeamPath } from "@/lib/tier-lists-data";
 
 const MONO = { fontFamily: "var(--font-geist-mono)" };
-const ROW = 32; // px per rank
+const ROW = 44; // px per rank (44: minimum touch target)
 const STRIP = 18; // px header strip above each tier
 const PAD = 8; // % inset of first/last week column inside the plot
 

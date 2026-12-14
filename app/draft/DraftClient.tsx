@@ -211,7 +211,7 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
           </label>
           <div className="flex flex-col gap-1.5">
             <Label>COLOR BY</Label>
-            <div className="flex border border-[var(--rule)] bg-white h-11">
+            <div className="flex border border-[var(--rule)] bg-white h-[46px]">
               {[
                 { id: "pos", label: "Position" },
                 { id: "value", label: "Value" },
@@ -262,10 +262,10 @@ function Board({ model, sp, setParams }: { model: DraftModel; sp: URLSearchParam
                   setRunKey(on ? null : key);
                   if (focusMgr) setParams({ mgr: null });
                 }}
-                className="h-[34px] px-3 border text-[13px] font-semibold flex items-center gap-1.5"
+                className="h-11 px-3 border text-[13px] font-semibold flex items-center gap-1.5"
                 style={{ background: on ? "#151515" : pc.bg, color: on ? "#fff" : pc.fg, borderColor: on ? "#151515" : pc.bg }}
               >
-                {r.len} straight {r.pos}s<span className="font-normal opacity-75">picks {r.from}–{r.to}</span>
+                {r.len} straight {r.pos}s<span className="font-normal">picks {r.from}–{r.to}</span>
               </button>
             );
           })}

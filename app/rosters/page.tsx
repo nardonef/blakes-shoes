@@ -180,7 +180,7 @@ function WeekScrubber({
 }) {
   const g = v.game;
   const resultColor = g?.result === "W" ? "var(--accent)" : g?.result === "L" ? "#a3412f" : "var(--muted-light)";
-  const arrow = "w-11 h-9 border border-[var(--rule)] bg-white text-base text-foreground flex items-center justify-center";
+  const arrow = "w-11 h-11 border border-[var(--rule)] bg-white text-base text-foreground flex items-center justify-center";
   return (
     <div className="px-4 md:px-6 py-4 flex flex-col gap-3 bg-[#fafaf6] border-b border-[var(--hairline)]">
       <div className="flex justify-between items-center gap-3 flex-wrap">
@@ -207,7 +207,7 @@ function WeekScrubber({
               scroll={false}
               title={playoff ? `Week ${wk} · playoffs` : `Week ${wk}`}
               aria-current={on ? "page" : undefined}
-              className={`min-w-[38px] h-9 px-2 flex items-center justify-center border text-[12px] font-semibold tracking-[.08em] tabular-nums ${
+              className={`min-w-11 h-11 px-2 flex items-center justify-center border text-[12px] font-semibold tracking-[.08em] tabular-nums ${
                 on ? "bg-foreground text-white border-foreground" : `${playoff ? "bg-[#eef3ef]" : "bg-white"} text-foreground border-[var(--rule)]`
               }`}
               style={MONO}
@@ -221,7 +221,7 @@ function WeekScrubber({
           scroll={false}
           title={inProgress ? "Latest roster" : "End-of-season roster"}
           aria-current={v.isFinal ? "page" : undefined}
-          className={`min-w-16 h-9 px-2 flex items-center justify-center border border-[var(--accent)] text-[12px] font-semibold tracking-[.08em] ${
+          className={`min-w-16 h-11 px-2 flex items-center justify-center border border-[var(--accent)] text-[12px] font-semibold tracking-[.08em] ${
             v.isFinal ? "bg-[var(--accent)] text-white" : "bg-white text-[var(--accent)]"
           }`}
           style={MONO}

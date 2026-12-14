@@ -256,7 +256,7 @@ export default function LegacyPage() {
                     {legacy.owner.name}
                   </h2>
                   <div
-                    className="text-[11px] tracking-[.14em] text-[var(--muted-dark)] [overflow-wrap:anywhere]"
+                    className="text-[11px] tracking-[.14em] text-[var(--muted-light)] [overflow-wrap:anywhere]"
                     style={{ fontFamily: "var(--font-geist-mono)" }}
                   >
                     {legacy.owner.team.toUpperCase()} · {legacy.firstSeason}–{legacy.lastSeason}
@@ -265,7 +265,7 @@ export default function LegacyPage() {
                 <div className="flex gap-4 md:gap-[28px] flex-wrap items-end w-full md:w-auto">
                   <div>
                     <div
-                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-light)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       ALL-TIME
@@ -277,7 +277,7 @@ export default function LegacyPage() {
                   </div>
                   <div>
                     <div
-                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-light)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       WIN %
@@ -291,7 +291,7 @@ export default function LegacyPage() {
                   </div>
                   <div>
                     <div
-                      className="text-[11px] tracking-[.14em] text-[var(--muted-dark)]"
+                      className="text-[11px] tracking-[.14em] text-[var(--muted-light)]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       PPG
@@ -315,7 +315,7 @@ export default function LegacyPage() {
                   )}
                   {finishLabel && (
                     <div
-                      className="text-[11px] tracking-[.08em] text-[var(--muted-dark)] pb-[4px]"
+                      className="text-[11px] tracking-[.08em] text-[var(--muted-light)] pb-[4px]"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       {finishLabel}
@@ -343,7 +343,7 @@ export default function LegacyPage() {
                   </div>
 
                   <div
-                    className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-dark)] border-b-2 border-[var(--rule)] pb-2 mb-4"
+                    className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] border-b-2 border-[var(--rule)] pb-2 mb-4"
                     style={{ fontFamily: "var(--font-geist-mono)" }}
                   >
                     DOESN&apos;T DO WELL
@@ -351,7 +351,7 @@ export default function LegacyPage() {
                   <div className="flex flex-col gap-3">
                     {weaknesses.map((w, i) => (
                       <div key={i} className="flex gap-3 text-sm text-[var(--body-text)] leading-[1.5]">
-                        <span className="text-[var(--muted-dark)] font-medium">−</span>
+                        <span className="text-[var(--muted-light)] font-medium">−</span>
                         <span>{w}</span>
                       </div>
                     ))}
@@ -361,7 +361,7 @@ export default function LegacyPage() {
                 <div className="flex flex-col gap-[20px]">
                   <div>
                     <div
-                      className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-dark)] mb-1.5"
+                      className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] mb-1.5"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       LUCK
@@ -370,7 +370,7 @@ export default function LegacyPage() {
                   </div>
                   <div>
                     <div
-                      className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-dark)] mb-1.5"
+                      className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] mb-1.5"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       BEST MOMENT
@@ -379,7 +379,7 @@ export default function LegacyPage() {
                   </div>
                   <div>
                     <div
-                      className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-dark)] mb-1.5"
+                      className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] mb-1.5"
                       style={{ fontFamily: "var(--font-geist-mono)" }}
                     >
                       WORST MOMENT
@@ -409,7 +409,7 @@ export default function LegacyPage() {
                   {showStruggles && (
                     <div className="flex-1 basis-60 bg-[#fafaf6] py-4 px-5 md:px-8">
                       <span
-                        className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-dark)] mr-3"
+                        className="text-[11px] font-semibold tracking-[.14em] text-[var(--muted-light)] mr-3"
                         style={{ fontFamily: "var(--font-geist-mono)" }}
                       >
                         STRUGGLES VS
