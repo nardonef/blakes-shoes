@@ -12,7 +12,7 @@ const BEBAS = { fontFamily: "var(--font-bebas-neue)" };
 
 export default function GamesPage() {
   return (
-    <div className="min-h-screen" style={{ background: "var(--background)" }}>
+    <main className="min-h-screen" style={{ background: "var(--background)" }}>
       <header className="bg-foreground text-background px-4 md:px-10 py-7 md:py-10">
         <div className="max-w-[1160px] mx-auto">
           <div className="text-[11px] font-semibold tracking-[.14em] text-[var(--accent-light)] mb-2" style={MONO}>
@@ -27,6 +27,6 @@ export default function GamesPage() {
         </div>
       </header>
       <GamesIndex managers={leagueManagers()} />
-    </div>
+    </main>
   );
 }

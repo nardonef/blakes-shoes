@@ -3,7 +3,9 @@ import { SOURCES, type ChampionBuild } from "@/lib/champions-built-data";
 // Categorical colors in fixed order (draft, waiver, free agent, trade), validated with the dataviz
 // palette checker for CVD separation on white. Aqua and yellow are below 3:1 contrast, so every bar
 // also has a visible text breakdown.
-const COLORS = { draft: "#2a78d6", waiver: "#eb6834", fa: "#1baf7a", trade: "#eda100" } as const;
+const COLORS = { draft: "#2974d0", waiver: "#eb6834", fa: "#1baf7a", trade: "#eda100" } as const;
+/** Label color on each segment: white only where it clears 4.5:1. */
+const LABEL = { draft: "#ffffff", waiver: "#151515", fa: "#151515", trade: "#151515" } as const;
 const MONO = { fontFamily: "var(--font-geist-mono)" };
 
 const pct = (part: number, total: number) => Math.round((part / total) * 100);
@@ -51,10 +53,10 @@ export default function ChampionsBuilt({ builds }: { builds: ChampionBuild[] }) 
                     <div
                       key={s.kind}
                       title={`${s.label}: ${b.points[s.kind].toLocaleString("en-US")} pts (${share}%)`}
-                      className={`h-full flex items-center justify-start px-1.5 text-[11px] font-semibold text-white overflow-hidden ${
+                      className={`h-full flex items-center justify-start px-1.5 text-[11px] font-semibold overflow-hidden ${
                         i === 0 ? "rounded-l" : ""
                       } ${i === arr.length - 1 ? "rounded-r" : ""}`}
-                      style={{ width: `${(b.points[s.kind] / b.total) * 100}%`, background: COLORS[s.kind], ...MONO }}
+                      style={{ width: `${(b.points[s.kind] / b.total) * 100}%`, background: COLORS[s.kind], color: LABEL[s.kind], ...MONO }}
                     >
                       {share >= 12 ? `${share}%` : ""}
                     </div>

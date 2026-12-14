@@ -280,8 +280,8 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
       <Lights depth={depth} />
 
       <div className="relative max-w-[1100px] mx-auto px-3 md:px-8 pt-8 pb-10">
-        <div className="flex items-baseline justify-between gap-3 mb-5">
-          <Link href="/games" className="text-[11px] font-semibold tracking-[.14em] text-white/50 hover:text-white" style={MONO}>
+        <div className="flex items-center justify-between gap-3 mb-5">
+          <Link href="/games" className="inline-flex items-center min-h-11 text-[11px] font-semibold tracking-[.14em] text-white/50 hover:text-white" style={MONO}>
             ← GAMES
           </Link>
           <div className="text-[11px] font-semibold tracking-[.14em] text-white/50" style={MONO}>
@@ -377,7 +377,7 @@ export default function Shoesions({ managers, dayKey, day, prompts }: { managers
                     spellCheck={false}
                     aria-label="Your answer"
                     placeholder="Type an answer"
-                    className="flex-1 min-w-0 min-h-14 px-4 bg-black/55 border text-white text-[18px] placeholder:text-white/30 outline-none"
+                    className="flex-1 min-w-0 min-h-14 px-4 bg-black/55 border text-white text-[18px] placeholder:text-white/30 outline-none focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-white"
                     style={{ borderColor: AMBER }}
                   />
                   <button type="submit" className="min-h-14 px-5 text-[#1a1206] text-[24px]" style={{ ...BEBAS, background: AMBER }}>
