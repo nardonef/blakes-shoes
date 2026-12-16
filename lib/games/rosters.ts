@@ -71,12 +71,18 @@ export function buildGameRosters(rows: Row[], managersByTeam: Map<string, string
     return t ? Math.round((t.pts / t.n) * 10) / 10 : 0;
   };
 
-  const latest = seasonRows.filter((r) => Number(r.week) === week);
   const raw = [...managersByTeam.entries()]
     .map(([teamId, manager]) => {
-      const mine = latest.filter((r) => String(r.team_id) === teamId);
-      const slot = (s: string) => mine.filter((r) => r.slot === s).map((r) => r.player).sort((a, b) => ppg(b) - ppg(a));
-      const [wr1, wr2] = slot("WR");
+      const mine = seasonRows.filter((r) => String(r.team_id) === teamId);
+      // A slot left empty in the latest week takes the team's last week that filled it.
+      const slot = (s: string, n = 1) => {
+        for (let w = week; w >= 1; w--) {
+          const players = mine.filter((r) => Number(r.week) === w && r.slot === s).map((r) => r.player);
+          if (players.length >= n) return players.sort((a, b) => ppg(b) - ppg(a));
+        }
+        return [];
+      };
+      const [wr1, wr2] = slot("WR", 2);
       return { manager, qb: slot("QB")[0], rb: slot("RB")[0], wr1, wr2, te: slot("TE")[0], flex: slot("W/R/T")[0], k: slot("K")[0], def: slot("DEF")[0] };
     })
     .sort((a, b) => a.manager.localeCompare(b.manager));

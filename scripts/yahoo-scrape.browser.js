@@ -101,7 +101,8 @@ if (typeof window !== "undefined") (() => {
   /** Saves standings and draft results; returns how many weeks are finished. */
   async function liveSeason(year, lid) {
     bs.current = `st-${year}`;
-    const home = await page(`/${year}/f1/${lid}`);
+    // lhst=stand: during the playoffs league home defaults to the bracket tab, not standings.
+    const home = await page(`/${year}/f1/${lid}?lhst=stand`);
     const standings = home.querySelector("#standingstable");
     if (!standings) throw new Error(`no standings table for ${year}`);
     await save(`st-${year}`, standings.outerHTML);

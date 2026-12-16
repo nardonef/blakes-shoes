@@ -18094,5 +18094,83 @@
     "team2_score": 121.32,
     "winner": "Wizards of Koz",
     "is_tied": false
+  },
+  {
+    "season_year": 2026,
+    "week": 14,
+    "matchup_type": "regular",
+    "team1_name": "All Business Pete",
+    "team1_manager": "Peter",
+    "team1_score": 90.06,
+    "team2_name": "Not Popular Boys",
+    "team2_manager": "matt",
+    "team2_score": 93.46,
+    "winner": "Not Popular Boys",
+    "is_tied": false
+  },
+  {
+    "season_year": 2026,
+    "week": 14,
+    "matchup_type": "regular",
+    "team1_name": "Anthony's Nifty Team",
+    "team1_manager": "AB",
+    "team1_score": 142.42,
+    "team2_name": "Jone crib",
+    "team2_manager": "tyler",
+    "team2_score": 101.18,
+    "winner": "Anthony's Nifty Team",
+    "is_tied": false
+  },
+  {
+    "season_year": 2026,
+    "week": 14,
+    "matchup_type": "regular",
+    "team1_name": "POSTGRADAPARTMENTS.COM",
+    "team1_manager": "jake",
+    "team1_score": 87.96,
+    "team2_name": "Jew Crew",
+    "team2_manager": "Ryan",
+    "team2_score": 86.74,
+    "winner": "POSTGRADAPARTMENTS.COM",
+    "is_tied": false
+  },
+  {
+    "season_year": 2026,
+    "week": 14,
+    "matchup_type": "regular",
+    "team1_name": "MAC",
+    "team1_manager": "ryan",
+    "team1_score": 109.14,
+    "team2_name": "The Hullabaloos",
+    "team2_manager": "efuego93",
+    "team2_score": 121.44,
+    "winner": "The Hullabaloos",
+    "is_tied": false
+  },
+  {
+    "season_year": 2026,
+    "week": 14,
+    "matchup_type": "regular",
+    "team1_name": "Loose Cannons",
+    "team1_manager": "Ryan Curran",
+    "team1_score": 120.58,
+    "team2_name": "Wizards of Koz",
+    "team2_manager": "Blake",
+    "team2_score": 116.54,
+    "winner": "Loose Cannons",
+    "is_tied": false
+  },
+  {
+    "season_year": 2026,
+    "week": 14,
+    "matchup_type": "regular",
+    "team1_name": "Peter is Corrupt",
+    "team1_manager": "Frankie Nardone",
+    "team1_score": 75.98,
+    "team2_name": "Bryan Yatsko’s Team",
+    "team2_manager": "Bryan Yatsko",
+    "team2_score": 102.7,
+    "winner": "Bryan Yatsko’s Team",
+    "is_tied": false
   }
 ]
