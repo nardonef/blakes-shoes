@@ -49,6 +49,15 @@ describe("buildGameRosters", () => {
     expect(a.color).not.toBe(b.color);
   });
 
+  it("falls back to the team's last filled week when a slot was left empty", () => {
+    const week2 = [...lineup("1", 2, "a", 10)].filter((r) => r.slot !== "W/R/T" && !(r.slot === "WR" && r.player === "a W1"));
+    const rows = [...lineup("1", 1, "a", 10), ...lineup("2", 1, "b", 0), ...week2, ...lineup("2", 2, "b", 0)];
+    const a = buildGameRosters(rows, managers, 2026).teams[0];
+    expect(a.flex.name).toBe("a F");
+    expect([a.wr1.name, a.wr2.name].sort()).toEqual(["a W1", "a W2"]);
+    expect(a.qb.name).toBe("a Q");
+  });
+
   it("skips weeks with no recorded points", () => {
     const rows = [...lineup("1", 1, "a", 10), ...lineup("2", 1, "b", 0), row("1", 0, "BN", "a Q", null)];
     expect(buildGameRosters(rows, managers, 2026).teams[0].qb.ppg).toBe(10);
