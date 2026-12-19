@@ -106,6 +106,17 @@ describe("days", () => {
     }
     expect(seen.size).toBe(NFL_PROMPTS.length);
   });
+
+  it("never repeats a prompt within 7 days", () => {
+    const pool = triviaPool();
+    const days = Array.from({ length: 400 }, (_, d) =>
+      dailyPrompts(pool, new Date(Date.UTC(2026, 0, 1 + d)).toISOString().slice(0, 10)).map((p) => p.id),
+    );
+    for (let d = 0; d + 7 <= days.length; d++) {
+      const week = days.slice(d, d + 7).flat();
+      expect(new Set(week).size, `week starting day ${d}`).toBe(week.length);
+    }
+  });
 });
 
 describe("prompt pool", () => {
